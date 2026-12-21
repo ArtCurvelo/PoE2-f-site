@@ -355,6 +355,7 @@ nav.toc a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px
 .it .trl{display:inline-block;margin-top:8px;font-size:13px}
 tr.wsq td{background:rgba(140,196,255,.06)}
 .gem.flash{outline:2px solid var(--gold);outline-offset:3px;transition:outline-color .6s}
+.enn{font-size:.78em;font-weight:400;color:var(--mute)}
 .it .src{font-size:13px;margin-top:8px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.25);border:1px dashed #4a3d58;color:var(--ink)}
 .it .src b{color:var(--gold);font-weight:600}
 .gem .get2{font-size:12.5px;color:var(--mute);margin-top:6px}
@@ -1059,7 +1060,7 @@ body.sidelock{overflow:hidden}
  <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a><a href="#/pedido/poe2" class="nb" data-r="pedido"><span aria-hidden="true">✉</span> Pedir uma build</a></div>
 
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
- <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div></div>
+ <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label><label class="begsw"><input type="checkbox" id="ptsw">Nomes em português</label><p class="meta" style="margin:2px 0 0;font-size:12px">Skills, supports e itens com o nome do jogo em português e o inglês entre parênteses.</p></div></div>
  <div id="sideo" hidden></div>
 </aside>
 <div class="content">
@@ -4580,5 +4581,18 @@ window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mai
  else if(ON&&ses)pull(false);
 })()</script>
 
+<script>(()=>{const K='cd-ptn';let on=true;try{on=localStorage.getItem(K)!=='0'}catch(_){}
+ const sw=document.getElementById('ptsw');if(sw){sw.checked=on;sw.addEventListener('change',()=>{try{localStorage.setItem(K,sw.checked?'1':'0')}catch(_){}location.reload()})}
+ if(!on)return;
+ const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CODE','PRE','CANVAS','KBD']);
+ const RX=/^(\s*)(.+?)(\s*(?:×\s?\d+|\((?:gloves|luvas)\))?)(\s*)$/;
+ let P=null;const nk=x=>x.replace(/[’',]/g,'').trim();
+ const fix=root=>{if(!P||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3||t.length>60)return 2;const e=n.parentElement;if(!e||SKIP.has(e.tagName)||e.closest('.ptn,.enn,[data-noptn],#jogow,.reqpre'))return 2;return 1}});
+  const L=[];let n;while(n=w.nextNode()){const m=n.nodeValue.match(RX);if(m&&P[nk(m[2])])L.push([n,m])}
+  L.forEach(([n,m])=>{const sp=document.createElement('span');sp.className='ptn';sp.dataset.en=m[2];sp.textContent=P[nk(m[2])];const en=document.createElement('small');en.className='enn';en.textContent=' ('+m[2]+')';const f=document.createDocumentFragment();if(m[1])f.append(m[1]);f.append(sp,en);if(m[3]||m[4])f.append((m[3]||'')+(m[4]||''));n.replaceWith(f)})};
+ let q=new Set(),t=0;const flush=()=>{t=0;const a=[...q];q.clear();a.forEach(e=>e.isConnected&&fix(e))};
+ const mo=new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(x=>{const e=x.nodeType===1?x:x.parentElement;if(e)q.add(e)});if(m.type==='characterData'&&m.target.parentElement)q.add(m.target.parentElement)});if(!t)t=setTimeout(flush,30)});
+ fetch('pt-names.json').then(r=>r.json()).then(j=>{P=j;window.__PTN=j;fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}).catch(()=>{});
+})()</script>
 </body>
 </html>
