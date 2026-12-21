@@ -2,6 +2,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cyclone Duelist: guia de estudo</title>
 <meta name="claude:search" content="Material de estudo pessoal, sem fins lucrativos, em português sobre uma build de Path of Exile 2: Cyclone e Charged Slash com Duelist Master at Arms, do leveling ao endgame. Traz abas por fase com equipamento, skill gems, supports e passive tree desenhada com zoom, combo animado, ícones de gems e itens, checklist de quest rewards e um glossário com explicações dos termos do jogo. Visual escuro de jogo de fantasia, como um guia de build ou wiki de ARPG.">
@@ -974,6 +976,9 @@ body:not([data-view="build"]) #notice{display:none}
 .lflvrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.lflvrow input{font:inherit;width:90px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0a080d;color:inherit}
 .lftl{display:grid;gap:8px;margin:10px 0}.lfph{border:1px solid var(--line);border-radius:12px;background:var(--p2);padding:4px 12px}.lfph.on{border-color:var(--gold)}
 .lfph summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;cursor:pointer}.lfpick{margin-left:auto;font-size:13px;opacity:.85}.lfph ul{margin:4px 0 10px;padding-left:20px}
+.acbtn{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;white-space:nowrap}.acbtn.on{border-color:var(--gold);color:var(--gold)}
+#acm{overflow-y:auto;align-items:start}.acb{max-width:420px;margin:auto 0}.acb [hidden]{display:none!important}.acb form{display:grid;gap:12px}.actab{display:flex;gap:6px;margin-bottom:12px}.actab button{flex:1;font:inherit;font-weight:600;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}.actab button[aria-selected="true"]{background:var(--p2);color:var(--ink);border-color:var(--gold)}
+.acb .reqact{margin:10px 0}.acb .reqact .btn{width:auto;flex:1}.acb .meta.bad{color:#ef8a8a}.acb .meta.good{color:#8fd19e}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -1035,7 +1040,7 @@ body:not([data-view="build"]) #notice{display:none}
   </div>
 </header>
 
-<nav class="toc" aria-label="Seções"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds">Builds</a><a href="#/iniciante" class="nb" data-r="ini">Iniciante</a><a href="#/manuais" class="nb" data-r="man">Manuais</a></div>  <div class="modes"><button type="button" class="gsbtn" id="gsopen" aria-label="Buscar no guia (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>/</kbd></button><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div>
+<nav class="toc" aria-label="Seções"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds">Builds</a><a href="#/iniciante" class="nb" data-r="ini">Iniciante</a><a href="#/manuais" class="nb" data-r="man">Manuais</a></div>  <div class="modes"><button type="button" class="gsbtn" id="gsopen" aria-label="Buscar no guia (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>/</kbd></button><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label><button type="button" class="acbtn" id="acopen" aria-haspopup="dialog">Entrar</button></div>
 <div class="scroll">
   <a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#console" data-v="ini">Console</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
 </div>
@@ -2137,6 +2142,7 @@ body:not([data-view="build"]) #notice{display:none}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+window.__store=store;
 
 /* ---------- Glossário ---------- */
 const G={
@@ -3721,6 +3727,7 @@ var MANS=[
    $('#reqtxt').textContent=txt;$('#reqout').hidden=false;$('#reqmsg').textContent='';
    const s=$('#reqsend');if(PEDIDO.url){s.href=PEDIDO.url;s.hidden=false;s.textContent='Abrir formulário de envio'}else if(PEDIDO.email){s.href='mailto:'+PEDIDO.email+'?subject='+encodeURIComponent('Pedido de build')+'&body='+encodeURIComponent(txt);s.hidden=false;s.textContent='Enviar por e-mail'}else s.hidden=true;
    $('#reqhow').textContent=PEDIDO.url||PEDIDO.email?'Copie o texto e envie pelo botão ao lado.':'O envio direto ainda não está ligado. Copie o pedido e mande para quem cuida do site.';
+   if(window.__acReq){$('#reqhow').textContent='Enviando…';window.__acReq(p).then(()=>{$('#reqhow').textContent='Pedido enviado! ✓ Obrigado. Se deixou contato, você recebe um aviso quando a build entrar no site.';$('#reqcp').hidden=true}).catch(()=>{$('#reqhow').textContent='Não consegui enviar agora. Copie o pedido e tente de novo mais tarde.'})}else $('#reqcp').hidden=false;
    if(!mine.some(x=>x.l===p.l)){mine.unshift(p);mine=mine.slice(0,20);store.set('cd-pedidos',mine)}drawMine()});
   $('#reqcp').addEventListener('click',()=>{const t=$('#reqtxt').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#reqcp').textContent='Copiado ✓').catch(()=>{const r=document.createRange();r.selectNodeContents($('#reqtxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#reqcp').textContent='Texto selecionado: use Ctrl+C'});setTimeout(()=>$('#reqcp').textContent='Copiar pedido',2500)});
   drawMine();
@@ -4078,11 +4085,123 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
 }
 }
 </script>
+<div class="fanm" id="acm" role="dialog" aria-modal="true" aria-labelledby="act" hidden><div class="fanb acb"><button type="button" class="fanx" id="acx" aria-label="Fechar">✕</button>
+<h2 id="act">Sua conta</h2>
+<div id="acoff"><p>As contas ainda não estão ligadas neste site. Por enquanto, seu progresso fica salvo só neste navegador, e ninguém mais vê.</p><p class="meta">Para levar o progresso a outro aparelho, use “Levar meu progresso para outro aparelho”, na build.</p></div>
+<div id="acout" hidden>
+ <div class="actab" role="tablist" aria-label="Conta"><button type="button" role="tab" data-acm="in" aria-selected="true">Entrar</button><button type="button" role="tab" data-acm="up" aria-selected="false">Criar conta</button></div>
+ <form id="acf" novalidate>
+  <label class="reqf"><span>E-mail</span><input id="ace" type="email" autocomplete="email" required maxlength="200"></label>
+  <label class="reqf" id="acpw"><span>Senha <small id="acpwh"></small></span><input id="acp" type="password" autocomplete="current-password" minlength="8" maxlength="72" required></label>
+  <label class="reqf" id="acpw2" hidden><span>Repita a senha</span><input id="acp2" type="password" autocomplete="new-password" maxlength="72"></label>
+  <button type="submit" class="btn" id="acgo">Entrar</button>
+  <p class="meta" id="acmsg" role="status" aria-live="polite"></p>
+  <button type="button" class="linkb" id="acforgot">Esqueci minha senha</button>
+ </form>
+</div>
+<form id="acnew" hidden novalidate><p>Escolha a nova senha da sua conta.</p><label class="reqf"><span>Nova senha <small>(mínimo 8 caracteres)</small></span><input id="acnp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><button type="submit" class="btn">Salvar nova senha</button><p class="meta" id="acnmsg" role="status" aria-live="polite"></p></form>
+<div id="acin" hidden>
+ <p>Conectado como <b id="acwho"></b>.</p>
+ <p class="meta" id="acsync">Seu progresso é salvo na conta automaticamente.</p>
+ <div id="acpick" hidden class="callout"><p id="acpickt"></p><div class="reqact"><button type="button" class="btn" id="acuseacc">Usar o da conta</button><button type="button" class="btn" id="acusedev">Enviar o deste aparelho</button></div></div>
+ <div class="reqact"><button type="button" class="btn" id="acnow">Salvar agora</button><button type="button" class="btn" id="aclogout">Sair</button></div>
+ <button type="button" class="linkb" id="acwipe">Sair e apagar o progresso deste aparelho (computador compartilhado)</button>
+</div>
+</div></div>
 <div class="fanm" id="fanm" role="dialog" aria-modal="true" aria-labelledby="fant" hidden><div class="fanb"><button type="button" class="fanx" id="fanx" aria-label="Fechar">✕</button><h2 id="fant">Bem-vindo ao Estudo PoE2</h2><p>Este é um <b>fan site</b> feito por fã, <b>sem fins lucrativos</b>: ninguém ganha nada com ele. É material de estudo de Path of Exile 2 em português.</p><small>Não tem afiliação com a Grinding Gear Games, com o Mobalytics nem com os autores dos guias originais. Path of Exile é marca da Grinding Gear Games.</small><button type="button" class="btn" id="fanok">OK, entendi</button></div></div>
 <script>(()=>{const m=document.getElementById('fanm');let ok=false;try{ok=localStorage.getItem('cd-fan-ok')==='1'}catch(e){}
 const close=()=>{m.hidden=true;try{localStorage.setItem('cd-fan-ok','1')}catch(e){}};
 window.__fanOpen=()=>{m.hidden=false;document.getElementById('fanok').focus()};
 document.getElementById('fanok').onclick=close;document.getElementById('fanx').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});if(!ok)__fanOpen()})();</script>
+<script>/* =================== contas (Supabase) =================== */
+/* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave "anon/publishable" é pública por natureza: pode ficar no site. */
+window.POE2_SUPA={url:'',key:''};
+(()=>{const C=window.POE2_SUPA,ON=!!(C.url&&C.key),$=s=>document.querySelector(s),m=$('#acm');
+ const SITE=location.origin+location.pathname;
+ const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+ const SKIP=new Set(['cd-last','cd-fan-ok']);
+ const keys=()=>Object.keys(localStorage).filter(k=>/^cd-/.test(k)&&!SKIP.has(k));
+ const snap=()=>{const o={};keys().forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o};
+ const PREF=new Set(['cd-plat','cd-beg','cd-beg-on','cd-tab','cd-lf','cd-sdt','cd-spt','cd-pac','cd-pad','cd-qrt','cd-itf','cd-ito','cd-itp','cd-skf','cd-skp']);
+ const hasProgress=()=>LS.get('poe2-touched')===1&&keys().some(k=>!PREF.has(k));let acted=false;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{acted=true},{capture:true,once:true}));
+ let ses=LS.get('poe2-auth'),sync=LS.get('poe2-sync')||{},tmr=0,busy=false,mode='in';
+ const say=(t,cls)=>{const e=$('#acmsg');e.textContent=t;e.className='meta'+(cls?' '+cls:'')};
+ const errMsg=(j,st)=>{const c=(j&&(j.error_code||j.code||j.error))||'',d=(j&&(j.msg||j.message||j.error_description))||'';
+  if(/invalid_credentials|invalid_grant/.test(c)||/invalid login/i.test(d))return'E-mail ou senha errados.';
+  if(/email_not_confirmed/.test(c)||/not confirmed/i.test(d))return'Confirme seu e-mail antes de entrar: abra o link que enviamos. Não chegou? Veja o spam ou toque em “Criar conta” de novo com o mesmo e-mail.';
+  if(/weak_password/.test(c)||/password/i.test(d)&&/at least|characters/i.test(d))return'Senha fraca: use pelo menos 8 caracteres, misturando letras e números.';
+  if(/over_email_send_rate_limit|over_request_rate_limit/.test(c)||st===429)return'Muitas tentativas. Espere alguns minutos e tente de novo.';
+  if(/user_already_exists|email_exists/.test(c))return'Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.';
+  if(/email_address_invalid|validation_failed/.test(c))return'E-mail inválido.';
+  return'Não deu certo agora'+(st?` (erro ${st})`:'')+'. Tente de novo em instantes.'};
+ const api=async(path,{method='GET',body,auth,prefer}={})=>{const h={apikey:C.key,'Content-Type':'application/json'};
+  if(auth){await fresh();if(!ses)throw{st:401,j:{}};h.Authorization='Bearer '+ses.access_token}else h.Authorization='Bearer '+C.key;
+  if(prefer)h.Prefer=prefer;let r;try{r=await fetch(C.url.replace(/\/$/,'')+path,{method,headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw{st:0,j:{msg:'sem conexão'}}}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{st:r.status,j};return j};
+ const keep=j=>{ses={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}};LS.set('poe2-auth',ses)};
+ const fresh=async()=>{if(!ses||ses.expires_at-60>Date.now()/1000)return;try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:ses.refresh_token}});keep(j)}catch(e){if(e.st&&e.st<500){ses=null;LS.set('poe2-auth',null);ui()}}};
+ /* ---- sincronização ---- */
+ const status=t=>{const e=$('#acsync');if(e)e.textContent=t};
+ const push=async()=>{if(!ses||busy)return;busy=true;clearTimeout(tmr);try{const at=new Date().toISOString();
+   await api('/rest/v1/progress?on_conflict=user_id',{method:'POST',auth:1,prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:ses.user.id,data:snap(),updated_at:at}});
+   sync={uid:ses.user.id,at,dirty:false};LS.set('poe2-sync',sync);status('Progresso salvo na conta às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.')}
+  catch(e){status('Não consegui salvar agora. Tento de novo na próxima mudança.')}finally{busy=false}};
+ const apply=d=>{LS.set('poe2-touched',null);Object.keys(localStorage).filter(k=>/^cd-/.test(k)&&!SKIP.has(k)).forEach(k=>localStorage.removeItem(k));Object.entries(d||{}).forEach(([k,v])=>{if(/^cd-/.test(k)&&!SKIP.has(k))LS.set(k,v)})};
+ const reloadOnce=()=>{try{if(sessionStorage.getItem('poe2-rl')==='1'){sessionStorage.removeItem('poe2-rl');return}sessionStorage.setItem('poe2-rl','1')}catch(e){}location.reload()};
+ let remote=null;
+ const pull=async(fromLogin)=>{if(!ses)return;status('Conferindo o progresso da conta…');let rows;
+  try{rows=await api('/rest/v1/progress?select=data,updated_at&user_id=eq.'+encodeURIComponent(ses.user.id),{auth:1})}catch(e){status('Não consegui ler a conta agora. Seu progresso continua salvo neste aparelho.');return}
+  const r=rows&&rows[0];remote=r||null;const same=sync.uid===ses.user.id;
+  if(!r){await push();return}
+  if(same&&!sync.dirty){if(r.updated_at!==sync.at){apply(r.data);sync={uid:ses.user.id,at:r.updated_at,dirty:false};LS.set('poe2-sync',sync);reloadOnce()}else status('Tudo em dia com a conta.');return}
+  if(same&&sync.dirty){await push();return}
+  if(!hasProgress()){apply(r.data);sync={uid:ses.user.id,at:r.updated_at,dirty:false};LS.set('poe2-sync',sync);reloadOnce();return}
+  $('#acpickt').textContent=`Este aparelho tem um progresso diferente do salvo na conta (salvo em ${new Date(r.updated_at).toLocaleString('pt-BR')}). Qual você quer manter?`;$('#acpick').hidden=false;
+  if(!fromLogin)open();status('Escolha qual progresso manter.')};
+ const store=window.__store;const _set=store.set;store.set=(k,v)=>{_set(k,v);if(acted&&/^cd-/.test(k)&&!SKIP.has(k)&&!PREF.has(k))LS.set('poe2-touched',1);if(ses&&/^cd-/.test(k)&&!SKIP.has(k)&&$('#acpick').hidden){sync={...sync,uid:ses.user.id,dirty:true};LS.set('poe2-sync',sync);clearTimeout(tmr);tmr=setTimeout(push,1500)}};
+ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&ses&&sync.dirty)push()});
+ /* ---- tela ---- */
+ const btn=$('#acopen');
+ const setMode=x=>{mode=x;document.querySelectorAll('[data-acm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.acm===x)));
+  $('#acpw').hidden=x==='forgot';$('#acpw2').hidden=x!=='up';$('#acp').autocomplete=x==='up'?'new-password':'current-password';
+  $('#acpwh').textContent=x==='up'?'(mínimo 8 caracteres)':'';$('#acgo').textContent=x==='up'?'Criar conta':x==='forgot'?'Enviar link para trocar a senha':'Entrar';$('#acforgot').textContent=x==='forgot'?'Voltar para entrar':'Esqueci minha senha';say('')};
+ const ui=()=>{btn.textContent=ses?'Conta':'Entrar';btn.classList.toggle('on',!!ses);$('#acoff').hidden=ON;$('#acout').hidden=!ON||!!ses;$('#acin').hidden=!ses;if(ses)$('#acwho').textContent=ses.user.email;$('#act').textContent=ses?'Sua conta':ON?'Entrar ou criar conta':'Contas'};
+ const open=()=>{ui();$('#acnew').hidden=true;m.hidden=false;(ses?$('#acnow'):ON?$('#ace'):$('#acx')).focus()};const close=()=>{m.hidden=true;btn.focus()};
+ btn.addEventListener('click',open);$('#acx').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+ document.querySelectorAll('[data-acm]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.acm)));
+ $('#acforgot').addEventListener('click',()=>setMode(mode==='forgot'?'in':'forgot'));
+ $('#acf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#ace').value.trim(),pw=$('#acp').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say('Digite um e-mail válido.','bad');$('#ace').focus();return}
+  if(mode!=='forgot'&&pw.length<8){say('A senha precisa ter pelo menos 8 caracteres.','bad');$('#acp').focus();return}
+  if(mode==='up'&&pw!==$('#acp2').value){say('As duas senhas não são iguais.','bad');$('#acp2').focus();return}
+  const go=$('#acgo');go.disabled=true;say('Aguarde…');
+  try{if(mode==='in'){const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:em,password:pw}});keep(j);$('#acp').value='';ui();await pull(true);if($('#acpick').hidden)say('')}
+   else if(mode==='up'){const j=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:em,password:pw}});
+    if(j&&j.access_token){keep(j);ui();await pull(true)}else if(j&&j.identities&&!j.identities.length)say('Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.','bad');
+    else{say(`Quase lá! Enviamos um link de confirmação para ${em}. Abra o e-mail (veja também o spam) e toque no link para ativar a conta.`,'good');$('#acp').value='';$('#acp2').value=''}}
+   else{await api('/auth/v1/recover?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:em}});say('Se existir uma conta com esse e-mail, enviamos um link para trocar a senha.','good')}}
+  catch(x){say(errMsg(x.j,x.st),'bad')}finally{go.disabled=false}});
+ $('#acnew').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#acnp').value,o=$('#acnmsg');if(pw.length<8){o.textContent='A senha precisa ter pelo menos 8 caracteres.';o.className='meta bad';return}
+  try{await api('/auth/v1/user',{method:'PUT',auth:1,body:{password:pw}});o.textContent='Senha trocada! Você já está conectado.';o.className='meta good';$('#acnp').value='';setTimeout(()=>{$('#acnew').hidden=true;ui()},1200);pull(true)}catch(x){o.textContent=errMsg(x.j,x.st);o.className='meta bad'}});
+ $('#acnow').addEventListener('click',()=>{if($('#acpick').hidden)push()});
+ $('#acuseacc').addEventListener('click',()=>{if(!remote)return;apply(remote.data);sync={uid:ses.user.id,at:remote.updated_at,dirty:false};LS.set('poe2-sync',sync);location.reload()});
+ $('#acusedev').addEventListener('click',async()=>{$('#acpick').hidden=true;await push()});
+ const out=async wipe=>{if(ses&&sync.dirty&&$('#acpick').hidden)await push();try{if(ses)await api('/auth/v1/logout',{method:'POST',auth:1})}catch(e){}ses=null;LS.set('poe2-auth',null);
+  if(wipe){apply({});LS.set('poe2-sync',null);location.reload();return}ui();close()};
+ $('#aclogout').addEventListener('click',()=>out(false));$('#acwipe').addEventListener('click',()=>out(true));
+ /* pedidos de build vão para a tabela build_requests */
+ window.__acReq=ON?async p=>{await api('/rest/v1/build_requests',{method:'POST',auth:!!ses,prefer:'return=minimal',body:{link:p.l,class:p.c||null,level:p.n?+p.n:null,difficulty:p.t||null,contact:p.k||null}});return true}:null;
+ setMode('in');ui();
+ /* volta dos links de e-mail */
+ let cb=null;try{cb=JSON.parse(sessionStorage.getItem('poe2-auth-cb'));sessionStorage.removeItem('poe2-auth-cb')}catch(e){}
+ if(ON&&cb){if(cb.error||cb.error_code){open();say(/expired/i.test(cb.error_code+cb.error_description)?'Esse link expirou. Peça um novo: use “Criar conta” de novo ou “Esqueci minha senha”.':'O link não funcionou. Peça um novo.','bad')}
+  else if(cb.access_token){(async()=>{try{const u=await fetch(C.url.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:C.key,Authorization:'Bearer '+cb.access_token}}).then(r=>r.ok?r.json():Promise.reject());
+    keep({access_token:cb.access_token,refresh_token:cb.refresh_token,expires_at:+cb.expires_at||0,expires_in:+cb.expires_in||3600,user:u});ui();
+    if(cb.type==='recovery'){open();$('#acin').hidden=true;$('#acnew').hidden=false;$('#act').textContent='Trocar a senha';$('#acnp').focus()}
+    else{open();status('E-mail confirmado! Sua conta está ativa.');await pull(true)}}catch(e){open();say('O link não funcionou. Tente entrar com e-mail e senha.','bad')}})()}}
+ else if(ON&&ses)pull(false);
+})()</script>
+
 </body>
 </html>
