@@ -129,6 +129,7 @@ ul.clean li:last-child{border:0}
 @media(max-width:480px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* tabs */
+.gbgl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:10px 0 0}.gbgl dt{font-weight:700}.gbgl dd{margin:0;color:var(--mute)}.rx{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.rx code{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;word-break:break-all}#gbw .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0}@media(max-width:600px){.gbgl{grid-template-columns:1fr}.gbgl dd{margin-bottom:6px}}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 18px}
 .tabs button{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--mute);font-weight:600;font-size:15px}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -2032,6 +2033,7 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
     <p class="meta">O caminho segue a ordem das áreas no passo a passo da campanha. Se você já passou por uma área, use o waypoint mais próximo. No Act 2 (Desert Map) e no Act 4 (ilhas de barco) você escolhe a ordem, então o caminho mostra só uma ordem possível.</p>
   </div>
 </section>
+<section class="band hub" id="gbuild" data-view="gb"><div class="wrap" id="gbw"></div></section>
 <section class="band hub" id="itemp" data-view="itemp"><div class="wrap" id="itpg"></div></section>
 <section class="band hub mhead" id="mh-efeitos" data-view="m-efeitos">
   <div class="wrap">
@@ -2197,8 +2199,8 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Fan site sem fins lucrativos.</b> Este é um material de estudo, reescrito e explicado em português a partir do guia "[1.0] Cyclone / Charged Slash – Master At Arms Duelist Build", de Ronarray, publicado no Mobalytics. Todo o crédito pela build é do autor. Não tem afiliação nem endosso do Mobalytics, do autor ou da Grinding Gear Games. Path of Exile é marca da Grinding Gear Games. Posições da passive tree: dados de código aberto do Path of Building Community. Ícones de skills, itens e nós: arte do jogo, da Grinding Gear Games, usada aqui só para estudo.</p>
-    <p><a href="https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter">Abrir o guia original</a> · <button type="button" class="linkb" onclick="__fanOpen()">Sobre este site</button></p>
+    <p><b>Fan site sem fins lucrativos.</b> Material de estudo, reescrito e explicado em português a partir de guias publicados no Mobalytics: "[1.0] Cyclone / Charged Slash – Master At Arms Duelist Build", de Ronarray, e "[1.0] ED Contagion Infernalist League Starter", de DEADRABB1T. Todo o crédito pelas builds é dos autores. Não tem afiliação nem endosso do Mobalytics, dos autores, da Grinding Gear Games ou da Blizzard. Path of Exile é marca da Grinding Gear Games; Diablo é marca da Blizzard Entertainment. Posições da passive tree: dados de código aberto do Path of Building Community. Ícones de skills, itens e nós: arte dos jogos, usada aqui só para estudo.</p>
+    <p>Guias originais: <a href="https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter">Cyclone Duelist</a> · <a href="https://mobalytics.gg/poe-2/builds/edc-blackflame-infernalist-league-starter-to-endgame">ED Contagion Infernalist</a> · <button type="button" class="linkb" onclick="__fanOpen()">Sobre este site</button></p>
   </div>
 </footer>
 </div></div>
@@ -3254,6 +3256,15 @@ const TYP=['Small passive','Notable','Keystone','Jewel socket','Atributo','Iníc
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 function makeView(box,nodes,edges,layers,opt){
  const cv=box.querySelector('canvas'),ctx=cv.getContext('2d');
+ let AK=1,AD=0,AN='';
+ if(opt.ascIn){const A=opt.ascIn,src=new Map(A.nodes.map(n=>[n[0],n])),adj0=new Map();A.edges.forEach(e=>{(adj0.get(e[0])||adj0.set(e[0],[]).get(e[0])).push(e[1]);(adj0.get(e[1])||adj0.set(e[1],[]).get(e[1])).push(e[0])});
+  const st=A.nodes.find(n=>n[3]===5&&(!A.name||n[4]&&n[4][0]===A.name))||src.get((A.sel||[])[0]);
+  if(st){const comp=new Set([st[0]]),q=[st[0]];while(q.length){const a=q.pop();for(const b of adj0.get(a)||[])if(!comp.has(b)&&src.has(b)){comp.add(b);q.push(b)}}
+   const L=[...comp].map(i=>src.get(i));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(n=>{x0=Math.min(x0,n[1]);y0=Math.min(y0,n[2]);x1=Math.max(x1,n[1]);y1=Math.max(y1,n[2])});
+   const cx=(x0+x1)/2,cy=(y0+y1)/2,R=Math.max(...L.map(n=>Math.hypot(n[1]-cx,n[2]-cy)))||1;AK=Math.min(1,1000/R);AD=1180;AN=st[4]?st[4][0]:'';
+   nodes=new Map(nodes);L.forEach(n=>nodes.set(n[0],[n[0],(n[1]-cx)*AK,(n[2]-cy)*AK,n[3],n[4],n[5],1]));
+   edges=edges.concat(A.edges.filter(e=>comp.has(e[0])&&comp.has(e[1])).map(e=>e.length===5?[e[0],e[1],(e[2]-cx)*AK,(e[3]-cy)*AK,e[4]*AK]:e));
+   const as=(A.sel||[]).filter(i=>comp.has(i));layers={...layers,a:as.length?[st[0],...as]:[]}}}
  const lay=new Map();for(const k of ['m','s1','s3','a'])(layers[k]||[]).forEach(id=>{if(!lay.has(id))lay.set(id,k)});
  const show={m:1,a:1,s1:1,s3:1};
  const prev=opt.prev?new Set(opt.prev):null;let cmp=false;
@@ -3276,6 +3287,8 @@ function makeView(box,nodes,edges,layers,opt){
  }
  function draw(now=performance.now()){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=COL.bg;ctx.fillRect(0,0,W,H);
+  if(AD){const r=AD*sc;ctx.beginPath();ctx.arc(tx,ty,r,0,7);ctx.fillStyle='#17100f';ctx.fill();ctx.lineWidth=Math.max(1.5,sc*28);ctx.strokeStyle='#5c4a3a';ctx.stroke();ctx.lineWidth=Math.max(1,sc*8);ctx.strokeStyle='#a8875a';ctx.beginPath();ctx.arc(tx,ty,r*.965,0,7);ctx.stroke();
+   if(AN&&r>40){ctx.font=`700 ${Math.max(11,Math.min(22,r*.09))}px Cinzel,Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='#d8b26a';ctx.fillText(AN,tx,ty+r*.93)}}
   ctx.lineCap='round';const lw=Math.max(1,sc*opt.lw);
   const path=e=>{const a=nodes.get(e[0]),b=nodes.get(e[1]);ctx.beginPath();
    if(e.length===5){const cx=e[2]*sc+tx,cy=e[3]*sc+ty,r=e[4]*sc;let a1=Math.atan2(a[2]-e[3],a[1]-e[2]),a2=Math.atan2(b[2]-e[3],b[1]-e[2]),d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;ctx.arc(cx,cy,r,a1,a1+d,d<0)}
@@ -3287,7 +3300,7 @@ function makeView(box,nodes,edges,layers,opt){
   const lbl=[];
   for(const n of nodes.values()){
    const x=n[1]*sc+tx,y=n[2]*sc+ty;if(x<-120||y<-120||x>W+120||y>H+120)continue;
-   const k=vis(n[0]),[isz,fk]=S[n[3]],fr=F[fk+(fk==='st'||fk==='am'?'':(k?'A':'U'))]||F[fk],fs=(FR[fk]||isz*1.6)*sc;
+   const mul=n[6]?AK:1,[isz0,fk]=(n[6]?SZ.asc:S)[n[3]],isz=isz0*mul,fr=F[fk+(fk==='st'||fk==='am'?'':(vis(n[0])?'A':'U'))]||F[fk],fs=(FR[fk]||isz0*1.6)*sc*mul,k=vis(n[0]);
    const r=isz*sc/2;
    if(k){ctx.globalAlpha=.35;ctx.fillStyle=COL[k];ctx.beginPath();ctx.arc(x,y,Math.max(3,fs*.62),0,7);ctx.fill();ctx.globalAlpha=1}
    if(fs<7){ctx.beginPath();ctx.arc(x,y,Math.max(k?2.4:1.3,r),0,7);ctx.fillStyle=k?COL[k]:(n[3]===5?'#5a4844':'#2a2120');ctx.fill()}
@@ -3355,7 +3368,7 @@ function ensureTree(id){
   boxes.forEach(b=>{
    b.dataset.done=1;b.querySelector('.tmsg')?.remove();const s=d.sel[id];
    if(b.dataset.kind==='asc')makeView(b,d.A,d.ascEdges,{a:s.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a});
-   else makeView(b,d.N,d.edges,{m:s.m,s1:s.s1,s3:s.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:'DUELIST',autoplay:1,prev:pv&&[...pv.m,...pv.s1,...pv.s3]});
+   else makeView(b,d.N,d.edges,{m:s.m,s1:s.s1,s3:s.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:'DUELIST',autoplay:1,ascIn:{nodes:d.asc,edges:d.ascEdges,sel:s.a,name:'Master at Arms'},prev:pv&&[...pv.m,...pv.s1,...pv.s3]});
   });
   const pv2=i>0?d.sel[V[i-1].id]:null,cs=p.querySelector('.cmpstat');
   if(cs&&pv2){const a=new Set([...pv2.m,...pv2.s1,...pv2.s3]),b=new Set([...d.sel[id].m,...d.sel[id].s1,...d.sel[id].s3]);let add=0,rem=0;b.forEach(x=>{if(!a.has(x))add++});a.forEach(x=>{if(!b.has(x))rem++});cs.textContent=`+${add} novos, −${rem} removidos em relação a ${V[i-1].tab}`}
@@ -3481,7 +3494,7 @@ var MANS=[
  CAMPD.forEach(c=>IDX.push({g:'Campanha',n:c.n,d:(c.a<7?'Act '+c.a:'Endgame')+' · '+c.ar+' · '+c.r,sym:'⚑',go:()=>{setWk(c.a);$('#quests').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  Object.entries(G).forEach(([k,v])=>IDX.push({g:'Glossário',n:k.replace(/\b\w/g,m=>m.toUpperCase()),d:v[0]+' · '+v[1],sym:'≡',ic:GM.idx[gnorm(k)]!=null?k:null,go:()=>{const q=$('#gq');q.value=k;q.dispatchEvent(new Event('input'));$('#glossario').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  $$('#side .scroll a').forEach(a=>IDX.push({g:'Seções',n:a.textContent,d:'Ir para a seção',sym:'§',go:()=>{location.hash=a.getAttribute('href')}}));
- [['Início','#/','Builds, Área do Iniciante e Manuais','⌂','inicio home pagina inicial'],['Cyclone Duelist','#/build/cyclone-duelist','Página da build: fases, árvore, skills, itens','⚔','build duelist cyclone charged slash'],['Área do Iniciante','#/iniciante','Conceitos, controles e glossário com quiz','🎓','iniciante comecar novato basico conceitos controle'],['Manuais','#/manuais','Todos os manuais, com busca','📚','manual manuais guia sistema']].forEach(([n,h,d,sym,kw])=>IDX.push({g:'Páginas',n,d,sym,kw,go:()=>{location.hash=h}}));
+ [['Início','#/','Builds, Área do Iniciante e Manuais','⌂','inicio home pagina inicial'],['Cyclone Duelist','#/build/cyclone-duelist','Página da build: fases, árvore, skills, itens','⚔','build duelist cyclone charged slash'],['ED Contagion Infernalist','#/build/edc-infernalist','Build de Witch Infernalist: Essence Drain, Contagion, Demon Form','⚔','build witch infernalist essence drain contagion demon form soulrend soul extraction bruxa caos chaos'],['Área do Iniciante','#/iniciante','Conceitos, controles e glossário com quiz','🎓','iniciante comecar novato basico conceitos controle'],['Manuais','#/manuais','Todos os manuais, com busca','📚','manual manuais guia sistema']].forEach(([n,h,d,sym,kw])=>IDX.push({g:'Páginas',n,d,sym,kw,go:()=>{location.hash=h}}));
  MANS.filter(m=>!m.soon).forEach(m=>IDX.push({g:'Manuais',n:'Manual: '+m.t,d:m.d,sym:m.sym,kw:m.kw,go:()=>{location.hash='#/m/'+m.id}}));
  IDX.forEach(x=>{x.k=norm(x.n);x.kd=norm(x.d);x.kw=norm(x.kw||'')});
  window.__gsAdd=arr=>arr.forEach(x=>{x.k=norm(x.n);x.kd=norm(x.d);x.kw=norm(x.kw||'');IDX.push(x)});
@@ -4097,8 +4110,8 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  $$('section.band h2, section.band .card, section.band .concept, .road, .srcs, .camp-h').forEach(el=>{if(el.closest('.vp'))return;el.classList.add('rv');io.observe(el)})}
 /* =================== rotas: Início, build, Iniciante, Manuais =================== */
 {
- const R={'/':'home','/builds':'builds','/meta':'meta','/build/cyclone-duelist':'build','/iniciante':'ini','/manuais':'man'};MANS.forEach(m=>{if(m.v&&!m.soon)R['/m/'+m.id]=m.v});
- const TT={home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
+ const R={'/':'home','/builds':'builds','/meta':'meta','/build/cyclone-duelist':'build','/build/edc-infernalist':'gb','/iniciante':'ini','/manuais':'man'};MANS.forEach(m=>{if(m.v&&!m.soon)R['/m/'+m.id]=m.v});
+ const TT={home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',gb:'Build',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
  const fdone=store.get('cd-farm',{});
  const drawFarm=id=>{const f=FARM.find(x=>x.id===id);if(!f)return;TT.itemp=f.n;const d=fdone[f.id]||[];
   $('#itpg').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/build/cyclone-duelist">Cyclone Duelist</a><span aria-hidden="true">›</span><a href="#itens">Itens</a><span aria-hidden="true">›</span><b>${esc(f.n)}</b></nav>
@@ -4114,7 +4127,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  const views=$$('[data-view]');let cur=null;
  const showView=(v,top)=>{if(v!==cur){cur=v;views.forEach(el=>el.classList.toggle('voff',el.dataset.view!==v));document.body.dataset.view=v;
    $$('#side a[data-v]').forEach(a=>a.hidden=!a.dataset.v.split(' ').includes(v));
-   $$('#side a[data-r]').forEach(a=>{const on=a.dataset.r===v||(a.dataset.r==='man'&&/^m-/.test(v))||(a.dataset.r==='builds'&&(v==='build'||v==='itemp'));a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+   $$('#side a[data-r]').forEach(a=>{const on=a.dataset.r===v||(a.dataset.r==='man'&&/^m-/.test(v))||(a.dataset.r==='builds'&&(v==='build'||v==='itemp'||v==='gb'));a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
    $('#side .scroll').hidden=!$$('#side a[data-v]').some(a=>!a.hidden);$$('#sideman a').forEach(a=>{const on=a.dataset.mv===v;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
    document.title=(TT[v]||'Estudo')+' · Estudo de Builds';drawHubs();queueGlide();dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
   if(top)scrollTo(0,0)};
@@ -4122,7 +4135,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  window.__showFor=el=>{const w=el&&el.closest&&el.closest('[data-view]');if(w&&w.classList.contains('voff')){const v=w.dataset.view;showView(v);if(RO[v])history.pushState(null,'',(el.id?'#'+el.id:RO[v]))}};
  const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){__showFor(this);return _siv.apply(this,a)};
  const route=()=>{const h=decodeURIComponent(location.hash||'');
-  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
+  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
   const id=h.slice(1);if(V.some(x=>x.id===id)){showView('build');requestAnimationFrame(()=>$('#variantes').scrollIntoView());return}
   const el=document.getElementById(id);if(!el){showView('home',true);return}
   const w=el.closest('[data-view]');showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
@@ -4132,15 +4145,93 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  const drawHubs=()=>{
   if(cur==='home'||cur==='builds'){const lv=+store.get('cd-lvl',1)||1,ph=lv>=65?'early-endgame':lv>=46?'lvl46-65':lv>=23?'lvl23-46':'lvl1-23';const own=new Set(store.get('cd-own',[]));const cs2=store.get('cd-camp',{});
    const stp=CAMPD.filter(c=>c.p===3),dn=stp.filter(c=>cs2[c.id]).length;
-   const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter</span></div><h3>Cyclone / Charged Slash</h3><p>Campanha com Bloodied Blade + Charged Slash; no endgame, gira com Cyclone e explode packs com Herald of Blood. Guia de Ronarray, explicado em português.</p><div class="bc-ph">${V.map(v=>`<span class="${v.id===ph?'on':''}">${esc(v.tab)}</span>`).join('')}</div><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const soon=`<div class="bcard soon"><div class="bc-art plus" aria-hidden="true">＋</div><div class="bc-b"><h3>Próxima build</h3><p>Mande o link e o HTML salvo de outro guia do Mobalytics e ele vira uma página aqui, com o mesmo formato.</p></div></div>`;
-   $('#homeb').innerHTML=cyc+soon;
+   const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter</span></div><h3>Cyclone / Charged Slash</h3><p>Campanha com Bloodied Blade + Charged Slash; no endgame, gira com Cyclone e explode packs com Herald of Blood. Guia de Ronarray, explicado em português.</p><div class="bc-ph">${V.map(v=>`<span class="${v.id===ph?'on':''}">${esc(v.tab)}</span>`).join('')}</div><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const edc=`<a class="bcard" href="#/build/edc-infernalist"><div class="bc-art"><span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(154%24)*72}px -${Math.floor(154/24)*72}px"></span></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Witch</span><span class="tag">Infernalist</span><span class="tag">League starter</span></div><h3>ED Contagion Infernalist</h3><p>Essence Drain + Contagion para limpar a tela, Demon Form na campanha e Soulrend ou Soul Extraction nos chefes. Guia de DEADRABB1T, explicado em português.</p><div class="bc-ph">${['Act 1','Act 2','Act 3','Act 4-6','Early Endgame','Endgame'].map(t=>`<span>${t}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`;const soon=`<div class="bcard soon"><div class="bc-art plus" aria-hidden="true">＋</div><div class="bc-b"><h3>Próxima build</h3><p>Mande o link e o HTML salvo de outro guia do Mobalytics e ele vira uma página aqui, com o mesmo formato.</p></div></div>`;
+   $('#homeb').innerHTML=cyc+edc+soon;
    $('#bldf').innerHTML=chipBtns([['all','Todas',BLDS.length],...BCLS.map(c=>[c,c,BLDS.filter(b=>b.cls===c).length])],bF,'bldf');
    const BL=BLDS.filter(b=>bF==='all'||b.cls===bF);$('#bldc').innerHTML=`Mostrando <b>${BL.length}</b> de ${BLDS.length} build${BLDS.length>1?'s':''}`;
-   $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`)+soon;
+   $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:b.id==='edc-infernalist'?edc:'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`)+soon;
    $('#homem').innerHTML=MANS.map(mcard).join('');$('#hmanc').textContent=`${MANS.filter(m=>!m.soon).length} manuais prontos, explicados do zero, com busca por palavra-chave.`}
   if(cur==='ini')$('#inim').innerHTML=MANS.filter(m=>m.ini).map(mcard).join('');
   if(cur==='man')drawMan()};
- const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'}],BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';
+ const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist'}],BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';
+ // ---------- builds geradas a partir de JSON (builds/<id>.json)
+ {const GBC={},GBX={};let SKX=null;
+  const gload=id=>GBC[id]||(GBC[id]=fetch('builds/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));
+  const sload=()=>SKX||(SKX=Promise.all([fetch('skills-data.json').then(r=>r.json()),fetch('supports-data.json').then(r=>r.json()),fetch('passives-data.json').then(r=>r.json()).catch(()=>null)]).then(([sk,sp,pa])=>{const m={};sk.forEach(x=>m[x.n]={x:x.x,p:x.p,k:'sk'});sp.forEach(x=>{const o={x:x.x,p:x.p,k:'sp'};m[x.n]=m[x.n]||o;(x.lv||[]).forEach(l=>m[l[0]]=m[l[0]]||o)});return {m,pa}}).catch(()=>({m:{},pa:null})));
+  const gic=(b,n,s)=>{const i=b.icons[n];if(i==null)return '';const c=b.icCols;return `<i class="gi" aria-hidden="true" style="width:${s}px;height:${s}px;background-image:url(builds/${b.id==='edc-infernalist'?'edc':b.id}-gear.webp);background-size:${c*s}px auto;background-position:-${(i%c)*s}px -${Math.floor(i/c)*s}px"></i>`};
+  const kic=(K,n,s)=>{const o=K.m[n];if(!o||o.x==null)return '';const z=s/44;return `<span class="skic${o.k==='sp'?' spic':''}" aria-hidden="true" style="width:${s}px;height:${s}px;border-radius:8px;background-size:${1056*z}px auto;background-position:-${(o.x%24)*s}px -${Math.floor(o.x/24)*s}px"></span>`};
+  const gn=(b,K,n,s)=>kic(K,n,s)||gic(b,n,s);
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  const panel=(b,K,f,i)=>{
+   const gear=f.gear.map(g=>`<div class="it${g[2]?' u':''}"><div class="ih"><span class="iimg">${gic(b,g[1],52)}</span><div><div class="slot">${esc(g[0])}</div><div class="nm">${esc(g[1])}</div></div></div>${g[3].length?`<ul>${li(g[3])}</ul>`:''}${g[4].length?`<div class="st">Sockets: ${g[4].map(esc).join(', ')}</div>`:''}</div>`).join('');
+   const gems=f.gems.map(g=>{const o=K.m[g[0]];return `<div class="gem"><div class="h"><span class="gh">${gn(b,K,g[0],40)}<b>${esc(g[0])}</b></span><small>${[g[3]==='set1'?'Weapon Set 1':g[3]==='set2'?'Weapon Set 2':'',g[2]?'Nv '+g[2]:''].filter(Boolean).join(' · ')}</small></div>${o&&o.p?`<p class="meta" style="margin:4px 0 6px">${esc(o.p)}</p>`:''}${g[1].length?`<ol>${g[1].map(s=>{const q=K.m[s];return `<li title="${q&&q.p?esc(q.p):''}">${gn(b,K,s,24)}<span>${esc(s)}</span></li>`}).join('')}</ol>`:'<div class="none">Sem supports</div>'}</div>`}).join('');
+   const chips=a=>`<div class="prio">${a.map(x=>`<span>${gn(b,K,x,22)}${esc(x)}</span>`).join('<i>›</i>')}</div>`;
+   const ascP=n=>{const A=K.pa&&K.pa.asc.find(a=>a.n===b.ascN);const x=A&&A.nodes.find(z=>z.n===n);return x?x.p:''};
+   const t=f.tree;
+   return `<div class="vp" role="tabpanel" id="gp-${f.id}" aria-labelledby="gt-${f.id}" ${i?'hidden':''}>
+  <div class="vhead"><h3 style="margin:0">${esc(f.tab)} · ${esc(f.main)}</h3><span class="meta">${esc(f.lv)}</span></div>
+  <p>${esc(f.intro)}</p>
+  <div class="beg"><span class="bt">O que fazer nesta fase</span><ul>${li(f.faz)}</ul></div>
+  <div class="combo-line"><b>Rotação em chefes</b><span>${f.rot.map(esc).join(' → ')}</span></div>
+  ${f.warn?`<div class="callout r"><p><b>Atenção:</b> ${esc(f.warn)}</p></div>`:''}
+  <div class="sub gl red" role="tablist">${['Equipamento','Skill Gems','Passive Tree'].map((s,j)=>`<button role="tab" aria-selected="${j===0}" data-gsub="${j}">${s}</button>`).join('')}</div>
+  <div class="pane" data-gpane="0">
+   <ul>${li(f.gearNote)}</ul>
+   <h3>Prioridade de stats nos itens</h3><ol>${li(f.prio)}</ol>
+   ${f.scale?`<h3>Como escalar o dano</h3><ol>${li(f.scale)}</ol>`:''}
+   ${f.regex?`<h3>Regex para o vendor</h3><p class="meta">Cole na busca do vendor: destaca itens com Life, Movement Speed e level de Spell Skills.</p><div class="rx"><code>${esc(f.regex)}</code> <button type="button" class="btn sm" data-gbcp="${esc(f.regex)}">Copiar</button></div>`:''}
+   <h3>Itens de referência</h3><p class="meta">Itens que o autor montou como exemplo. O que importa são os stats; itens em dourado são uniques.</p>
+   <div class="eq">${gear}</div>
+  </div>
+  <div class="pane" data-gpane="1" hidden>
+   <div class="req"><span class="s">Str ${f.req[0]}</span><span class="d">Dex ${f.req[1]}</span><span class="i">Int ${f.req[2]}</span></div>
+   <div class="gems">${gems}</div>
+   ${f.fonte.length?`<h3>Onde conseguir as gems</h3><ol class="order">${f.fonte.map(g=>`<li>${gn(b,K,g[0],22)}${esc(g[0])} <small>→ ${esc(g[1])}</small></li>`).join('')}</ol>`:''}
+   ${f.supOrd.length?`<details><summary>Ordem para pegar os supports (${f.supOrd.length})</summary><ol class="order">${f.supOrd.map(g=>`<li>${gn(b,K,g[0],22)}${esc(g[0])} <small>→ em ${esc(g[1])}</small></li>`).join('')}</ol></details>`:''}
+   ${f.lvP.length?`<h3>Ordem para subir o level das gems</h3>${chips(f.lvP)}`:''}
+   ${f.qP.length?`<h3>Ordem para dar quality</h3>${chips(f.qP)}`:''}
+   ${f.gemNote.length?`<ul>${li(f.gemNote)}</ul>`:''}
+  </div>
+  <div class="pane" data-gpane="2" hidden>
+   <div class="pts"><div><b>${t.m.length}</b><small>pontos na árvore principal</small></div>${t.s1.length?`<div class="rd"><b>${t.s1.length}</b><small>pontos do Weapon Set 1 (vermelho)</small></div>`:''}${t.s3.length?`<div class="bl"><b>${t.s3.length}</b><small>pontos do Weapon Set 2 (azul)</small></div>`:''}<div><b>${t.a.length}</b><small>pontos de ascendancy</small></div></div>
+   <p>${esc(f.treeNote)}</p>
+   <div class="treebox" data-kind="main"><canvas aria-label="Passive tree da fase ${esc(f.tab)}"></canvas><div class="tmsg">Carregando a árvore…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar caminho</button><button data-z="fit">Build</button><button data-z="all">Árvore toda</button></div></div>
+   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span></div>
+   <p class="meta">Arraste para mover; use a roda do mouse, a pinça ou os botões para dar zoom. Toque num nó para ver o efeito. "Animar caminho" mostra a ordem a partir do início da Witch.</p>
+   <h3>Notables e keystones (ordem do autor)</h3><div class="nodes">${f.nt.map(n=>`<button class="nchip" data-gnn="${esc(n)}" title="Ver na árvore"><i class="nic"></i>${esc(n)}</button>`).join('')}</div>
+   <h3>Ascendancy: ${esc(b.ascN)}</h3>
+   ${f.asc.length?`<div class="two"><div class="asc" style="align-content:start">${f.asc.map((a,j)=>`<div><span>${j+1}</span><div><button class="alink" data-gnn="${esc(a)}" data-asc="1"><i class="nic"></i>${esc(a)}</button>${ascP(a)?`<small>${esc(ascP(a))}</small>`:''}</div></div>`).join('')}</div><div><div class="treebox small" data-kind="asc"><canvas aria-label="Ascendancy ${esc(b.ascN)}"></canvas><div class="tmsg">Carregando…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar</button><button data-z="fit">Ajustar</button></div></div></div></div>`:'<p class="meta">Ainda sem pontos de ascendancy nesta fase: o primeiro Trial é no Act 2.</p>'}
+   <p class="meta" style="margin-top:12px">Posições dos nós: dados da árvore 1.0 do Path of Building Community.</p>
+  </div></div>`};
+  const tree=(b,f)=>{const p=$('#gp-'+f.id);if(!p)return;const bx=p.querySelectorAll('.treebox:not([data-done])');if(!bx.length)return;
+   loadTree().then(d=>{const i=b.fases.indexOf(f),pv=i>0?b.fases[i-1].tree:null;
+    bx.forEach(x=>{x.dataset.done=1;x.querySelector('.tmsg')?.remove();
+     if(x.dataset.kind==='asc'){const M=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));makeView(x,M,b.ascEdges,{a:f.tree.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a})}
+     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})})}).catch(()=>{})};
+  let GB=null;
+  window.__drawGB=id=>{const w=$('#gbw');if(GB===id&&w.dataset.ok)return;GB=id;w.dataset.ok='';w.innerHTML='<p class="meta">Carregando a build…</p>';
+   Promise.all([gload(id),sload()]).then(([b,K])=>{if(GB!==id)return;TT.gb=b.t;document.title=b.t+' · Estudo de Builds';w.dataset.ok=1;
+    const sk=store.get('cd-gb-'+b.id,b.fases[0].id);
+    w.innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/builds">Builds</a><span aria-hidden="true">›</span><b>${esc(b.t)}</b></nav>
+    <div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver)}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.ascN)}</span><span class="tag">${esc(b.tag)}</span></div>
+    <h1 class="hh">${esc(b.t)}</h1>
+    ${b.resumo.map(p=>`<p class="lede">${esc(p)}</p>`).join('')}
+    <p class="meta">Guia original de <b>${esc(b.author)}</b> no Mobalytics, traduzido e explicado em português. Site de fã, sem fins lucrativos. <a href="${esc(b.src)}" target="_blank" rel="noopener">Ver o guia original ↗</a></p>
+    <div class="two"><div class="card"><h4>Pontos fortes</h4><ul>${li(b.fortes)}</ul></div><div class="card"><h4>Fique de olho</h4><ul>${li(b.atencao)}</ul></div></div>
+    <details class="card"><summary><b>Termos usados nesta build</b></summary><dl class="gbgl">${b.gl.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')}</dl></details>
+    <h2>Fases da build</h2><p class="meta">Escolha a fase em que você está. A escolha fica salva neste navegador.</p>
+    <div class="tabs" role="tablist" id="gtabs">${b.fases.map(f=>`<button role="tab" id="gt-${f.id}" aria-selected="${f.id===sk}" data-gtab="${f.id}">${esc(f.tab)}</button>`).join('')}</div>
+    <div id="gpanels">${b.fases.map((f,i)=>panel(b,K,f,i)).join('')}</div>`;
+    const go=fid=>{const f=b.fases.find(x=>x.id===fid)||b.fases[0];$$('#gtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.gtab===f.id));$$('#gpanels .vp').forEach(p=>p.hidden=p.id!=='gp-'+f.id);store.set('cd-gb-'+b.id,f.id);if(!$('#gp-'+f.id+' [data-gpane="2"]').hidden)tree(b,f)};
+    go(sk);
+    w.onclick=e=>{const t=e.target.closest('[data-gtab]');if(t){go(t.dataset.gtab);return}
+     const s=e.target.closest('[data-gsub]');if(s){const p=s.closest('.vp');p.querySelectorAll('[data-gsub]').forEach(x=>x.setAttribute('aria-selected',x===s));p.querySelectorAll('[data-gpane]').forEach(x=>x.hidden=x.dataset.gpane!==s.dataset.gsub);if(s.dataset.gsub==='2')tree(b,b.fases.find(f=>'gp-'+f.id===p.id));return}
+     const c=e.target.closest('[data-gbcp]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gbcp).then(()=>{c.textContent='Copiado!';setTimeout(()=>c.textContent='Copiar',1500)},()=>{});return}
+     const n=e.target.closest('[data-gnn]');if(n){const p=n.closest('.vp'),f=b.fases.find(x=>'gp-'+x.id===p.id);tree(b,f);
+      loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const hit=ids.map(i=>M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
+       setTimeout(()=>{if(hit&&box._fly){box.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>box._fly(hit[0]),RM?0:350)}},80)})}};
+   }).catch(()=>{w.innerHTML='<div class="callout r"><p>Não deu para carregar a build. Confira a conexão e recarregue a página.</p></div>'})};
+ }
  // ---------- menu lateral, jogos e meta builds
  {const side=$('#side'),ov=$('#sideov'),ob=$('#sideopen'),mq=matchMedia('(min-width:1100px)');
   const setSide=on=>{side.classList.toggle('open',on);ov.hidden=!on;ob.setAttribute('aria-expanded',String(on));document.body.classList.toggle('sidelock',on&&!mq.matches);if(on&&!mq.matches)$('#sidex').focus()};
