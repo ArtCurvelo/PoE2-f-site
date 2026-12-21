@@ -347,6 +347,14 @@ nav.toc a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px
 .rw b{font-size:16px}.rw.u b{color:var(--gold)}
 .rw .tg{display:flex;flex-wrap:wrap;gap:5px}
 .rw p{margin:0;font-size:14px;color:var(--ink)}
+.ws2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.ws2{grid-template-columns:minmax(0,1fr)}}
+.wsc{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(224,65,74,.06);display:flex;flex-direction:column;gap:8px}.wsc.s2{background:rgba(140,196,255,.06)}.wsc p{margin:0;font-size:14px}
+.wsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wsh b{font-size:15px;color:#ff8a90}.wsc.s2 .wsh b{color:#8cc4ff}
+.wssk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wssk small{color:var(--mute);width:100%}.wssk>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 8px 3px 3px;border-radius:999px;background:rgba(0,0,0,.25)}
+.iimg.wsnone{display:grid;place-items:center;font-size:26px;width:52px;height:52px}
+.it .trl{display:inline-block;margin-top:8px;font-size:13px}
+tr.wsq td{background:rgba(140,196,255,.06)}
+.gem.flash{outline:2px solid var(--gold);outline-offset:3px;transition:outline-color .6s}
 .it .src{font-size:13px;margin-top:8px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.25);border:1px dashed #4a3d58;color:var(--ink)}
 .it .src b{color:var(--gold);font-weight:600}
 .gem .get2{font-size:12.5px;color:var(--mute);margin-top:6px}
@@ -1042,13 +1050,13 @@ body.sidelock{overflow:hidden}
 <body>
 <nav class="toc topbar" aria-label="Principal"><button type="button" class="sidebtn" id="sideopen" aria-controls="side" aria-expanded="false" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button><a class="brand" href="#/">Estudo de Builds</a><div class="games" aria-label="Jogos"><a class="game" href="#/" data-game="poe2" aria-current="true"><span class="gemb poe2" aria-hidden="true">P2</span><span class="gname">Path of Exile 2</span></a><a class="game soon" href="#/jogo/poe1" data-game="poe1"><span class="gemb poe1" aria-hidden="true">P1</span><span class="gname">Path of Exile</span><em>em breve</em></a><a class="game" href="#/jogo/d4" data-game="d4"><span class="gemb d4" aria-hidden="true">D4</span><span class="gname">Diablo IV</span></a><a class="game soon" href="#/jogo/d3" data-game="d3"><span class="gemb d3" aria-hidden="true">D3</span><span class="gname">Diablo III</span><em>em breve</em></a><a class="game soon" href="#/jogo/d2" data-game="d2"><span class="gemb d2" aria-hidden="true">D2</span><span class="gname">Diablo II</span><em>em breve</em></a></div><div class="modes"><button type="button" class="gsbtn" id="gsopen" aria-label="Buscar no guia (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>/</kbd></button><button type="button" class="acbtn" id="acopen" aria-haspopup="dialog">Entrar</button></div></nav>
 <nav class="subnav" id="subnav" aria-label="Nesta página" hidden><div class="scroll">
-  <a href="#gb-comecar" data-v="gb">Comece aqui</a><a href="#gb-eu" data-v="gb">Meu personagem</a><a href="#gb-visao" data-v="gb">Visão geral</a><a href="#gb-fases" data-v="gb">Fases</a><a href="#gb-jogar" data-v="gb">Como jogar</a><a href="#gb-skills" data-v="gb">Skills</a><a href="#gb-itens" data-v="gb">Itens</a><a href="#gb-qa" data-v="gb">Q&amp;A</a><a href="#gb-links" data-v="gb">Links</a><a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#controles" data-v="ini">Controles</a><a href="#console" data-v="build">Controle (layout)</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
+  <a href="#gb-comecar" data-v="gb">Comece aqui</a><a href="#gb-eu" data-v="gb">Meu personagem</a><a href="#gb-visao" data-v="gb">Visão geral</a><a href="#gb-fases" data-v="gb">Fases</a><a href="#gb-jogar" data-v="gb">Como jogar</a><a href="#gb-skills" data-v="gb">Skills</a><a href="#gb-itens" data-v="gb">Itens</a><a href="#gb-quest" data-v="gb">Quests</a><a href="#gb-qa" data-v="gb">Q&amp;A</a><a href="#gb-links" data-v="gb">Links</a><a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#controles" data-v="ini">Controles</a><a href="#console" data-v="build">Controle (layout)</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
  </div></nav>
 <div class="sideov" id="sideov" hidden></div>
 <div class="shell">
 <aside class="side" id="side" aria-label="Menu do jogo">
  <div class="sidehd"><span class="gemb poe2" aria-hidden="true" id="sideg0">P2</span><b id="sideg1">Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
- <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a></div>
+ <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a><a href="#/pedido/poe2" class="nb" data-r="pedido"><span aria-hidden="true">✉</span> Pedir uma build</a></div>
 
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
  <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div></div>
@@ -1123,7 +1131,25 @@ body.sidelock{overflow:hidden}
     <p class="lede">As builds mais fortes e mais jogadas da liga atual, traduzidas e explicadas passo a passo.</p>
     <div class="callout"><p><b>O que é “meta”?</b> São as builds que a maioria dos jogadores fortes está usando agora, porque estão matando rápido e com segurança. O meta muda a cada liga e a cada patch de balanceamento.</p></div>
     <div class="bgrid" id="metag"></div>
-    <div class="empty-meta" id="metae"><p><b>Ainda não há meta builds traduzidas.</b> A primeira build do site, a Cyclone Duelist, é uma <i>league starter</i>: feita para começar a liga do zero, com pouco equipamento.</p><p><a class="btn" href="#/builds">Ver todas as builds</a> <a class="btn" href="#pedido">Pedir uma build do meta</a></p></div>
+    <div class="empty-meta" id="metae"><p><b>Ainda não há meta builds traduzidas.</b> A primeira build do site, a Cyclone Duelist, é uma <i>league starter</i>: feita para começar a liga do zero, com pouco equipamento.</p><p><a class="btn" href="#/builds">Ver todas as builds</a> <a class="btn" href="#/pedido">Pedir uma build do meta</a></p></div>
+  </div>
+</section>
+<section class="band hub" id="pedir" data-view="pedido">
+  <div class="wrap">
+    <div class="reqbox" id="pedido">
+      <nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>Pedir uma build</b></nav><h1 class="hh">Pedir uma build</h1>
+      <p>Tentou seguir uma build e não conseguiu? Mande o link do guia (Mobalytics, Maxroll, poe.ninja, YouTube, PoB…). Vale para qualquer jogo do site: Path of Exile 2, Path of Exile, Diablo IV, Diablo III e Diablo II. A build entra no site traduzida e explicada passo a passo.</p>
+      <form id="reqf" novalidate>
+        <label class="reqf full"><span>Link do guia ou da build <span class="req">*</span></span><input id="reql" type="url" inputmode="url" placeholder="https://…" required autocomplete="off"></label>
+        <label class="reqf"><span>Jogo <span class="req">*</span></span><select id="reqg"><option value="poe2">Path of Exile 2</option><option value="poe1">Path of Exile</option><option value="d4">Diablo IV</option><option value="d3">Diablo III</option><option value="d2">Diablo II: Resurrected</option></select></label>
+        <label class="reqf"><span>Classe</span><select id="reqc"><option value="">Não sei / outra</option></select></label>
+        <label class="reqf full"><span>O que está difícil? <small>(opcional)</small></span><textarea id="reqd" rows="3" maxlength="600" placeholder="Ex.: não entendo a ordem das skills, a árvore é confusa, não sei quais itens comprar…"></textarea></label>
+        <label class="reqf"><span>Seu nick ou contato <small>(opcional)</small></span><input id="reqk" type="text" maxlength="80" autocomplete="off" placeholder="Para avisar quando ficar pronta"></label>
+        <div class="reqf full reqact"><button type="submit" class="btn">Montar pedido</button><span class="meta" id="reqmsg" role="status"></span></div>
+      </form>
+      <div id="reqout" hidden><p class="meta">Seu pedido:</p><pre class="reqpre" id="reqtxt"></pre><div class="reqact"><button type="button" class="btn" id="reqcp">Copiar pedido</button><a class="btn" id="reqsend" hidden target="_blank" rel="noopener">Enviar</a></div><p class="meta" id="reqhow"></p></div>
+      <details class="fmore" id="reqmine" hidden><summary>Meus pedidos (salvos neste aparelho)</summary><ul id="reqlist"></ul></details>
+    </div>
   </div>
 </section>
 <section class="band hub" id="jogo" data-view="jogo">
@@ -1137,20 +1163,6 @@ body.sidelock{overflow:hidden}
     <div class="fzone"><div class="fpanel"><div class="frow"><span class="lbl">Classe</span><div class="gl chips" id="bldf" role="group" aria-label="Classe"></div></div></div></div>
     <p class="meta" id="bldc"></p>
     <div class="bgrid" id="bldg"></div>
-    <div class="reqbox" id="pedido">
-      <h2>Pedir uma build</h2>
-      <p>Tentou seguir uma build e não conseguiu? Mande o link do guia (Mobalytics, Maxroll, poe.ninja, YouTube, PoB…). Ela entra no site traduzida e explicada passo a passo.</p>
-      <form id="reqf" novalidate>
-        <label class="reqf full"><span>Link do guia ou da build <span class="req">*</span></span><input id="reql" type="url" inputmode="url" placeholder="https://…" required autocomplete="off"></label>
-        <label class="reqf"><span>Classe</span><select id="reqc"><option value="">Não sei / outra</option></select></label>
-        <label class="reqf"><span>Seu nível agora</span><input id="reqn" type="number" min="1" max="100" placeholder="ex.: 44"></label>
-        <label class="reqf full"><span>O que está difícil? <small>(opcional)</small></span><textarea id="reqd" rows="3" maxlength="600" placeholder="Ex.: não entendo a ordem das skills, a árvore é confusa, não sei quais itens comprar…"></textarea></label>
-        <label class="reqf"><span>Seu nick ou contato <small>(opcional)</small></span><input id="reqk" type="text" maxlength="80" autocomplete="off" placeholder="Para avisar quando ficar pronta"></label>
-        <div class="reqf full reqact"><button type="submit" class="btn">Montar pedido</button><span class="meta" id="reqmsg" role="status"></span></div>
-      </form>
-      <div id="reqout" hidden><p class="meta">Seu pedido:</p><pre class="reqpre" id="reqtxt"></pre><div class="reqact"><button type="button" class="btn" id="reqcp">Copiar pedido</button><a class="btn" id="reqsend" hidden target="_blank" rel="noopener">Enviar</a></div><p class="meta" id="reqhow"></p></div>
-      <details class="fmore" id="reqmine" hidden><summary>Meus pedidos (salvos neste aparelho)</summary><ul id="reqlist"></ul></details>
-    </div>
   </div>
 </section>
 <section class="band hub" id="inicio" data-view="home">
@@ -2096,6 +2108,7 @@ body.sidelock{overflow:hidden}
 <section class="band alt" id="gb-jogar" data-view="gb"><div class="wrap" id="gb-jogar-w"></div></section>
 <section class="band " id="gb-skills" data-view="gb"><div class="wrap" id="gb-skills-w"></div></section>
 <section class="band alt" id="gb-itens" data-view="gb"><div class="wrap" id="gb-itens-w"></div></section>
+<section class="band alt" id="gb-quest" data-view="gb"><div class="wrap" id="gb-quest-w"></div></section>
 <section class="band " id="gb-qa" data-view="gb"><div class="wrap" id="gb-qa-w"></div></section>
 <section class="band alt" id="gb-links" data-view="gb"><div class="wrap" id="gb-links-w"></div></section>
 <section class="band hub" id="itemp" data-view="itemp"><div class="wrap" id="itpg"></div></section>
@@ -3865,14 +3878,19 @@ var MANS=[
  }
  // ---------- pedir build
  {const PEDIDO={email:'',url:''};// quando houver canal: email de contato OU link de formulário (Google Forms etc.)
-  const sel=$('#reqc');['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'].forEach(c=>sel.insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+  const sel=$('#reqc'),gsel=$('#reqg');
+  const RQG={poe2:['Path of Exile 2',['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow']],poe1:['Path of Exile',['Marauder','Duelist','Ranger','Shadow','Witch','Templar','Scion']],d4:['Diablo IV',['Barbarian','Druid','Necromancer','Rogue','Sorcerer','Spiritborn','Paladin','Warlock']],d3:['Diablo III',['Barbarian','Crusader','Demon Hunter','Monk','Necromancer','Witch Doctor','Wizard']],d2:['Diablo II: Resurrected',['Amazon','Assassin','Barbarian','Druid','Necromancer','Paladin','Sorceress']]};
+  const fillCls=()=>{sel.innerHTML='<option value="">Não sei / outra</option>'+RQG[gsel.value][1].map(c=>`<option>${c}</option>`).join('')};
+  gsel.addEventListener('change',fillCls);
+  window.__reqGame=g=>{if(RQG[g]&&gsel.value!==g){gsel.value=g;fillCls()}};
+  fillCls();
   let mine=store.get('cd-pedidos',[]);
-  const drawMine=()=>{$('#reqmine').hidden=!mine.length;$('#reqlist').innerHTML=mine.map(p=>`<li><span class="meta">${esc(p.d)}</span> · ${esc(p.c||'classe ?')} · <span class="reqlink">${esc(p.l)}</span></li>`).join('')};
+  const drawMine=()=>{$('#reqmine').hidden=!mine.length;$('#reqlist').innerHTML=mine.map(p=>`<li><span class="meta">${esc(p.d)}</span> · ${esc((p.g?p.g+' · ':'')+(p.c||'classe ?'))} · <span class="reqlink">${esc(p.l)}</span></li>`).join('')};
   $('#reqf').addEventListener('submit',e=>{e.preventDefault();const l=$('#reql').value.trim();
    let ok=false;try{const u=new URL(l);ok=u.protocol==='https:'||u.protocol==='http:'}catch(_){}
    if(!ok){$('#reqmsg').textContent='Cole um link válido, começando com https://';$('#reql').focus();return}
-   const p={l,c:sel.value,n:$('#reqn').value,t:$('#reqd').value.trim(),k:$('#reqk').value.trim(),d:new Date().toLocaleDateString('pt-BR')};
-   const txt=`Pedido de build (Estudo PoE2)\nLink: ${p.l}\nClasse: ${p.c||'não informada'}\nNível atual: ${p.n||'não informado'}\nDificuldade: ${p.t||'—'}\nContato: ${p.k||'—'}`;
+   const p={l,g:RQG[gsel.value][0],c:sel.value,t:$('#reqd').value.trim(),k:$('#reqk').value.trim(),d:new Date().toLocaleDateString('pt-BR')};
+   const txt=`Pedido de build (Estudo de Builds)\nLink: ${p.l}\nJogo: ${p.g}\nClasse: ${p.c||'não informada'}\nDificuldade: ${p.t||'—'}\nContato: ${p.k||'—'}`;
    $('#reqtxt').textContent=txt;$('#reqout').hidden=false;$('#reqmsg').textContent='';
    const s=$('#reqsend');if(PEDIDO.url){s.href=PEDIDO.url;s.hidden=false;s.textContent='Abrir formulário de envio'}else if(PEDIDO.email){s.href='mailto:'+PEDIDO.email+'?subject='+encodeURIComponent('Pedido de build')+'&body='+encodeURIComponent(txt);s.hidden=false;s.textContent='Enviar por e-mail'}else s.hidden=true;
    $('#reqhow').textContent=PEDIDO.url||PEDIDO.email?'Copie o texto e envie pelo botão ao lado.':'O envio direto ainda não está ligado. Copie o pedido e mande para quem cuida do site.';
@@ -4179,7 +4197,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
 /* =================== rotas: Início, build, Iniciante, Manuais =================== */
 {
  const R={'/':'home','/builds':'builds','/meta':'meta','/build/cyclone-duelist':'build','/build/edc-infernalist':'gb','/iniciante':'ini','/manuais':'man'};MANS.forEach(m=>{if(m.v&&!m.soon)R['/m/'+m.id]=m.v});
- const TT={home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',gb:'Build',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
+ const TT={pedido:'Pedir uma build',home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',gb:'Build',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
  const fdone=store.get('cd-farm',{});
  const drawFarm=id=>{const f=FARM.find(x=>x.id===id);if(!f)return;TT.itemp=f.n;const d=fdone[f.id]||[];
   $('#itpg').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/build/cyclone-duelist">Cyclone Duelist</a><span aria-hidden="true">›</span><a href="#itens">Itens</a><span aria-hidden="true">›</span><b>${esc(f.n)}</b></nav>
@@ -4203,7 +4221,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  window.__showFor=el=>{const w=el&&el.closest&&el.closest('[data-view]');if(w&&w.classList.contains('voff')){const v=w.dataset.view;showView(v);if(RO[v])history.pushState(null,'',(el.id?'#'+el.id:RO[v]))}};
  const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){__showFor(this);return _siv.apply(this,a)};
  const route=()=>{const h=decodeURIComponent(location.hash||'');
-  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
+  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(p==='/pedido'||p.startsWith('/pedido/')){const g=p.slice(8)||'';if(window.__reqGame)__reqGame(g);if(window.__sideGame)__sideGame(g&&g!=='poe2'?g:'poe2');$$('.topbar .game').forEach(a=>{const on=!!g&&a.dataset.game===g;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});document.title='Pedir uma build · Estudo de Builds';showView('pedido',true);return}if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
   const id=h.slice(1);if(V.some(x=>x.id===id)){showView('build');requestAnimationFrame(()=>$('#variantes').scrollIntoView());return}
   const el=document.getElementById(id);if(!el){showView('home',true);return}
   const w=el.closest('[data-view]');if(w&&w.dataset.view==='gb'&&window.__drawGB)__drawGB(store.get('cd-gb-last','edc-infernalist'));showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
@@ -4237,8 +4255,14 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const chip=(x,c)=>`<span class="dchip ${c}" style="animation-delay:${Math.min(n++,40)*28}ms"><i class="s">${c==='p'?'+':'−'}</i>${gn(b,K,x,20)}${esc(x)}</span>`;
    return `<details class="dif"><summary>O que muda em relação a ${esc(p.tab)} <span class="sum"><b class="p">+${P}</b> entram · <b class="m">−${M}</b> saem</span></summary><div class="difg">${G.map(g=>`<div><h5>${esc(g[0])}</h5><div class="dchips">${g[1].map(x=>chip(x,'p')).join('')}${g[2].map(x=>chip(x,'m')).join('')}</div></div>`).join('')||'<p class="dnone">Nada muda nos itens e gems.</p>'}</div></details>`};
   const panel=(b,K,f,i)=>{
-   const gear=f.gear.map(g=>`<div class="it${g[2]?' u':''}"><div class="ih"><span class="iimg">${gic(b,g[1],52)}</span><div><div class="slot">${esc(g[0])}</div><div class="nm">${esc(g[1])}</div></div></div>${g[3].length?`<ul>${li(g[3])}</ul>`:''}${g[4].length?`<div class="st">Sockets: ${g[4].map(esc).join(', ')}</div>`:''}</div>`).join('');
-   const gems=f.gems.map(g=>{const o=K.m[g[0]];return `<div class="gem"><div class="h"><span class="gh">${gn(b,K,g[0],40)}<b>${esc(g[0])}</b></span><small>${[g[3]==='set1'?'Weapon Set 1':g[3]==='set2'?'Weapon Set 2':'',g[2]?'Nv '+g[2]:''].filter(Boolean).join(' · ')}</small></div>${o&&o.p?`<p class="meta" style="margin:4px 0 6px">${esc(o.p)}</p>`:''}${g[1].length?`<ol>${g[1].map(s=>{const q=K.m[s];return `<li title="${q&&q.p?esc(q.p):''}">${gn(b,K,s,24)}<span>${esc(s)}</span></li>`}).join('')}</ol>`:'<div class="none">Sem supports</div>'}</div>`}).join('');
+   const gx=f.gx||{};
+   const card=(slot,g,x)=>`<div class="it${g[2]?' u':''}"><div class="ih"><span class="iimg">${gic(b,g[1],52)}</span><div><div class="slot">${slot}</div><div class="nm">${esc(g[1])}</div></div></div>${g[3].length?`<ul>${li(g[3])}</ul>`:''}${g[4].length?`<div class="st">Sockets: ${g[4].map(esc).join(', ')}</div>`:''}${x&&(x.n||x.lv)?`<div class="src">${x.n?esc(x.n):''}${x.lv?`${x.n?'<br>':''}<b>Base:</b> cai a partir do level ${x.lv}${x.sk?`, dá a skill ${esc(x.sk)}`:''}. <span class="badge">nível ${x.lv}+</span>`:''}</div>`:''}${x&&x.tr?`<a class="trl" href="${esc(x.tr)}" target="_blank" rel="noopener">Buscar parecido no trade ↗</a>`:''}</div>`;
+   const gear=f.gear.filter(g=>!/^(Arma|Off-hand)/.test(g[0])).map(g=>card(esc(g[0]),g,gx[g[0]])).join('');
+   const wsx=(f.ws||[]).map((w,j)=>{const it=f.gear.filter(g=>/^(Arma|Off-hand)/.test(g[0]));const body=j===0&&it.length?it.map(g=>card(esc(g[0]),g,gx[g[0]])).join(''):`<div class="it"><div class="ih"><span class="iimg wsnone" aria-hidden="true">✊</span><div><div class="slot">Mãos vazias</div><div class="nm">${esc(w[1])}</div></div></div></div>`;
+    return `<div class="wsc${j?' s2':''}"><div class="wsh"><b>${esc(w[0])}</b>${w[4]?`<span class="badge">${w[4]} pontos de Weapon Set</span>`:''}</div><p>${esc(w[2])}</p>${w[3].length?`<div class="wssk"><small>Skills neste set:</small>${w[3].map(x=>`<span>${gn(b,K,x,22)}${esc(x)}</span>`).join('')}</div>`:''}${body}</div>`}).join('');
+   const slots=(f.slots||[]).map(x=>`<div class="card"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p><div class="prio">${x[2].map(c=>`<span>${esc(c)}</span>`).join('<i>›</i>')}</div></div>`).join('');
+   const skA=n=>(b.skillsAll||[]).find(s=>s[0]===n);
+   const gems=f.gems.map(g=>{const o=K.m[g[0]];return `<div class="gem"><div class="h"><span class="gh">${gn(b,K,g[0],40)}<b>${esc(g[0])}</b></span><small>${[g[3]==='set1'?'Weapon Set 1':g[3]==='set2'?'Weapon Set 2':'',g[2]?'Nv '+g[2]:''].filter(Boolean).join(' · ')}</small></div>${o&&o.p?`<p class="meta" style="margin:4px 0 6px">${esc(o.p)}</p>`:''}${g[1].length?`<ol>${g[1].map(s=>{const q=K.m[s];return `<li title="${q&&q.p?esc(q.p):''}">${gn(b,K,s,24)}<span>${esc(s)}</span></li>`}).join('')}</ol>`:'<div class="none">Sem supports</div>'}${skA(g[0])?`<div class="get2"><b>Como conseguir:</b> ${esc(skA(g[0])[2])}. <a href="#gb-skills" data-gbsk="${esc(g[0])}">Ver skill →</a></div>`:''}</div>`}).join('');
    const chips=a=>`<div class="prio">${a.map(x=>`<span>${gn(b,K,x,22)}${esc(x)}</span>`).join('<i>›</i>')}</div>`;
    const ascP=n=>{const A=K.pa&&K.pa.asc.find(a=>a.n===b.ascN);const x=A&&A.nodes.find(z=>z.n===n);return x?x.p:''};
    const t=f.tree,bg=(b.beg||{})[f.id];
@@ -4256,13 +4280,17 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    <h3>Prioridade de stats nos itens</h3><ol>${li(f.prio)}</ol>
    ${f.scale?`<h3>Como escalar o dano</h3><ol>${li(f.scale)}</ol>`:''}
    ${f.regex?`<h3>Regex para o vendor</h3><p class="meta">Cole na busca do vendor: destaca itens com Life, Movement Speed e level de Spell Skills. <a href="#/m/vendor">Como usar regex →</a></p><div class="rx"><code>${esc(f.regex)}</code> <button type="button" class="btn sm" data-gbcp="${esc(f.regex)}">Copiar</button></div>`:''}
-   <h3>Itens de referência</h3><p class="meta">Itens que o autor montou como exemplo. O que importa são os stats.</p>
+   ${wsx?`<h3>Weapon sets</h3><p class="meta">No PoE2 você tem dois conjuntos de armas e troca entre eles na hora. Cada set tem os seus próprios pontos de Weapon Set na árvore. Esses pontos vêm de quests da campanha (veja <a href="#gb-quest">Recompensas de quest</a>).</p><div class="ws ws2">${wsx}</div>`:''}
+   <h3>Itens de referência</h3><p class="meta">Itens que o autor montou como exemplo. O que importa são os stats, não a base exata. "Buscar parecido no trade" abre a busca que o autor deixou pronta no site de trade.</p>
    <div class="eq">${gear}</div>
+   ${f.eqp&&f.eqp.length?`<details><summary>Ordem de prioridade para melhorar os itens</summary><p class="meta">Do mais importante para o menos. Gastou currency? Comece pela esquerda.</p><div class="prio" style="margin-top:10px">${f.eqp.map(x=>`<span>${gic(b,x,24)}${esc(x)}</span>`).join('<i>›</i>')}</div></details>`:''}
+   ${slots?`<h3>Stats para procurar em itens rare</h3><p class="meta">Em cada peça, os stats em ordem de importância.</p><div class="slots">${slots}</div>`:''}
   </div>
   <div class="pane" data-gpane="1" hidden>
    <div class="beg"><span class="bt">Como ler esta aba</span><p>Cada bloco é uma skill. A lista numerada são os supports que vão nela, do mais para o menos importante. Passe o mouse num support para ver o que ele faz. Se faltar atributo (Str, Dex, Int), pegue nós de atributo na árvore.</p></div>
    <div class="req"><span class="s">Str ${f.req[0]}</span><span class="d">Dex ${f.req[1]}</span><span class="i">Int ${f.req[2]}</span></div>
    <div class="gems">${gems}</div>
+   ${f.spirit&&f.spirit.length?`<h3>Skills de Spirit</h3><p>${f.spirit.map(x=>`<b>${esc(x)}</b>`).join(', ')} ${f.spirit.length>1?'ficam':'fica'} ligada${f.spirit.length>1?'s':''} o tempo todo e “reservam” Spirit em vez de gastar mana. Se o Spirit não der para tudo, ligue primeiro a ${esc(f.spirit[0])}. Você ganha Spirit em quests (The King in the Mists, Ignagduk, Source of the Blight) e em alguns itens.</p>`:''}
    ${f.fonte.length?`<h3>Onde conseguir as gems</h3><ol class="order">${f.fonte.map(g=>`<li>${gn(b,K,g[0],22)}${esc(g[0])} <small>→ ${esc(g[1])}</small></li>`).join('')}</ol>`:''}
    ${f.supOrd.length?`<details><summary>Ordem para pegar os supports (${f.supOrd.length})</summary><ol class="order">${f.supOrd.map(g=>`<li>${gn(b,K,g[0],22)}${esc(g[0])} <small>→ em ${esc(g[1])}</small></li>`).join('')}</ol></details>`:''}
    ${f.lvP.length?`<h3>Ordem para subir o level das gems</h3>${chips(f.lvP)}`:''}
@@ -4271,11 +4299,12 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   </div>
   <div class="pane" data-gpane="2" hidden>
    <div class="beg"><span class="bt">Como ler esta aba</span><p>Cada level dá 1 ponto na árvore. Siga a ordem dos notables e preencha o caminho até eles. Pontos vermelhos e azuis só valem com o Weapon Set correspondente. A bola no centro é a ascendancy: os pontos dela vêm dos Trials.</p></div>
-   <div class="pts"><div><b>${t.m.length}</b><small>pontos na árvore principal</small></div>${t.s1.length?`<div class="rd"><b>${t.s1.length}</b><small>pontos do Weapon Set 1 (vermelho)</small></div>`:''}${t.s3.length?`<div class="bl"><b>${t.s3.length}</b><small>pontos do Weapon Set 2 (azul)</small></div>`:''}<div><b>${t.a.length}</b><small>pontos de ascendancy</small></div></div>
+   <div class="pts"><div><b>${t.m.length}</b><small>pontos na árvore principal</small></div>${t.s1.length?`<div class="rd"><b>${t.s1.length}</b><small>pontos do Weapon Set 1 (vermelho)</small></div>`:''}${t.s3.length?`<div class="bl"><b>${t.s3.length}</b><small>pontos do Weapon Set 2 (azul)</small></div>`:''}<div><b>${t.a.length}</b><small>pontos de ascendancy</small></div>${f.attr?`<div><b>${f.attr}</b><small>nós de atributo</small></div>`:''}</div>
    <p>${esc(f.treeNote)}</p>
    <div class="treebox" data-kind="main"><canvas aria-label="Passive tree da fase ${esc(f.tab)}"></canvas><div class="tmsg">Carregando a árvore…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar caminho</button><button data-z="fit">Build</button><button data-z="all">Árvore toda</button></div></div>
-   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal e ascendancy</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span></div>
+   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal e ascendancy</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span>${i>0?`<label><input type="checkbox" data-cmp><i style="background:#7fd18b"></i>Mudanças vs ${esc(b.fases[i-1].tab)}</label><span class="cmpstat"></span>`:''}</div>
    <p class="meta">Arraste para mover; use a roda do mouse, a pinça ou os botões para dar zoom. Toque num nó para ver o efeito. "Animar caminho" mostra a ordem a partir do início da Witch.</p>
+   ${t.s1.length||t.s3.length?`<h3>Pontos vermelhos e azuis</h3><p><b style="color:#e0414a">Vermelho</b> = Weapon Set 1: nós de dano Chaos, que valem para todas as skills de dano. <b style="color:#8cc4ff">Azul</b> = Weapon Set 2: nós de curse, que valem quando você usa Despair (o jogo troca para o Set 2 sozinho ao usar a skill).</p>`:''}
    <h3>Notables e keystones (ordem do autor)</h3><p class="meta">Clique num notable para ir até ele na árvore.</p><div class="nodes">${f.nt.map(n=>`<button class="nchip" data-gnn="${esc(n)}" title="Ver na árvore"><i class="nic"></i>${esc(n)}</button>`).join('')}</div>
    <h3>Ascendancy: ${esc(b.ascN)}</h3>
    ${f.asc.length?`<div class="two"><div class="asc" style="align-content:start">${f.asc.map((a,j)=>`<div><span>${j+1}</span><div><button class="alink" data-gnn="${esc(a)}" data-asc="1"><i class="nic"></i>${esc(a)}</button>${ascP(a)?`<small>${esc(ascP(a))}</small>`:''}</div></div>`).join('')}</div><div><div class="treebox small" data-kind="asc"><canvas aria-label="Ascendancy ${esc(b.ascN)}"></canvas><div class="tmsg">Carregando…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar</button><button data-z="fit">Ajustar</button></div></div></div></div>`:'<p class="meta">Ainda sem pontos de ascendancy nesta fase: o primeiro Trial é no Act 2.</p>'}
@@ -4285,7 +4314,11 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    loadTree().then(d=>{const i=b.fases.indexOf(f),pv=i>0?b.fases[i-1].tree:null;
     bx.forEach(x=>{x.dataset.done=1;x.querySelector('.tmsg')?.remove();
      if(x.dataset.kind==='asc'){const M=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));makeView(x,M,b.ascEdges,{a:f.tree.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a})}
-     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})})}).catch(()=>{})};
+     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})});
+    const AM=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));
+    p.querySelectorAll('[data-gnn]').forEach(c=>{if(c.dataset.ic)return;const M=c.dataset.asc?AM:d.N,ids=c.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const n=ids.map(z=>M.get(z)).find(z=>z&&z[4]&&z[4][0]===c.dataset.gnn);if(!n)return;c.dataset.ic=1;const ic=c.querySelector('.nic');if(ic&&n[5]>=0)ic.style.cssText=iconCss(n[5],26)});
+    const cs=p.querySelector('.cmpstat');if(cs&&pv){const A=new Set([...pv.m,...pv.s1,...pv.s3]),B=new Set([...f.tree.m,...f.tree.s1,...f.tree.s3]);let ad=0,rm=0;B.forEach(z=>{if(!A.has(z))ad++});A.forEach(z=>{if(!B.has(z))rm++});cs.textContent=`+${ad} novos, −${rm} removidos em relação a ${b.fases[i-1].tab}`}
+   }).catch(()=>{})};
   let GB=null,GBB=null,GBK=null;
   const W=id=>$('#'+id+'-w');
   const phOf=(b,lv)=>(b.phLv.filter(p=>lv>=p[0]).pop()||b.phLv[0])[1];
@@ -4328,10 +4361,15 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
     <h3>Sugestão de botões no controle</h3><p class="meta">Sugestão nossa, não do autor. No PC, use a mesma ideia com o mouse e as teclas Q, W, E, R, T. Veja também <a href="#/iniciante">Controles</a> na Área do Iniciante.</p>
     <div class="scroll"><table class="stack"><thead><tr><th>Botão (PS / Xbox)</th><th>Skill</th></tr></thead><tbody>${J.pad.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td></tr>`).join('')}</tbody></table></div>`;
     W('gb-skills').innerHTML=`<h2>Skills da build</h2><p class="meta">Todas as skills que aparecem em alguma fase, com o papel de cada uma e onde conseguir.</p>
-    <div class="gems">${b.skillsAll.map(s=>{const o=K.m[s[0]],ph=b.fases.filter(f=>f.gems.some(g=>g[0]===s[0])).map(f=>f.tab);return `<div class="gem"><div class="h"><span class="gh">${gn(b,K,s[0],40)}<b>${esc(s[0])}</b></span></div><p style="margin:6px 0"><b>${esc(s[1])}.</b> ${o&&o.p?esc(o.p):''}</p><div class="get2"><b>Como conseguir:</b> ${esc(s[2])}.</div>${ph.length?`<p class="meta" style="margin:6px 0 0">Usada em: ${ph.map(esc).join(', ')}</p>`:''}</div>`}).join('')}</div>`;
+    <div class="gems">${b.skillsAll.map(s=>{const o=K.m[s[0]],ph=b.fases.filter(f=>f.gems.some(g=>g[0]===s[0])).map(f=>f.tab);return `<div class="gem" data-gbskc="${esc(s[0])}"><div class="h"><span class="gh">${gn(b,K,s[0],40)}<b>${esc(s[0])}</b></span></div><p style="margin:6px 0"><b>${esc(s[1])}.</b> ${o&&o.p?esc(o.p):''}</p><div class="get2"><b>Como conseguir:</b> ${esc(s[2])}.</div>${ph.length?`<p class="meta" style="margin:6px 0 0">Usada em: ${ph.map(esc).join(', ')}</p>`:''}</div>`}).join('')}</div>`;
     W('gb-itens').innerHTML=`<h2>Itens únicos da build</h2><p class="meta">Os uniques que aparecem nas fases finais. Compre no trade ou procure nos drops; nenhum é obrigatório para jogar a campanha.</p>
     <div class="eq">${b.uniques.map(u=>{const g=b.fases.flatMap(f=>f.gear).find(x=>x[1]===u[0]||x[1].startsWith(u[0]));return `<div class="it u"><div class="ih"><span class="iimg">${gic(b,g?g[1]:u[0],52)}</span><div><div class="slot">${esc(u[1])} · a partir de ${esc(u[3])}</div><div class="nm">${esc(u[0])}</div></div></div><p style="margin:6px 0">${esc(u[2])}</p>${g&&g[3].length?`<ul>${li(g[3])}</ul>`:''}</div>`}).join('')}</div>
     <p class="meta">Para comprar e vender, veja o <a href="#/m/trade">manual de Trade</a>.</p>`;
+    {const qk='cd-gb-q-'+b.id,qd=new Set(store.get(qk,[])),Q=b.quests||[];
+    W('gb-quest').innerHTML=Q.length?`<h2>Recompensas de quest</h2><p>Quests da campanha que dão bônus permanentes. Marque conforme for fazendo: fica salvo neste navegador. As que dão <b>Weapon Set Passive Skill Points</b> são as que liberam os pontos vermelhos e azuis da árvore.</p><p class="meta" id="gbqn"></p>
+    <div class="scroll"><table class="stack"><thead><tr><th></th><th>Ato</th><th>Quest</th><th>Onde</th><th>Recompensa</th></tr></thead><tbody>${Q.map((x,j)=>`<tr${/Weapon Set/.test(x[4])?' class="wsq"':''}><td><input type="checkbox" data-gbq="${j}" aria-label="Feita: ${esc(x[1])}"${qd.has(j)?' checked':''}></td><td>${esc(x[0].replace('Act ',''))}</td><td><b>${esc(x[1])}</b></td><td>${esc(x[2])}</td><td>${x[5]?'<span class="badge">escolha do autor</span> ':''}${esc(x[4])}</td></tr>`).join('')}</tbody></table></div>`:'';
+    const qn=()=>{const e=$('#gbqn');if(e)e.textContent=`${qd.size} de ${Q.length} feitas.`};qn();
+    W('gb-quest').onchange=e=>{const c=e.target.closest('[data-gbq]');if(!c)return;c.checked?qd.add(+c.dataset.gbq):qd.delete(+c.dataset.gbq);store.set(qk,[...qd]);qn()}}
     W('gb-qa').innerHTML=`<h2>Perguntas frequentes</h2>${b.qa.map(q=>`<details class="card"><summary><b>${esc(q[0])}</b></summary><p>${esc(q[1])}</p></details>`).join('')}`;
     W('gb-links').innerHTML=`<h2>Links</h2><ul>${b.links.map(l=>`<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a></li>`).join('')}</ul><p class="meta">Todo o crédito pela build é de ${esc(b.author)}. Esta página é uma tradução e explicação para estudo.</p>`;
     go(b,sk);queueGlide&&queueGlide();
@@ -4340,6 +4378,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const gg=e.target.closest('[data-gbgo]');if(gg){go(b,gg.dataset.gbgo);return}
    const t=e.target.closest('[data-gtab]');if(t){go(b,t.dataset.gtab);return}
    const s=e.target.closest('[data-gsub]');if(s){const p=s.closest('.vp');p.querySelectorAll('[data-gsub]').forEach(x=>x.setAttribute('aria-selected',x===s));p.querySelectorAll('[data-gpane]').forEach(x=>x.hidden=x.dataset.gpane!==s.dataset.gsub);if(s.dataset.gsub==='2')tree(b,b.fases.find(f=>'gp-'+f.id===p.id));return}
+   const sk=e.target.closest('[data-gbsk]');if(sk){e.preventDefault();const t=document.querySelector(`[data-gbskc="${CSS.escape(sk.dataset.gbsk)}"]`);if(t){t.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)}return}
    const c=e.target.closest('[data-gbcp]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gbcp).then(()=>{c.textContent='Copiado!';setTimeout(()=>c.textContent='Copiar',1500)},()=>{});return}
    const n=e.target.closest('[data-gnn]');if(n){const p=n.closest('.vp'),f=b.fases.find(x=>'gp-'+x.id===p.id);tree(b,f);
     loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const hit=ids.map(i=>M&&M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
@@ -4380,7 +4419,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
      w.innerHTML=crumb(`<b>${esc(D.nome)}</b>`)+`<h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(D.nome)}</h1><p class="lede">${esc(D.intro)}</p><p class="meta">${esc(D.atual)}</p>
      ${ini?`<a class="hcard ini" href="#/jogo/${g}/${ini.id}" style="display:flex;margin:16px 0"><span class="hi" aria-hidden="true">${ini.sym}</span><b>Nunca jogou? ${esc(ini.t)}</b><small>${esc(ini.d)}</small><em>Abrir →</em></a>`:''}
      <h2 id="gm-mans">Manuais</h2><div class="mgrid">${D.mans.filter(z=>!z.ini).map(card).join('')}</div>
-     <h2 id="gm-builds">Builds</h2><p>Ainda não tem build de ${esc(D.nome)} traduzida aqui. Quer uma? <a href="#pedido">Peça uma build</a> e diga qual é o jogo.</p>
+     <h2 id="gm-builds">Builds</h2><p>Ainda não tem build de ${esc(D.nome)} traduzida aqui. Quer uma? <a href="#/pedido/${g}">Peça uma build</a> e diga qual é o jogo.</p>
      <h3>Fontes</h3><ul>${D.fontes.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} ↗</a></li>`).join('')}</ul>
      <p class="meta">Site de fã, sem fins lucrativos. ${esc(D.nome)} é marca da Blizzard Entertainment.</p>`;
      gmSub([]);scrollTo(0,0);return}
@@ -4398,16 +4437,16 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const e0=$('#sideg0');e0.className='gemb '+(x?g:'poe2');e0.textContent=x?x[0]:'P2';$('#sideg1').textContent=x?x[1]:'Path of Exile 2';$('#side').setAttribute('aria-label','Menu de '+(x?x[1]:'Path of Exile 2'));
    if(!x){o.innerHTML='';return}
    const cur=(h,on)=>on?' cur" aria-current="page':'';
-   const top=`<div class="navr"><a href="#/jogo/${g}" class="nb home${cur(0,!mid)}"><span aria-hidden="true">⌂</span> Início de ${esc(x[1])}</a>${D?`<a href="#/jogo/${g}" class="nb" data-gsc="gm-builds"><span aria-hidden="true">⚔</span> Builds</a>`:''}<a href="#pedido" class="nb"><span aria-hidden="true">✉</span> Pedir uma build</a></div>`;
+   const top=`<div class="navr"><a href="#/jogo/${g}" class="nb home${cur(0,!mid)}"><span aria-hidden="true">⌂</span> Início de ${esc(x[1])}</a>${D?`<a href="#/jogo/${g}" class="nb" data-gsc="gm-builds"><span aria-hidden="true">⚔</span> Builds</a>`:''}<a href="#/pedido/${g}" class="nb"><span aria-hidden="true">✉</span> Pedir uma build</a></div>`;
    const mans=D?`<p class="sidet">Manuais de ${esc(x[1])}</p><div class="navr">${D.mans.map(m=>`<a href="#/jogo/${g}/${m.id}" class="nb${cur(0,m.id===mid)}"><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</a>`).join('')}</div>`:`<p class="sidet">Manuais</p><p class="meta" style="padding:0 10px">Os manuais de ${esc(x[1])} ainda estão sendo escritos.</p>`;
    o.innerHTML=top+mans+`<p class="meta" style="padding:12px 10px 0">Site de fã, sem fins lucrativos.</p>`};
   window.__sideGame=sideGame;
   document.addEventListener('click',e=>{const a=e.target.closest('[data-gsc]');if(!a)return;const t=document.getElementById(a.dataset.gsc);if(t&&location.hash==='#/jogo/'+a.getAttribute('href').split('/')[2]){e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})}});
-  addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/jogo/'))sideGame('poe2')});
+  addEventListener('hashchange',()=>{if(!/^#\/(jogo|pedido)/.test(location.hash))sideGame('poe2')});
   window.__drawJogo=arg=>{const [g,mid]=(arg||'').split('/'),x=GAMES[g];sideGame(g,mid);if(x&&GMC.has(g))gmLoad(g).then(D=>{if(location.hash.startsWith('#/jogo/'+g))sideGame(g,mid,D)}).catch(()=>{});$$('.topbar .game').forEach(a=>{const on=a.dataset.game===g||(!x&&a.dataset.game==='poe2');a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
    if(!x){$('#jogow').innerHTML='';gmSub([]);return}
    if(GMC.has(g)){gmDraw(g,mid);return}gmSub([]);
-   $('#jogow').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>${esc(x[1])}</b></nav><h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(x[1])}</h1><p class="lede">${esc(x[2])}</p><div class="callout"><p><b>Em breve.</b> Este jogo ainda não tem builds nem manuais traduzidos aqui. Por enquanto, o site cobre o <a href="#/">Path of Exile 2</a>.</p></div><p>Quer uma build de ${esc(x[1])} traduzida? Mande o link no pedido de build e diga qual é o jogo.</p><p><a class="btn" href="#pedido">Pedir uma build</a></p>`};
+   $('#jogow').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>${esc(x[1])}</b></nav><h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(x[1])}</h1><p class="lede">${esc(x[2])}</p><div class="callout"><p><b>Em breve.</b> Este jogo ainda não tem builds nem manuais traduzidos aqui. Por enquanto, o site cobre o <a href="#/">Path of Exile 2</a>.</p></div><p>Quer uma build de ${esc(x[1])} traduzida? Mande o link no pedido de build e diga qual é o jogo.</p><p><a class="btn" href="#/pedido/${g}">Pedir uma build</a></p>`};
   const metaB=BLDS.filter(b=>b.meta);$('#metae').hidden=metaB.length>0;
  }
  document.addEventListener('click',e=>{const b=e.target.closest('[data-bldf]');if(b){bF=b.dataset.bldf;drawHubs()}});
@@ -4529,7 +4568,7 @@ window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mai
   if(wipe){apply({});LS.set('poe2-sync',null);location.reload();return}ui();close()};
  $('#aclogout').addEventListener('click',()=>out(false));$('#acwipe').addEventListener('click',()=>out(true));
  /* pedidos de build vão para a tabela build_requests */
- window.__acReq=ON?async p=>{await api('/rest/v1/build_requests',{method:'POST',auth:!!ses,prefer:'return=minimal',body:{link:p.l,class:p.c||null,level:p.n?+p.n:null,difficulty:p.t||null,contact:p.k||null}});return true}:null;
+ window.__acReq=ON?async p=>{await api('/rest/v1/build_requests',{method:'POST',auth:!!ses,prefer:'return=minimal',body:{link:p.l,class:[p.g,p.c].filter(Boolean).join(' · ')||null,level:null,difficulty:p.t||null,contact:p.k||null}});return true}:null;
  setMode('in');ui();
  /* volta dos links de e-mail */
  let cb=null;try{cb=JSON.parse(sessionStorage.getItem('poe2-auth-cb'));sessionStorage.removeItem('poe2-auth-cb')}catch(e){}
