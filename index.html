@@ -745,7 +745,10 @@ nav.toc .nsep{flex:none;width:1px;margin:8px 6px;background:var(--line)}
 .hubq button,.fempty button,.lnk{font:inherit;font-size:13px;padding:6px 11px;min-height:34px;border-radius:99px;border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer}
 .hubq button:hover{border-color:var(--gold)}
 .lnk{border:0;background:none;color:var(--gold);text-decoration:underline;padding:0;min-height:0}
-.bgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.brh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.brh a{font-size:14px;font-weight:600}
+.brow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;cursor:grab;scrollbar-width:thin;overscroll-behavior-x:contain}.brow.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.brow.drag a{pointer-events:none}
+.brow>.bcard{flex:0 0 min(88%,440px);scroll-snap-align:start}
 @media (max-width:860px){.bgrid{grid-template-columns:1fr}}
 .bcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:18px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 140% at 0% 0%,rgba(229,72,79,.14),transparent 55%),linear-gradient(180deg,rgba(30,25,38,.95),rgba(18,15,24,.95));color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
 a.bcard:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.4)}
@@ -756,7 +759,7 @@ a.bcard:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 1
 .bc-ph span{font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
 .bc-ph span.on{border-color:#ff5a60;color:#fff;background:rgba(255,90,96,.18)}
 .bc-me{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:13px;color:var(--mute)}.bc-me b{color:var(--ink)}
-.bc-go{position:absolute;right:16px;top:16px;font-size:13px;font-weight:600;color:var(--gold)}
+.bc-go{grid-column:1/-1;justify-self:end;align-self:end;font-size:13px;font-weight:600;color:var(--gold)}
 @media (max-width:560px){.bcard{grid-template-columns:1fr}.bc-go{position:static}}
 .bcard.soon{border-style:dashed;background:transparent;opacity:.75}
 .hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -1035,7 +1038,7 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
  <div class="sidehd"><span class="gemb poe2" aria-hidden="true">P2</span><b>Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
  <div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a></div>
  <div class="scroll"><p class="sidet">Nesta página</p>
-  <a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#console" data-v="ini">Console</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
+  <a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#controles" data-v="ini">Controles</a><a href="#console" data-v="build">Controle (layout)</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
  </div>
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
  <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div>
@@ -1148,8 +1151,8 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
       <button type="button" class="hubsearch" data-gsq=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar: espírito, vendedor, loot filter, quest, Cyclone…</span><kbd>/</kbd></button>
       <div class="hubq"><span class="meta">Buscas rápidas:</span><button type="button" data-gsq="espírito">espírito</button><button type="button" data-gsq="vendedor">vendedor</button><button type="button" data-gsq="loot filter">loot filter</button><button type="button" data-gsq="weapon set">pontos de Weapon Set</button><button type="button" data-gsq="resistência">resistências</button><button type="button" data-gsq="greentusk">Greentusk</button></div>
     </div>
-    <h2>Builds</h2>
-    <div class="bgrid" id="homeb"></div>
+    <div class="brh"><h2>Builds recentes</h2><a href="#/builds">Ver todas as builds →</a></div>
+    <div class="brow" id="homeb" tabindex="0" aria-label="Builds recentes. Arraste para o lado para ver mais."></div>
     <h2>Por onde começar</h2>
     <div class="hgrid">
       <a class="hcard ini" href="#/iniciante"><span class="hi" aria-hidden="true">🎓</span><b>Área do Iniciante</b><small>Conceitos básicos, controles do PS5/Xbox/PC, glossário com quiz. Comece aqui se nunca jogou PoE 2.</small><em>Abrir →</em></a>
@@ -1167,8 +1170,8 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
     <h1 class="hh">Área do Iniciante</h1>
     <p class="lede">Tudo o que os guias de build dão como óbvio. Leia na ordem: conceitos, controles e glossário. Depois escolha uma build no <a href="#/">Início</a>.</p>
     <div class="hgrid three">
-      <a class="hcard" href="#conceitos"><span class="hi" aria-hidden="true">🧩</span><b>1. Conceitos básicos</b><small>Skill gems e supports, Weapon Sets, raridade dos itens, resistências, Spirit, Rage, Ascendancy.</small><em>Ler →</em></a>
-      <a class="hcard" href="#console"><span class="hi" aria-hidden="true">🎮</span><b>2. Controles</b><small>Botões padrão do PS5 e do Xbox e como montar a barra de skills no controle.</small><em>Ver →</em></a>
+      <a class="hcard" href="#conceitos"><span class="hi" aria-hidden="true">🧩</span><b>1. Conceitos básicos</b><small>Skill gems e supports, weapon sets, ascendancy, Spirit, Dodge Roll, raridade dos itens e resistências.</small><em>Ler →</em></a>
+      <a class="hcard" href="#controles"><span class="hi" aria-hidden="true">🎮</span><b>2. Controles</b><small>Botões padrão do PS5 e do Xbox e como montar a barra de skills no controle.</small><em>Ver →</em></a>
       <a class="hcard" href="#glossario"><span class="hi" aria-hidden="true">📖</span><b>3. Glossário e quiz</b><small>Todos os termos em inglês explicados, com um quiz para treinar.</small><em>Treinar →</em></a>
     </div>
     <h3>Manuais recomendados para quem está começando</h3>
@@ -1180,17 +1183,17 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 <section class="band alt" id="conceitos" data-view="ini">
   <div class="wrap">
     <h2>Conceitos básicos</h2>
-    <p>Os sistemas que aparecem em qualquer guia de build. Passe o mouse ou toque nos termos sublinhados para ver a definição.</p>
+    <p>Os sistemas que aparecem em qualquer guia. Passe o mouse ou toque nos termos sublinhados para ver a definição.</p>
     <div class="concept">
       <div class="card"><h4>Skill gem e supports</h4><p>No PoE 2, a skill é uma gem que você coloca na sua barra de skills. Cada skill tem espaços para <b class="t" data-k="support gem">support gems</b>, que mudam como ela funciona (mais área, mais velocidade, mais dano). As gems novas aparecem "brutas" (uncut) e você escolhe qual skill ou support criar com elas.</p></div>
-      <div class="card"><h4>Weapon sets</h4><p>Você pode ter mais de um conjunto de armas e prender cada skill a um deles. Nesta build, o <b class="t" data-k="weapon set">Set 1</b> é a espada de duas mãos (quase tudo) e o Set 3 tem duas armas de uma mão, com Greentusk, só para o combo de boss.</p></div>
-      <div class="card"><h4>Stances</h4><p>Posturas de combate do Duelist. <b class="t" data-k="ready stance">Ready Stance</b> prepara o golpe; <b class="t" data-k="blood stance">Blood Stance</b> é o modo de dano alto. Estar nos dois ao mesmo tempo é o que faz o Cyclone ficar forte.</p></div>
-      <div class="card"><h4>Spirit e buffs</h4><p><b class="t" data-k="spirit">Spirit</b> é um recurso que fica "reservado" por buffs permanentes, como Herald of Ash, Herald of Blood e Berserk. Você liga uma vez e eles ficam ativos: não precisa apertar nada em combate.</p></div>
-      <div class="card"><h4>Rage</h4><p><b class="t" data-k="rage">Rage</b> é um contador que sobe quando você bate e dá mais dano de ataque. Bloodied Blade e alguns supports geram Rage.</p></div>
-      <div class="card"><h4>Ascendancy</h4><p>A especialização da classe. Esta build usa <b class="t" data-k="master at arms">Master at Arms</b>. Você ganha os pontos completando os Trials ao longo do jogo; a ordem dos nós está na aba Passive Tree de cada fase.</p></div>
+      <div class="card"><h4>Weapon sets</h4><p>Você pode ter dois conjuntos de armas e trocar entre eles no meio da luta. Cada skill pode ficar presa a um <b class="t" data-k="weapon set">weapon set</b>, e a passive tree tem pontos que só valem com um set ativo. Muitos guias usam um set para limpar mapas e outro para chefes.</p></div>
+      <div class="card"><h4>Classes e ascendancies</h4><p>Cada classe começa num ponto diferente da passive tree. No Act 2 você faz o primeiro Trial e escolhe uma <b class="t" data-k="ascendancy">ascendancy</b>, a especialização da classe. Os outros pontos vêm de Trials seguintes. Veja todas no <a href="#/m/passivas">manual de Passivas e Ascendancies</a>.</p></div>
+      <div class="card"><h4>Spirit e buffs</h4><p><b class="t" data-k="spirit">Spirit</b> é um recurso que fica "reservado" por buffs permanentes, como Heralds, auras e minions. Você liga uma vez e eles ficam ativos: não precisa apertar nada em combate.</p></div>
+      <div class="card"><h4>Dodge Roll</h4><p>A rolagem de esquiva sai do caminho dos golpes e cancela animações. Em chefes, aprender a hora de rolar salva mais vidas do que qualquer item.</p></div>
+      <div class="card"><h4>Passive tree</h4><p>Cada level dá 1 ponto. Os nós grandes com nome são os <b class="t" data-k="notable">notables</b>; os que mudam regras do jogo são os <b class="t" data-k="keystone">keystones</b>. Guias dizem a ordem dos notables: preencha o caminho até eles.</p></div>
     </div>
 
-    <h3>Mais conceitos que valem para qualquer build</h3>
+    <h3>Mais conceitos</h3>
     <div class="concept">
       <div class="card"><h4>Raridade dos itens</h4><p>A cor do nome diz a raridade: <b>branco</b> (normal, sem modificadores), <b style="color:#8888ff">azul</b> (magic, até 2), <b style="color:#ffff77">amarelo</b> (<b class="t" data-k="rare">rare</b>, vários modificadores aleatórios) e <b style="color:#c8a46a">dourado</b> (<b class="t" data-k="unique">unique</b>, nome e efeitos fixos). Guias pedem uniques pelo nome e rares pelos atributos.</p></div>
       <div class="card"><h4>Resistências</h4><p>Reduzem o dano de fire, cold, lightning e chaos. O máximo normal é <b>75%</b>. Ao avançar na campanha, as resistências do personagem caem, então itens com resistência ficam cada vez mais importantes. Veja quais quests dão resistência no <a href="#/m/campanha">manual de Campanha</a>.</p></div>
@@ -1396,9 +1399,50 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 </section>
 
 
-<section class="band" id="console" data-view="ini">
+<section class="band" id="controles" data-view="ini">
   <div class="wrap">
-    <h2>Jogando no console (PlayStation e Xbox)</h2>
+    <h2>Controles: PC, PlayStation e Xbox</h2>
+    <p>O jogo funciona bem no controle. A tabela mostra o que cada botão faz por padrão. Dá para mudar tudo nas opções do jogo.</p>
+    <div class="scroll"><table class="stack defpad">
+      <thead><tr><th>PS5</th><th>Xbox</th><th>Função padrão</th><th>Dica</th></tr></thead>
+      <tbody>
+        <tr><td><kbd class="pb"><span class="c-cr">✕</span></kbd></td><td><kbd class="pb"><span class="c-a">A</span></kbd></td><td>Interagir (pegar item, falar com NPC, abrir porta)</td><td>Mantenha.</td></tr>
+        <tr><td><kbd class="pb"><span class="c-ci">○</span></kbd></td><td><kbd class="pb"><span class="c-b">B</span></kbd></td><td>Dodge Roll</td><td>Mantenha. É a sua defesa mais importante.</td></tr>
+        <tr><td><kbd class="pb"><span class="c-sq">□</span></kbd> <kbd class="pb"><span class="c-tr">△</span></kbd></td><td><kbd class="pb"><span class="c-x">X</span></kbd> <kbd class="pb"><span class="c-y">Y</span></kbd></td><td>Slots de skill</td><td>Suas skills principais.</td></tr>
+        <tr><td><kbd class="pb">R1</kbd></td><td><kbd class="pb">RB</kbd></td><td>Ataque básico</td><td>Se a sua build não usa ataque básico, troque por uma skill.</td></tr>
+        <tr><td><kbd class="pb">R2</kbd></td><td><kbd class="pb">RT</kbd></td><td>Slot de skill</td><td>Bom lugar para a skill que você segura.</td></tr>
+        <tr><td><kbd class="pb">L2</kbd> (segurar)</td><td><kbd class="pb">LT</kbd> (segurar)</td><td>Troca os botões da frente para o segundo conjunto de skills</td><td>Skills de uso ocasional e buffs.</td></tr>
+        <tr><td>D-pad ← →</td><td>D-pad ← →</td><td>Flasks de vida e de mana</td><td>Mantenha.</td></tr>
+        <tr><td>Touchpad (segurar)</td><td>Equivalente no Xbox (confira)</td><td>Roda de menus; a opção Skills reatribui as skills aos botões</td><td>É por aqui que você monta a sua barra.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="meta">A GGG não publicou um mapa oficial dos botões da 1.0; a tabela segue o padrão do Early Access, confirmado por vários guias. Confira no seu jogo se algo mudou. No PC, o Dodge Roll fica no Espaço e as skills ficam no mouse e nas teclas Q, W, E, R e T.</p>
+    <div class="two">
+      <div>
+        <h3>Dicas para montar a barra</h3>
+        <ul>
+          <li><b>Skill que você segura</b> (canalizada) vai no gatilho R2/RT, para o polegar ficar livre para os outros botões.</li>
+          <li>O <b>L2/LT</b> não recebe skill: ele é o modificador que abre o segundo conjunto.</li>
+          <li><b>Buffs permanentes</b> (Heralds, auras) não precisam ficar em botões rápidos: ligue uma vez e coloque nas posições menos acessíveis.</li>
+          <li><b>Dodge Roll</b> cancela qualquer animação. Se travou num golpe errado perto de um chefe, role primeiro e recomece.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fora do combate</h3>
+        <ul>
+          <li><b>Path of Building</b> não roda no console. Abra o código da build no celular ou no PC, num visualizador web como o pobb.in.</li>
+          <li><b>Regex de vendor:</b> digitar no teclado virtual é trabalhoso; prefira regex curtas.</li>
+          <li><b>Trade:</b> o site oficial de trade abre no navegador do celular.</li>
+          <li><b>Loot filter:</b> escolha o filtro na sua conta pelo site oficial e selecione nas opções do jogo. Veja o <a href="#/m/loot">manual de Loot filter</a>.</li>
+          <li><b>Leitura:</b> se joga longe da TV, aumente o tamanho da interface e do texto nas opções.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="console" data-view="build">
+  <div class="wrap">
+    <h2>Controle nesta build (PlayStation e Xbox)</h2>
     <p>O guia original foi escrito pensando no PC. A build funciona muito bem no controle, porque a skill principal, o <b class="t" data-k="cyclone">Cyclone</b>, é só <b>segurar um botão</b> e guiar com o analógico. O que exige mais atenção são os combos de duas skills. Abaixo há um layout de botões sugerido para cada fase. Ele é uma sugestão nossa, não do autor: ajuste nas opções de controle do jogo.</p>
     <div class="callout b"><p><b>Regra de ouro no controle:</b> a skill que você precisa <b>segurar</b> enquanto aperta outra (Bloodied Blade na campanha, Cyclone no endgame) vai no <b>gatilho R2/RT</b> ou num botão da frente que você segure com o polegar, deixando o outro livre. O <b>L2/LT</b> não pode receber skill: ele é o modificador que abre o segundo conjunto.</p></div>
     <h3>Botões padrão do controle</h3>
@@ -2167,7 +2211,7 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 <section class="band alt" id="glossario" data-view="ini">
   <div class="wrap">
     <h2>Glossário</h2>
-    <p>São os termos usados neste guia. Eles continuam em inglês porque é assim que aparecem no jogo e na comunidade.</p>
+    <p>Os termos que mais aparecem nos guias. Eles continuam em inglês porque é assim que aparecem no jogo e na comunidade.</p>
     <label for="gq" class="meta">Buscar termo</label><br>
     <input id="gq" class="gsearch" type="search" placeholder="Ex.: stance, leech, Greentusk" autocomplete="off">
     <button type="button" class="qzbtn" id="qzopen" aria-expanded="false" aria-controls="gquiz"><span aria-hidden="true">🎯</span> Treinar os termos (quiz)</button>
@@ -2214,6 +2258,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 window.__store=store;
 
+const GG={"skill gem": ["Mecânica", "A skill é uma gem que você coloca na barra de skills. Ela sobe de level com o personagem, e você escolhe quais supports vão nela."], "support gem": ["Mecânica", "Gem que muda uma skill ativa: mais área, mais velocidade, mais dano, efeitos novos. Cada skill tem um número limitado de espaços para supports."], "uncut gem": ["Mecânica", "Gem \"bruta\". Ao usar, você escolhe qual skill, support ou Spirit gem ela vira. O level da uncut define o level máximo da gem que sai dela."], "weapon set": ["Mecânica", "Você pode ter dois conjuntos de armas e trocar entre eles. Cada skill pode ficar presa a um set, e alguns pontos da passive tree só valem com um set ativo."], "spirit": ["Recurso", "Recurso que fica reservado por buffs permanentes (Heralds, auras, minions). Você liga uma vez e o buff fica ativo. Algumas quests dão Spirit extra."], "mana": ["Recurso", "Recurso gasto ao usar skills. Se acabar, você não consegue usar a skill até recuperar."], "life": ["Defesa", "Sua vida. Chegou a zero, o personagem morre. Vida alta é a base da defesa de quase toda build."], "rage": ["Mecânica", "Contador que sobe quando você acerta golpes corpo a corpo e aumenta o dano de ataque. Usado por algumas builds de melee."], "charges": ["Mecânica", "Cargas temporárias (Power, Frenzy, Endurance) que dão bônus enquanto duram. Algumas skills geram ou gastam charges."], "dodge roll": ["Mecânica", "A rolagem de esquiva. Sai do caminho de golpes e cancela animações. É a defesa mais importante de qualquer personagem."], "leech": ["Mecânica", "Recuperar vida ou mana a partir do dano que você causa."], "crit": ["Mecânica", "Golpe crítico: acerto que causa dano extra. \"Critical Hit Chance\" é a chance; \"Critical Damage Bonus\", o tamanho do extra."], "ailment": ["Mecânica", "Efeito negativo que um tipo de dano aplica: Ignite (fogo), Chill e Freeze (gelo), Shock (raio), Poison e Bleeding."], "shock": ["Mecânica", "Ailment de raio: o inimigo afetado recebe mais dano."], "freeze": ["Mecânica", "Ailment de gelo: o inimigo fica parado sem agir por um tempo."], "ignite": ["Mecânica", "Ailment de fogo: queima o inimigo, causando dano ao longo do tempo."], "curse": ["Mecânica", "Maldição que você coloca nos inimigos para enfraquecê-los (menos resistência, mais lentidão etc.)."], "damage over time": ["Mecânica", "Dano ao longo do tempo (DoT): queimaduras, venenos, sangramento e efeitos Chaos que vão tirando vida aos poucos."], "minion": ["Mecânica", "Criatura invocada que luta ao seu lado, como esqueletos e zumbis."], "totem": ["Mecânica", "Objeto que você coloca no chão e que usa uma skill sozinho por você."], "cooldown": ["Mecânica", "Tempo de espera até poder usar a skill de novo."], "attributes": ["Mecânica", "Strength (Str), Dexterity (Dex) e Intelligence (Int). Gems e itens pedem atributos mínimos para serem usados."], "rarity": ["Item", "A cor do nome do item: branco (normal), azul (magic), amarelo (rare) e dourado (unique)."], "rare": ["Item", "Item amarelo com vários modificadores aleatórios. Guias pedem rares pelos stats, não pelo nome."], "unique": ["Item", "Item com nome próprio e efeito fixo, em dourado. Guias pedem uniques pelo nome."], "affix": ["Item", "Modificador de item: prefixo ou sufixo. Ex.: \"+40 to maximum Life\"."], "implicit": ["Item", "Modificador que já vem na base do item, antes dos aleatórios."], "item level": ["Item", "ilvl: o level da área onde o item caiu. Define quais modificadores ele pode ter."], "base": ["Item", "O tipo do item (ex.: \"Rawhide Belt\", \"Ashen Staff\"). A base define o implicit e a defesa."], "socket": ["Item", "Espaço no item para encaixar runas e outros enfeites que dão bônus."], "rune": ["Item", "Encaixada nos sockets do item para dar bônus (Iron Rune, Soul Core, Idol...)."], "jewel": ["Item", "Pedra encaixada em sockets da passive tree. Dá bônus como um pequeno item."], "flask": ["Item", "Poção de vida ou mana. Recarrega matando monstros. Troque sempre por uma do seu level."], "charm": ["Item", "Utilitário que se ativa sozinho em situações específicas (ex.: contra freeze ou stun)."], "quality": ["Item", "Qualidade (até 20%). Nas armas e armaduras aumenta o dano ou a defesa; nas gems, dá um bônus extra."], "currency": ["Item", "Orbs e fragmentos usados para criar e melhorar itens. Também funcionam como \"dinheiro\" no trade."], "orb of transmutation": ["Item", "Transforma um item branco em magic (azul)."], "orb of augmentation": ["Item", "Adiciona um modificador a um item magic que ainda tem espaço."], "regal orb": ["Item", "Transforma um item magic em rare, adicionando um modificador."], "exalted orb": ["Item", "Adiciona um modificador aleatório a um item rare. É a principal moeda de trade."], "chaos orb": ["Item", "Troca um modificador aleatório de um item rare por outro."], "divine orb": ["Item", "Rerrola os valores dos modificadores de um item. Moeda de alto valor no trade."], "vaal orb": ["Item", "Corrompe o item com um resultado aleatório. Depois disso, o item não pode mais ser alterado."], "anointment": ["Item", "Unção no amuleto que libera um notable da passive tree sem gastar ponto."], "resistances": ["Defesa", "Reduzem o dano de fire, cold, lightning e chaos. O máximo normal é 75%. As elementais devem ficar no máximo (cap) no endgame."], "armour": ["Defesa", "Reduz o dano físico de golpes."], "evasion": ["Defesa", "Chance de desviar de ataques."], "energy shield": ["Defesa", "ES: escudo de energia que absorve dano antes da vida e recarrega sozinho."], "block": ["Defesa", "Chance de bloquear um golpe com escudo ou focus."], "stun threshold": ["Defesa", "Quanto dano você aguenta antes de ser atordoado."], "passive tree": ["Árvore", "A árvore de passivas: cada level dá 1 ponto para pegar um nó."], "notable": ["Árvore", "Nó grande da passive tree, com um efeito forte e um nome."], "keystone": ["Árvore", "Nó que muda uma regra do jogo, geralmente com uma vantagem e uma desvantagem."], "ascendancy": ["Árvore", "Subclasse. Cada classe tem algumas para escolher. Os pontos vêm dos Trials of Ascendancy."], "trial of ascendancy": ["Árvore", "Provação que dá pontos de ascendancy. A primeira é no Act 2; depois há outras na campanha e no endgame."], "respec": ["Árvore", "Desfazer pontos da passive tree para colocá-los em outro lugar. Custa gold."], "build": ["Termo", "O \"jeito\" de montar o personagem: skills, supports, itens e passive tree trabalhando juntos."], "league": ["Termo", "Temporada nova com uma mecânica própria. Todo mundo começa do zero; no fim, os personagens vão para a liga Standard."], "league starter": ["Termo", "Build que funciona começando do zero numa league nova, sem itens caros."], "campaign": ["Termo", "A história do jogo, dividida em Acts. Depois dela vem o endgame."], "endgame": ["Termo", "O conteúdo depois da campanha: mapas (Waystones), Atlas, chefes pinnacle."], "waystone": ["Termo", "O \"mapa\" do endgame. Tem tier: quanto maior, mais difícil e melhores as recompensas."], "atlas": ["Termo", "O mundo do endgame, onde você escolhe quais mapas fazer e evolui sua própria árvore de Atlas."], "pinnacle": ["Termo", "Chefe mais difícil do endgame."], "clear": ["Termo", "Velocidade para limpar um mapa cheio de monstros."], "single target": ["Termo", "Dano em um único alvo, como um chefe."], "aoe": ["Termo", "Area of Effect: dano em área."], "dps": ["Termo", "Damage per second: dano por segundo."], "meta": ["Termo", "As builds mais jogadas e fortes no momento."], "nerf": ["Termo", "Quando um patch deixa algo mais fraco. O contrário é buff."], "qol": ["Termo", "Quality of Life: não aumenta o poder, só deixa o jogo mais confortável."], "regex": ["Termo", "Padrão de busca de texto. Colado na loja de um NPC ou no baú, destaca os itens que batem com ele."], "loot filter": ["Termo", "Filtro que esconde ou destaca itens no chão, para você não perder tempo com lixo."], "trade": ["Termo", "Comprar e vender itens com outros jogadores, pelo site oficial ou dentro do jogo."], "vendor": ["Termo", "NPC que vende e compra itens na cidade."], "gold": ["Termo", "Cai dos monstros. Serve para comprar dos vendedores, apostar em itens (gamble) e fazer respec."], "pob": ["Ferramenta", "Path of Building: programa gratuito da comunidade que simula a build. Muitos guias dão um código de PoB."]};
+const ggcat=k=>{const c=GG[k][0];return c==='Recurso'?'Mecânica':c==='Ferramenta'?'Termo':c};const GGCATS=["Mecânica", "Item", "Defesa", "Árvore", "Termo"];
 /* ---------- Glossário ---------- */
 const G={
  // skills
@@ -2903,7 +2949,7 @@ $('#fix').addEventListener('change',fbar);fbar();
 /* ---------- Glossário ---------- */
 const title=k=>k.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/ Of /g,' of ').replace(/ The /g,' the ').replace(/^Aoe$/,'AoE').replace(/^Qol$/,'QoL').replace(/^Dps$/,'DPS').replace(/^Pob$/,'PoB').replace(/^T16$/,'T15 / T16').replace(/^Rage I$/,'Rage (support)').replace(/'S\b/g,"'s");
 const gl=$('#glos');
-const drawG=q=>{q=(q||'').toLowerCase().trim();const ks=Object.keys(G).filter(k=>!q||k.includes(q)||G[k][1].toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b));gl.innerHTML=ks.length?ks.map(k=>`<div><b>${gi(title(k),28)}${esc(title(k))}</b><small>${esc(G[k][0])}</small><p>${esc(G[k][1])}</p></div>`).join(''):'<p class="meta">Nenhum termo encontrado.</p>'};
+const drawG=q=>{q=(q||'').toLowerCase().trim();const ks=Object.keys(GG).filter(k=>!q||k.includes(q)||GG[k][1].toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b));gl.innerHTML=ks.length?ks.map(k=>`<div><b>${esc(title(k))}</b><small>${esc(GG[k][0])}</small><p>${esc(GG[k][1])}</p></div>`).join(''):'<p class="meta">Nenhum termo encontrado.</p>'};
 $('#gq').addEventListener('input',e=>drawG(e.target.value));drawG('');
 
 
@@ -3193,15 +3239,15 @@ const GCATS=['Mecânica','Skill','Support','Unique','Outros'];
 let gF='all';
 const gf=document.createElement('div');gf.className='gl chips';gf.id='gfc';gf.setAttribute('role','group');gf.setAttribute('aria-label','Filtrar glossário');$('#gq').insertAdjacentElement('afterend',gf);
 const drawG2=()=>{const q=($('#gq').value||'').toLowerCase().trim();
- gf.innerHTML=chipBtns([['all','Tudo',Object.keys(G).length],...GCATS.map(c=>[c,c,Object.keys(G).filter(k=>gcat(k)===c).length])],gF,'gf');
- const ks=Object.keys(G).filter(k=>(gF==='all'||gcat(k)===gF)&&(!q||k.includes(q)||G[k][1].toLowerCase().includes(q))).sort((a,b)=>a.localeCompare(b));
- gl.innerHTML=ks.length?ks.map((k,i)=>`<div class="fade-in" style="animation-delay:${Math.min(i,24)*15}ms"><b>${gi(title(k),28)}${esc(title(k))}</b><small>${esc(G[k][0])}</small><p>${esc(G[k][1])}</p></div>`).join(''):'<p class="meta">Nenhum termo encontrado.</p>';queueGlide()};
+ gf.innerHTML=chipBtns([['all','Tudo',Object.keys(GG).length],...GGCATS.map(c=>[c,c,Object.keys(GG).filter(k=>ggcat(k)===c).length])],gF,'gf');
+ const ks=Object.keys(GG).filter(k=>(gF==='all'||ggcat(k)===gF)&&(!q||k.includes(q)||GG[k][1].toLowerCase().includes(q))).sort((a,b)=>a.localeCompare(b));
+ gl.innerHTML=ks.length?ks.map((k,i)=>`<div class="fade-in" style="animation-delay:${Math.min(i,24)*15}ms"><b>${esc(title(k))}</b><small>${esc(GG[k][0])}</small><p>${esc(GG[k][1])}</p></div>`).join(''):'<p class="meta">Nenhum termo encontrado.</p>';queueGlide()};
 gf.addEventListener('click',e=>{const b=e.target.closest('[data-gf]');if(b){gF=b.dataset.gf;drawG2()}});
 $('#gq').addEventListener('input',drawG2);drawG2();
 
 /* ---------- Tooltip ---------- */
 const tip=$('#tip');let pinned=null;
-const place=el=>{const k=el.dataset.k,g=G[k];if(!g)return;const fm=FARM.find(f=>f.k===gnorm(k));tip.innerHTML=`<div class="th">${gi(title(k),44)}<b>${esc(title(k))} · ${esc(g[0])}</b></div>${esc(g[1])}${fm?`<a class="tipgo" href="#/item/${fm.id}"><span>Fonte fixa: ${esc(fm.src)}</span><b>Como conseguir: passo a passo →</b></a>`:''}`;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'};
+const place=el=>{const k=el.dataset.k,g=(el.closest('[data-view="ini"]')&&GG[k])||G[k]||GG[k];if(!g)return;const fm=FARM.find(f=>f.k===gnorm(k));tip.innerHTML=`<div class="th">${gi(title(k),44)}<b>${esc(title(k))} · ${esc(g[0])}</b></div>${esc(g[1])}${fm?`<a class="tipgo" href="#/item/${fm.id}"><span>Fonte fixa: ${esc(fm.src)}</span><b>Como conseguir: passo a passo →</b></a>`:''}`;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'};
 const hide=()=>{tip.style.display='none';pinned=null};
 document.addEventListener('mouseover',e=>{const t=e.target.closest('.t');if(t&&!pinned){clearTimeout(tipT);place(t)}});
 let tipT=0;document.addEventListener('mouseout',e=>{if(e.target.closest('.t')&&!pinned){clearTimeout(tipT);tipT=setTimeout(()=>{if(!tip.matches(':hover'))hide()},350)}});tip.addEventListener('mouseleave',()=>{if(!pinned)hide()});tip.addEventListener('click',e=>{if(e.target.closest('.tipgo'))hide()});
@@ -3492,7 +3538,7 @@ var MANS=[
  ITEMS.forEach(i=>IDX.push({g:'Itens',n:i.n,d:i.h||'',ic:i.n,go:()=>{$('#itq').value=i.n;itF='all';itP='all';drawIt();$('#itpanel').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}}));
  V.forEach(v=>IDX.push({g:'Fases da build',n:v.tab+' · '+v.main,d:v.intro,sym:'⚔',go:()=>{const a=document.createElement('a');a.dataset.go=v.id;a.href='#'+v.id;document.body.append(a);a.click();a.remove();$('#variantes').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  CAMPD.forEach(c=>IDX.push({g:'Campanha',n:c.n,d:(c.a<7?'Act '+c.a:'Endgame')+' · '+c.ar+' · '+c.r,sym:'⚑',go:()=>{setWk(c.a);$('#quests').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
- Object.entries(G).forEach(([k,v])=>IDX.push({g:'Glossário',n:k.replace(/\b\w/g,m=>m.toUpperCase()),d:v[0]+' · '+v[1],sym:'≡',ic:GM.idx[gnorm(k)]!=null?k:null,go:()=>{const q=$('#gq');q.value=k;q.dispatchEvent(new Event('input'));$('#glossario').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
+ Object.entries(GG).forEach(([k,v])=>IDX.push({g:'Glossário',n:k.replace(/\b\w/g,m=>m.toUpperCase()),d:v[0]+' · '+v[1],sym:'≡',ic:null,go:()=>{const q=$('#gq');q.value=k;q.dispatchEvent(new Event('input'));$('#glossario').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  $$('#side .scroll a').forEach(a=>IDX.push({g:'Seções',n:a.textContent,d:'Ir para a seção',sym:'§',go:()=>{location.hash=a.getAttribute('href')}}));
  [['Início','#/','Builds, Área do Iniciante e Manuais','⌂','inicio home pagina inicial'],['Cyclone Duelist','#/build/cyclone-duelist','Página da build: fases, árvore, skills, itens','⚔','build duelist cyclone charged slash'],['ED Contagion Infernalist','#/build/edc-infernalist','Build de Witch Infernalist: Essence Drain, Contagion, Demon Form','⚔','build witch infernalist essence drain contagion demon form soulrend soul extraction bruxa caos chaos'],['Área do Iniciante','#/iniciante','Conceitos, controles e glossário com quiz','🎓','iniciante comecar novato basico conceitos controle'],['Manuais','#/manuais','Todos os manuais, com busca','📚','manual manuais guia sistema']].forEach(([n,h,d,sym,kw])=>IDX.push({g:'Páginas',n,d,sym,kw,go:()=>{location.hash=h}}));
  MANS.filter(m=>!m.soon).forEach(m=>IDX.push({g:'Manuais',n:'Manual: '+m.t,d:m.d,sym:m.sym,kw:m.kw,go:()=>{location.hash='#/m/'+m.id}}));
@@ -3591,26 +3637,26 @@ var MANS=[
 {
  const box=$('#gquiz'),ob=$('#qzopen');let cat='all',cur=null,ok=0,tot=0,stk=0,best=+store.get('cd-qzbest',0)||0,miss=[],recent=[];
  const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- const pool=()=>Object.keys(G).filter(k=>G[k][1].length>25&&(cat==='all'||gcat(k)===cat));
+ const pool=()=>Object.keys(GG).filter(k=>GG[k][1].length>25&&(cat==='all'||ggcat(k)===cat));
  const mask=(k,t)=>{let o=t;[k,title(k),k.replace(/s$/,'')].forEach(w=>{if(w.length>2)o=o.replace(new RegExp(rx(w),'gi'),'▢▢▢')});return o};
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const sc=()=>{$('#qzsc').innerHTML=`<span>Acertos <b>${ok}/${tot}</b></span><span>Sequência <b>${stk}</b></span><span>Recorde <b>${best}</b></span>`};
- const cats=()=>{$('#qzcat').innerHTML=chipBtns([['all','Tudo'],...GCATS.map(c=>[c,c])].filter(([c])=>c==='all'||Object.keys(G).filter(k=>gcat(k)===c&&G[k][1].length>25).length>=4),cat,'qzc')};
+ const cats=()=>{$('#qzcat').innerHTML=chipBtns([['all','Tudo'],...GGCATS.map(c=>[c,c])].filter(([c])=>c==='all'||Object.keys(GG).filter(k=>ggcat(k)===c&&GG[k][1].length>25).length>=4),cat,'qzc')};
  const next=()=>{const P=pool();if(P.length<4)return;
   let k=null;const due=miss.find(m=>m.at<=tot&&P.includes(m.k));if(due){k=due.k;miss=miss.filter(m=>m!==due)}
   if(!k){const C=P.filter(x=>!recent.includes(x));k=C[Math.floor(Math.random()*C.length)]||P[0]}
   recent=[k,...recent].slice(0,Math.min(12,P.length-4));
-  const same=shuf(P.filter(x=>x!==k&&gcat(x)===gcat(k))),other=shuf(P.filter(x=>x!==k&&gcat(x)!==gcat(k)));
+  const same=shuf(P.filter(x=>x!==k&&ggcat(x)===ggcat(k))),other=shuf(P.filter(x=>x!==k&&ggcat(x)!==ggcat(k)));
   const opts=shuf([k,...[...same,...other].slice(0,3)]);cur={k,opts,done:0};
-  $('#qzq').innerHTML=`<small>${esc(G[k][0])}</small>${esc(mask(k,G[k][1]))}`;
-  $('#qzo').innerHTML=opts.map((o,i)=>`<button type="button" data-qzo="${esc(o)}"><kbd>${i+1}</kbd>${gi(title(o),26)}<span>${esc(title(o))}</span></button>`).join('');
+  $('#qzq').innerHTML=`<small>${esc(GG[k][0])}</small>${esc(mask(k,GG[k][1]))}`;
+  $('#qzo').innerHTML=opts.map((o,i)=>`<button type="button" data-qzo="${esc(o)}"><kbd>${i+1}</kbd><span>${esc(title(o))}</span></button>`).join('');
   $('#qzf').innerHTML='';$('#qzf').className='qzf';$('#qznext').disabled=true;$('#qzk').textContent='Toque na resposta ou use as teclas 1–4.';
   box.classList.remove('flip');void box.offsetWidth;if(!RM)box.classList.add('flip')};
  const pick=o=>{if(!cur||cur.done)return;cur.done=1;tot++;const right=o===cur.k;
   $$('#qzo button').forEach(b=>{b.disabled=true;if(b.dataset.qzo===cur.k)b.classList.add('ok');else if(b.dataset.qzo===o)b.classList.add('no')});
   if(right){ok++;stk++;if(stk>best){best=stk;store.set('cd-qzbest',best)}}else{stk=0;miss.push({k:cur.k,at:tot+3})}
   const f=$('#qzf');f.className='qzf '+(right?'ok':'no');
-  f.innerHTML=(right?`<b>Isso!</b> `:`<b>Era ${esc(title(cur.k))}.</b> `)+`<span>${esc(G[cur.k][1])}</span>`+(right?'':' <span class="meta">(vai voltar daqui a pouco para você revisar)</span>');
+  f.innerHTML=(right?`<b>Isso!</b> `:`<b>Era ${esc(title(cur.k))}.</b> `)+`<span>${esc(GG[cur.k][1])}</span>`+(right?'':' <span class="meta">(vai voltar daqui a pouco para você revisar)</span>');
   sc();$('#qznext').disabled=false;$('#qznext').focus({preventScroll:true});$('#qzk').textContent='Enter ou → para a próxima.'};
  const open=on=>{box.hidden=!on;ob.setAttribute('aria-expanded',on);ob.classList.toggle('on',on);if(on){cats();sc();next();box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}};
  ob.addEventListener('click',()=>open(box.hidden));$('#qzclose').addEventListener('click',()=>{open(false);ob.focus()});
@@ -4145,11 +4191,11 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  const drawHubs=()=>{
   if(cur==='home'||cur==='builds'){const lv=+store.get('cd-lvl',1)||1,ph=lv>=65?'early-endgame':lv>=46?'lvl46-65':lv>=23?'lvl23-46':'lvl1-23';const own=new Set(store.get('cd-own',[]));const cs2=store.get('cd-camp',{});
    const stp=CAMPD.filter(c=>c.p===3),dn=stp.filter(c=>cs2[c.id]).length;
-   const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter</span></div><h3>Cyclone / Charged Slash</h3><p>Campanha com Bloodied Blade + Charged Slash; no endgame, gira com Cyclone e explode packs com Herald of Blood. Guia de Ronarray, explicado em português.</p><div class="bc-ph">${V.map(v=>`<span class="${v.id===ph?'on':''}">${esc(v.tab)}</span>`).join('')}</div><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const edc=`<a class="bcard" href="#/build/edc-infernalist"><div class="bc-art"><span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(154%24)*72}px -${Math.floor(154/24)*72}px"></span></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Witch</span><span class="tag">Infernalist</span><span class="tag">League starter</span></div><h3>ED Contagion Infernalist</h3><p>Essence Drain + Contagion para limpar a tela, Demon Form na campanha e Soulrend ou Soul Extraction nos chefes. Guia de DEADRABB1T, explicado em português.</p><div class="bc-ph">${['Act 1','Act 2','Act 3','Act 4-6','Early Endgame','Endgame'].map(t=>`<span>${t}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`;const soon=`<div class="bcard soon"><div class="bc-art plus" aria-hidden="true">＋</div><div class="bc-b"><h3>Próxima build</h3><p>Mande o link e o HTML salvo de outro guia do Mobalytics e ele vira uma página aqui, com o mesmo formato.</p></div></div>`;
-   $('#homeb').innerHTML=cyc+edc+soon;
+   const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter</span></div><h3>Cyclone / Charged Slash</h3><p>Campanha com Bloodied Blade + Charged Slash; no endgame, gira com Cyclone e explode packs com Herald of Blood. Guia de Ronarray, explicado em português.</p><div class="bc-ph">${V.map(v=>`<span class="${v.id===ph?'on':''}">${esc(v.tab)}</span>`).join('')}</div><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const edc=`<a class="bcard" href="#/build/edc-infernalist"><div class="bc-art"><span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(154%24)*72}px -${Math.floor(154/24)*72}px"></span></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Witch</span><span class="tag">Infernalist</span><span class="tag">League starter</span></div><h3>ED Contagion Infernalist</h3><p>Essence Drain + Contagion para limpar a tela, Demon Form na campanha e Soulrend ou Soul Extraction nos chefes. Guia de DEADRABB1T, explicado em português.</p><div class="bc-ph">${['Act 1','Act 2','Act 3','Act 4-6','Early Endgame','Endgame'].map(t=>`<span>${t}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`;
+   $('#homeb').innerHTML=[edc,cyc.replace(/<div class="bc-me">[\s\S]*?<\/div><\/div><span class="bc-go">/,'</div><span class="bc-go">')].slice(0,8).join('');
    $('#bldf').innerHTML=chipBtns([['all','Todas',BLDS.length],...BCLS.map(c=>[c,c,BLDS.filter(b=>b.cls===c).length])],bF,'bldf');
    const BL=BLDS.filter(b=>bF==='all'||b.cls===bF);$('#bldc').innerHTML=`Mostrando <b>${BL.length}</b> de ${BLDS.length} build${BLDS.length>1?'s':''}`;
-   $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:b.id==='edc-infernalist'?edc:'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`)+soon;
+   $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:b.id==='edc-infernalist'?edc:'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`);
    $('#homem').innerHTML=MANS.map(mcard).join('');$('#hmanc').textContent=`${MANS.filter(m=>!m.soon).length} manuais prontos, explicados do zero, com busca por palavra-chave.`}
   if(cur==='ini')$('#inim').innerHTML=MANS.filter(m=>m.ini).map(mcard).join('');
   if(cur==='man')drawMan()};
@@ -4232,6 +4278,13 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
        setTimeout(()=>{if(hit&&box._fly){box.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>box._fly(hit[0]),RM?0:350)}},80)})}};
    }).catch(()=>{w.innerHTML='<div class="callout r"><p>Não deu para carregar a build. Confira a conexão e recarregue a página.</p></div>'})};
  }
+ {const r=$('#homeb');let d=null,moved=0;
+  r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,s:r.scrollLeft};moved=0});
+  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){moved=1;r.classList.add('drag')}r.scrollLeft=d.s-dx});
+  addEventListener('pointerup',()=>{if(!d)return;d=null;setTimeout(()=>r.classList.remove('drag'),0)});
+  r.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
+  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:RM?'auto':'smooth'});e.preventDefault()}});
+}
  // ---------- menu lateral, jogos e meta builds
  {const side=$('#side'),ov=$('#sideov'),ob=$('#sideopen'),mq=matchMedia('(min-width:1100px)');
   const setSide=on=>{side.classList.toggle('open',on);ov.hidden=!on;ob.setAttribute('aria-expanded',String(on));document.body.classList.toggle('sidelock',on&&!mq.matches);if(on&&!mq.matches)$('#sidex').focus()};
