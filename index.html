@@ -3300,6 +3300,7 @@ $$('.t:not([tabindex])').forEach(t=>t.tabIndex=0);
 let TD=null,TDp=null;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loadTree=()=>{
+ if(!window.__PTTREE&&!window.__PTTp)window.__PTTp=fetch('pt-tree.json').then(r=>r.json()).then(j=>{window.__PTTREE=j}).catch(()=>{});
  if(TD)return Promise.resolve(TD);
  if(TDp)return TDp;
  const prog=t=>$$('.tmsg').forEach(m=>m.textContent=t);
@@ -3336,16 +3337,16 @@ function fillChips(){
 const COL={m:'#e9cf8f',s1:'#e0414a',s3:'#8cc4ff',a:'#e9cf8f',nw:'#7fd18b',off:'#3a2f2d',bg:'#0d0a0a'};
 const SZ={main:[[44,'s'],[66,'n'],[92,'k'],[60,'j'],[40,'s'],[0,'st']],asc:[[46,'m'],[74,'M'],[74,'M'],[60,'j'],[46,'m'],[0,'am']]};
 const FR={s:76,n:108,k:146,j:104,m:80,M:116,st:300,am:130};
-const TYP=['Small passive','Notable','Keystone','Jewel socket','Atributo','Início'];
+const TYP=['Passiva pequena (small)','Notável (notable)','Pedra angular (keystone)','Encaixe de joia (jewel socket)','Atributo','Início'];
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 function makeView(box,nodes,edges,layers,opt){
  const cv=box.querySelector('canvas'),ctx=cv.getContext('2d');
- let AK=1,AD=0,AN='';
+ let AK=1,AD=0,AN='',AIMG=null;
  if(opt.ascIn){const A=opt.ascIn,src=new Map(A.nodes.map(n=>[n[0],n])),adj0=new Map();A.edges.forEach(e=>{(adj0.get(e[0])||adj0.set(e[0],[]).get(e[0])).push(e[1]);(adj0.get(e[1])||adj0.set(e[1],[]).get(e[1])).push(e[0])});
   const st=A.nodes.find(n=>n[3]===5&&(!A.name||n[4]&&n[4][0]===A.name))||src.get((A.sel||[])[0]);
   if(st){const comp=new Set([st[0]]),q=[st[0]];while(q.length){const a=q.pop();for(const b of adj0.get(a)||[])if(!comp.has(b)&&src.has(b)){comp.add(b);q.push(b)}}
    const L=[...comp].map(i=>src.get(i));let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;L.forEach(n=>{x0=Math.min(x0,n[1]);y0=Math.min(y0,n[2]);x1=Math.max(x1,n[1]);y1=Math.max(y1,n[2])});
-   const cx=(x0+x1)/2,cy=(y0+y1)/2,R=Math.max(...L.map(n=>Math.hypot(n[1]-cx,n[2]-cy)))||1;AK=Math.min(1,1000/R);AD=1180;AN=st[4]?st[4][0]:'';
+   const cx=(x0+x1)/2,cy=(y0+y1)/2,R=Math.max(...L.map(n=>Math.hypot(n[1]-cx,n[2]-cy)))||1;AK=Math.min(1,1000/R);AD=1180;AN=st[4]?st[4][0]:'';if(AN){AIMG=new Image();AIMG.onload=()=>{try{kick()}catch(_){}};AIMG.src='asc/'+AN.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webp'}
    nodes=new Map(nodes);L.forEach(n=>nodes.set(n[0],[n[0],(n[1]-cx)*AK,(n[2]-cy)*AK,n[3],n[4],n[5],1]));
    edges=edges.concat(A.edges.filter(e=>comp.has(e[0])&&comp.has(e[1])).map(e=>e.length===5?[e[0],e[1],(e[2]-cx)*AK,(e[3]-cy)*AK,e[4]*AK]:e));
    const as=(A.sel||[]).filter(i=>comp.has(i));layers={...layers,a:as.length?[st[0],...as]:[]}}}
@@ -3371,8 +3372,8 @@ function makeView(box,nodes,edges,layers,opt){
  }
  function draw(now=performance.now()){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=COL.bg;ctx.fillRect(0,0,W,H);
-  if(AD){const r=AD*sc;ctx.beginPath();ctx.arc(tx,ty,r,0,7);ctx.fillStyle='#17100f';ctx.fill();ctx.lineWidth=Math.max(1.5,sc*28);ctx.strokeStyle='#5c4a3a';ctx.stroke();ctx.lineWidth=Math.max(1,sc*8);ctx.strokeStyle='#a8875a';ctx.beginPath();ctx.arc(tx,ty,r*.965,0,7);ctx.stroke();
-   if(AN&&r>40){ctx.font=`700 ${Math.max(11,Math.min(22,r*.09))}px Cinzel,Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='#d8b26a';ctx.fillText(AN,tx,ty+r*.93)}}
+  if(AD){const r=AD*sc;ctx.beginPath();ctx.arc(tx,ty,r,0,7);ctx.fillStyle='#17100f';ctx.fill();if(AIMG&&AIMG.complete&&AIMG.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(tx,ty,r*.965,0,7);ctx.clip();ctx.globalAlpha=.5;ctx.drawImage(AIMG,tx-r,ty-r,2*r,2*r);ctx.globalAlpha=1;const gr=ctx.createRadialGradient(tx,ty,r*.2,tx,ty,r);gr.addColorStop(0,'rgba(10,8,8,.15)');gr.addColorStop(1,'rgba(10,8,8,.55)');ctx.fillStyle=gr;ctx.fillRect(tx-r,ty-r,2*r,2*r);ctx.restore()}ctx.lineWidth=Math.max(1.5,sc*28);ctx.strokeStyle='#5c4a3a';ctx.stroke();ctx.lineWidth=Math.max(1,sc*8);ctx.strokeStyle='#a8875a';ctx.beginPath();ctx.arc(tx,ty,r*.965,0,7);ctx.stroke();
+   if(AN&&r>40){ctx.font=`700 ${Math.max(11,Math.min(22,r*.09))}px Cinzel,Georgia,serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillStyle='#d8b26a';ctx.fillText((window.__PTN&&__PTN[AN])||AN,tx,ty+r*.93)}}
   ctx.lineCap='round';const lw=Math.max(1,sc*opt.lw);
   const path=e=>{const a=nodes.get(e[0]),b=nodes.get(e[1]);ctx.beginPath();
    if(e.length===5){const cx=e[2]*sc+tx,cy=e[3]*sc+ty,r=e[4]*sc;let a1=Math.atan2(a[2]-e[3],a[1]-e[2]),a2=Math.atan2(b[2]-e[3],b[1]-e[2]),d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;ctx.arc(cx,cy,r,a1,a1+d,d<0)}
@@ -3430,10 +3431,10 @@ function makeView(box,nodes,edges,layers,opt){
   for(const n of nodes.values()){const dx=n[1]*sc+tx-e.offsetX,dy=n[2]*sc+ty-e.offsetY,d=dx*dx+dy*dy;if(d<bd){bd=d;best=n}}
   if(!best||(!best[4]&&!lay.has(best[0]))){tipOff();cv.style.cursor='grab';return}
   cv.style.cursor='pointer';
-  const k=lay.get(best[0]);const nm=best[4]?best[4][0]:TYP[best[3]];const st=best[4]?best[4][1]:[];
-  const where=k?{m:'Alocado: árvore principal',a:'Alocado: ascendancy',s1:'Alocado: Weapon Set 1 (vermelho)',s3:'Alocado: Weapon Set 3 (azul)'}[k]:'Não alocado';
+  const k=lay.get(best[0]);const PTT=window.__PTTREE,pt=PTT&&localStorage.getItem('cd-ptn')!=='0'&&PTT[best[0]];const en=best[4]?best[4][0]:'';const nm=pt&&pt[0]?pt[0]:(en||TYP[best[3]]);const st=pt&&pt[1].length?pt[1]:(best[4]?best[4][1]:[]);
+  const where=k?{m:'Alocado: árvore principal',a:'Alocado: ascendancy',s1:'Alocado: Weapon Set 1 (vermelho)',s3:'Alocado: '+(opt.s3n||'Weapon Set 3')+' (azul)'}[k]:'Não alocado';
   const chg=cmp&&prev?(k&&!prev.has(best[0])?' · novo nesta fase':(!k&&prev.has(best[0])?' · removido nesta fase':'')):'';
-  ttip.innerHTML=`<div class="th">${best[5]>=0?`<i class="nic" style="${iconCss(best[5],40)}"></i>`:''}<div><b>${esc(nm)}</b><small>${esc(TYP[best[3]])} · ${esc(where+chg)}</small></div></div>${st.length?`<ul>${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`;
+  ttip.innerHTML=`<div class="th">${best[5]>=0?`<i class="nic" style="${iconCss(best[5],40)}"></i>`:''}<div><b>${esc(nm)}</b>${pt&&pt[0]&&en&&en!==pt[0]?`<small style="opacity:.75">${esc(en)}</small>`:''}<small>${esc(TYP[best[3]])} · ${esc(where+chg)}</small></div></div>${st.length?`<ul>${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`;
   ttip.hidden=false;
   const bw=box.clientWidth,tw2=ttip.offsetWidth,th=ttip.offsetHeight;let x=e.offsetX+16,y=e.offsetY+16;
   if(x+tw2>bw-6)x=Math.max(6,e.offsetX-tw2-16);if(y+th>H-6)y=Math.max(6,e.offsetY-th-16);ttip.style.left=x+'px';ttip.style.top=y+'px';
@@ -4317,7 +4318,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    loadTree().then(d=>{const i=b.fases.indexOf(f),pv=i>0?b.fases[i-1].tree:null;
     bx.forEach(x=>{x.dataset.done=1;x.querySelector('.tmsg')?.remove();
      if(x.dataset.kind==='asc'){const M=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));makeView(x,M,b.ascEdges,{a:f.tree.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a})}
-     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})});
+     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,s3n:'Weapon Set 2',ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})});
     const AM=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));
     p.querySelectorAll('[data-gnn]').forEach(c=>{if(c.dataset.ic)return;const M=c.dataset.asc?AM:d.N,ids=c.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const n=ids.map(z=>M.get(z)).find(z=>z&&z[4]&&z[4][0]===c.dataset.gnn);if(!n)return;c.dataset.ic=1;const ic=c.querySelector('.nic');if(ic&&n[5]>=0)ic.style.cssText=iconCss(n[5],26)});
     const cs=p.querySelector('.cmpstat');if(cs&&pv){const A=new Set([...pv.m,...pv.s1,...pv.s3]),B=new Set([...f.tree.m,...f.tree.s1,...f.tree.s3]);let ad=0,rm=0;B.forEach(z=>{if(!A.has(z))ad++});A.forEach(z=>{if(!B.has(z))rm++});cs.textContent=`+${ad} novos, −${rm} removidos em relação a ${b.fases[i-1].tab}`}
@@ -4502,12 +4503,12 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  <button type="button" class="linkb" id="acwipe">Sair e apagar o progresso deste aparelho (computador compartilhado)</button>
 </div>
 </div></div>
-<div class="fanm" id="fanm" role="dialog" aria-modal="true" aria-labelledby="fant" hidden><div class="fanb"><button type="button" class="fanx" id="fanx" aria-label="Fechar">✕</button><h2 id="fant">Bem-vindo ao Estudo PoE2</h2><p>Este é um <b>fan site</b> feito por fã, <b>sem fins lucrativos</b>: ninguém ganha nada com ele. É material de estudo de Path of Exile 2 em português.</p><small>Não tem afiliação com a Grinding Gear Games, com o Mobalytics nem com os autores dos guias originais. Path of Exile é marca da Grinding Gear Games.</small><button type="button" class="btn" id="fanok">OK, entendi</button></div></div>
+<div class="fanm" id="fanm" role="dialog" aria-modal="true" aria-labelledby="fant" hidden><div class="fanb"><button type="button" class="fanx" id="fanx" aria-label="Fechar">✕</button><h2 id="fant">Bem-vindo ao Estudo de Builds</h2><p>Este é um <b>site feito por fãs</b>, <b>sem fins lucrativos</b>: ninguém ganha nada com ele. É material de estudo, em português, de Path of Exile 2, Path of Exile e Diablo.</p><small>Não tem afiliação com a Grinding Gear Games, com a Blizzard Entertainment, com o Mobalytics nem com os autores dos guias originais. Path of Exile é marca da Grinding Gear Games. Diablo é marca da Blizzard Entertainment.</small><button type="button" class="btn" id="fanok">OK, entendi</button></div></div>
 <script>(()=>{const m=document.getElementById('fanm');let ok=false;try{ok=localStorage.getItem('cd-fan-ok')==='1'}catch(e){}
 const close=()=>{m.hidden=true;try{localStorage.setItem('cd-fan-ok','1')}catch(e){}};
 window.__fanOpen=()=>{m.hidden=false;document.getElementById('fanok').focus()};
 document.getElementById('fanok').onclick=close;document.getElementById('fanx').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});if(!ok)__fanOpen()})();</script>
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});__fanOpen()})();</script>
 <script>/* =================== contas (Supabase) =================== */
 /* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave "anon/publishable" é pública por natureza: pode ficar no site. */
 window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mails (confirmação e troca de senha) estiver configurado no Supabase */
@@ -4600,16 +4601,42 @@ window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mai
 
 <script>(()=>{const K='cd-ptn';let on=true;try{on=localStorage.getItem(K)!=='0'}catch(_){}
  const sw=document.getElementById('ptsw');if(sw){sw.checked=on;sw.addEventListener('change',()=>{try{localStorage.setItem(K,sw.checked?'1':'0')}catch(_){}location.reload()})}
- if(!on)return;
- const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CODE','PRE','CANVAS','KBD']);
+ const SKIP=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CODE','PRE','CANVAS','KBD','BUTTON','SUMMARY','A','LABEL']);
+ const SKIPN=new Set(['SCRIPT','STYLE','TEXTAREA','INPUT','SELECT','OPTION','CODE','PRE','CANVAS','KBD']);
  const RX=/^(\s*)(.+?)(\s*(?:×\s?\d+|\((?:gloves|luvas)\))?)(\s*)$/;
- let P=null;const nk=x=>x.replace(/[’',]/g,'').trim();
- const fix=root=>{if(!P||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3||t.length>60)return 2;const e=n.parentElement;if(!e||SKIP.has(e.tagName)||e.closest('.ptn,.enn,[data-noptn],#jogow,.reqpre'))return 2;return 1}});
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ let P=null,T=null,TR=null,AL={},NM={},DS={};const nk=x=>x.replace(/[’',]/g,'').trim();
+ const bad=e=>!e||SKIP.has(e.tagName)||e.closest('.ptn,.enn,.t,.kw,[data-noptn],#jogow,.reqpre,#tip,nav,.topbar,#side,.tabs,.sub,[role="tablist"]');
+ const quiet=e=>e.closest('.badge,.tag,.tags,.it ul,.st,.src,.tleg,.req,.pts,.prio,.dchips,.ttip,h1,h2,h3,h4,h5,.slot,.nm');
+ const fixNames=root=>{if(!P||!on)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3||t.length>60)return 2;const e=n.parentElement;if(!e||SKIPN.has(e.tagName)||e.closest('.ptn,.enn,[data-noptn],#jogow,.reqpre,.kw'))return 2;return 1}});
   const L=[];let n;while(n=w.nextNode()){const m=n.nodeValue.match(RX);if(m&&P[nk(m[2])])L.push([n,m])}
   L.forEach(([n,m])=>{const sp=document.createElement('span');sp.className='ptn';sp.dataset.en=m[2];sp.textContent=P[nk(m[2])];const en=document.createElement('small');en.className='enn';en.textContent=' ('+m[2]+')';const f=document.createDocumentFragment();if(m[1])f.append(m[1]);f.append(sp,en);if(m[3]||m[4])f.append((m[3]||'')+(m[4]||''));n.replaceWith(f)})};
+ const fixTerms=root=>{if(!TR)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3)return 2;return bad(n.parentElement)?2:1}});
+  const L=[];let n;while(n=w.nextNode()){TR.lastIndex=0;if(TR.test(n.nodeValue))L.push(n)}
+  L.forEach(n=>{const s=n.nodeValue,q=on&&!quiet(n.parentElement),f=document.createDocumentFragment();let last=0;TR.lastIndex=0;let m;
+   while(m=TR.exec(s)){const w0=m[2],key=T[w0]?w0:AL[w0],nm=!key&&NM[w0];if(!key&&!nm)continue;const st=m.index+m[1].length;f.append(s.slice(last,st));
+    const sp=document.createElement('span');sp.className='t kw';sp.tabIndex=0;if(nm){sp.dataset.nm=w0;if(q){sp.textContent=P[w0]||P[nk(w0)];const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';sp.append(en)}else sp.textContent=w0;f.append(sp);last=st+w0.length;continue}sp.dataset.kw=key;
+    if(q&&T[w0]&&T[w0][0].toLowerCase()!==w0.toLowerCase()){sp.textContent=T[w0][0];const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';sp.append(en)}else sp.textContent=w0;
+    f.append(sp);last=st+w0.length}
+   f.append(s.slice(last));n.replaceWith(f)})};
+ const fix=root=>{if(!root)return;fixNames(root);fixTerms(root)};
  let q=new Set(),t=0;const flush=()=>{t=0;const a=[...q];q.clear();a.forEach(e=>e.isConnected&&fix(e))};
- const mo=new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(x=>{const e=x.nodeType===1?x:x.parentElement;if(e)q.add(e)});if(m.type==='characterData'&&m.target.parentElement)q.add(m.target.parentElement)});if(!t)t=setTimeout(flush,30)});
- fetch('pt-names.json').then(r=>r.json()).then(j=>{P=j;window.__PTN=j;fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})}).catch(()=>{});
+ const mo=new MutationObserver(ms=>{ms.forEach(m=>{m.addedNodes.forEach(x=>{const e=x.nodeType===1?x:x.parentElement;if(e&&!e.closest('#tip'))q.add(e)});if(m.type==='characterData'&&m.target.parentElement)q.add(m.target.parentElement)});if(!t)t=setTimeout(flush,30)});
+ // tooltip dos termos
+ const tip=document.getElementById('tip');
+ const show=el=>{if(el.dataset.nm){const k=el.dataset.nm;let d=DS[k];tip.innerHTML=`<div class="th"><b>${esc(P[k]||P[nk(k)])} · ${esc(k)}</b></div>${(d=d||DS[k.replace(/’/g,"'")])?esc(d):'Nome deste item, skill ou passiva no jogo em português.'}`;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';return}const k=el.dataset.kw,v=T&&T[k];if(!v||!tip)return;tip.innerHTML=`<div class="th"><b>${esc(v[0])} · ${esc(k)}</b></div>${esc(v[1])}<div class="meta" style="margin-top:6px;font-size:11.5px">Texto de ajuda do próprio jogo, em português.</div>`;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(12,r.left),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-8)y=r.top-h-8;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px'};
+ document.addEventListener('mouseover',e=>{const k=e.target.closest('.kw');if(k)show(k)});
+ document.addEventListener('focusin',e=>{const k=e.target.closest('.kw');if(k)show(k)});
+ document.addEventListener('click',e=>{const k=e.target.closest('.kw');if(k)show(k)});
+ Promise.all([fetch('pt-names.json').then(r=>r.json()).catch(()=>null),fetch('pt-terms.json').then(r=>r.json()).catch(()=>null),fetch('skills-data.json').then(r=>r.json()).catch(()=>[]),fetch('supports-data.json').then(r=>r.json()).catch(()=>[])]).then(([a,b,sk,su])=>{P=a;window.__PTN=a;[...sk,...su].forEach(x=>{if(x.p)DS[x.n]=x.p});
+  const NSTOP=new Set(['Inferno','Paragon','Nightmare','Tear','Hunter','Malice','Fortress','Expanse','Extraction','Chain','Ring','Execute','Ruby','Sapphire','Combo','Gold','Base','Normal','Total','Animal','Idol','Rune','Mark','Power','Glory','Darkness','Act','Atlas','Sword','Equilibrium','Durability','Cadence']);
+  if(a)Object.keys(a).forEach(k=>{if(k.length>2&&!NSTOP.has(k)&&/^[A-Z]/.test(k))NM[k]=1});
+  if(b){T=b;window.__PTT=b;Object.keys(b).forEach(k=>{if(/ies$/.test(k))AL[k.slice(0,-3)+'y']=k;else if(/(ches|shes|sses|xes)$/.test(k))AL[k.slice(0,-2)]=k;else if(/s$/.test(k)&&!/ss$/.test(k))AL[k.slice(0,-1)]=k});
+   AL['Weapon Set']='Weapon Sets';AL['Wither']='Withered';AL['Shapeshift']='Shapeshifting';AL['Critical Hit']='Critical Hits';AL['Crit']='Critical Hits';AL['Resistance']='Resistances';AL['Persistent']='Persistent Skills';AL['Meta Gem']='Meta Gems';
+   Object.keys(AL).forEach(k=>{if(b[k]||k.length<3)delete AL[k]});
+   Object.keys(NM).forEach(k=>{if(b[k]||AL[k])delete NM[k]});const ks=[...Object.keys(b),...Object.keys(AL),...Object.keys(NM)].sort((x,y)=>y.length-x.length).map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&'));
+   TR=new RegExp('(^|[^A-Za-zÀ-ÿ0-9\\-])('+ks.join('|')+')(?![A-Za-zÀ-ÿ0-9])','g')}
+  fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
 })()</script>
 </body>
 </html>
