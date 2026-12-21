@@ -1,0 +1,1145 @@
+{
+"u": {
+"100,000 Steps": {
+"boss": "Echo of Varshan",
+"cls": "Barbarian"
+},
+"Overkill": {
+"boss": "Echo of Varshan",
+"cls": "Barbarian"
+},
+"Autumnal Crown": {
+"boss": "Echo of Varshan",
+"cls": "Druid"
+},
+"Greatstaff of the Crone": {
+"boss": "Echo of Varshan",
+"cls": "Druid"
+},
+"Stone of Vehemen": {
+"boss": "Echo of Varshan",
+"cls": "Druid"
+},
+"Hangman's Hand": {
+"boss": "Echo of Varshan",
+"cls": "Necromancer"
+},
+"The Hand of Naz": {
+"boss": "Echo of Varshan",
+"cls": "Necromancer"
+},
+"Seal of the Second Trumpet": {
+"boss": "Echo of Varshan",
+"cls": "Paladin"
+},
+"Wreath of Auric Laurel": {
+"boss": "Echo of Varshan",
+"cls": "Paladin"
+},
+"Death's Pavane": {
+"boss": "Echo of Varshan",
+"cls": "Rogue"
+},
+"Eaglehorn": {
+"boss": "Echo of Varshan",
+"cls": "Rogue"
+},
+"Pitfighter's Gull": {
+"boss": "Echo of Varshan",
+"cls": "Rogue"
+},
+"Levin Grasp": {
+"boss": "Echo of Varshan",
+"cls": "Sorcerer"
+},
+"Onyx Soul": {
+"boss": "Echo of Varshan",
+"cls": "Sorcerer"
+},
+"Raiment of the Sea": {
+"boss": "Echo of Varshan",
+"cls": "Sorcerer"
+},
+"Balazan's Maxtlatl": {
+"boss": "Echo of Varshan",
+"cls": "Spiritborn"
+},
+"Wound Drinker": {
+"boss": "Echo of Varshan",
+"cls": "Spiritborn"
+},
+"Ae'grom's Schism": {
+"boss": "Echo of Varshan",
+"cls": "Warlock"
+},
+"Seal of the Ophanim": {
+"boss": "Echo of Varshan",
+"cls": "Warlock"
+},
+"Thrice-Woven Nightmare": {
+"boss": "Echo of Varshan",
+"cls": "Warlock"
+},
+"Gohr's Devastating Grips": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Barbarian"
+},
+"Might of Qual-Kehk": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Barbarian"
+},
+"Hunter's Zenith": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Druid"
+},
+"The Basilisk": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Druid"
+},
+"Will of Stone": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Druid"
+},
+"Deathgrip": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Necromancer"
+},
+"The Mortacrux": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Necromancer"
+},
+"Bastion of Sir Matthias": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Paladin"
+},
+"Sunbrand": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Paladin"
+},
+"Desperate March": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Rogue"
+},
+"The Maestro": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Rogue"
+},
+"Strike of Stormhorn": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Sorcerer"
+},
+"The Oculus": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Sorcerer"
+},
+"Vision of the Firestorm": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Sorcerer"
+},
+"Peacemonger's Signet": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Spiritborn"
+},
+"Sunstained War-Crozier": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Spiritborn"
+},
+"Cage of Madness": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Warlock"
+},
+"Hands of the Worldbreaker": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Warlock"
+},
+"Seed of Horazon": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Warlock"
+},
+"Sire of Sin": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Warlock"
+},
+"Ring of the Ravenous": {
+"boss": "The Beast in the Ice",
+"cls": "Barbarian"
+},
+"The Relentless Heart": {
+"boss": "The Beast in the Ice",
+"cls": "Barbarian"
+},
+"Accord of the Wilds": {
+"boss": "The Beast in the Ice",
+"cls": "Druid"
+},
+"Airidah's Inexorable Will": {
+"boss": "The Beast in the Ice",
+"cls": "Druid"
+},
+"Malefic Crescent": {
+"boss": "The Beast in the Ice",
+"cls": "Druid"
+},
+"Deathless Visage": {
+"boss": "The Beast in the Ice",
+"cls": "Necromancer"
+},
+"Howl from Below": {
+"boss": "The Beast in the Ice",
+"cls": "Necromancer"
+},
+"Light's Rebuke": {
+"boss": "The Beast in the Ice",
+"cls": "Paladin"
+},
+"Sanctis of Kethamar": {
+"boss": "The Beast in the Ice",
+"cls": "Paladin"
+},
+"Orphan Maker": {
+"boss": "The Beast in the Ice",
+"cls": "Rogue"
+},
+"Saboteur's Signet": {
+"boss": "The Beast in the Ice",
+"cls": "Rogue"
+},
+"Gift of Frost": {
+"boss": "The Beast in the Ice",
+"cls": "Sorcerer"
+},
+"Starfall Coronet": {
+"boss": "The Beast in the Ice",
+"cls": "Sorcerer"
+},
+"Vox Omnium": {
+"boss": "The Beast in the Ice",
+"cls": "Sorcerer"
+},
+"Protection of the Prime": {
+"boss": "The Beast in the Ice",
+"cls": "Spiritborn"
+},
+"Scorn of the Earth": {
+"boss": "The Beast in the Ice",
+"cls": "Spiritborn"
+},
+"Hellhound's Sabatons": {
+"boss": "The Beast in the Ice",
+"cls": "Warlock"
+},
+"Kabraxis' Will": {
+"boss": "The Beast in the Ice",
+"cls": "Warlock"
+},
+"The Eightfold Idol": {
+"boss": "The Beast in the Ice",
+"cls": "Warlock"
+},
+"Fields of Crimson": {
+"boss": "Lord Zir",
+"cls": "Barbarian"
+},
+"Twin Strikes": {
+"boss": "Lord Zir",
+"cls": "Barbarian"
+},
+"Gathlen's Birthright": {
+"boss": "Lord Zir",
+"cls": "Druid"
+},
+"Unsung Ascetic's Wraps": {
+"boss": "Lord Zir",
+"cls": "Druid"
+},
+"Waxing Gibbous": {
+"boss": "Lord Zir",
+"cls": "Druid"
+},
+"Cruor's Embrace": {
+"boss": "Lord Zir",
+"cls": "Necromancer"
+},
+"Sanguivor, Blade of Zir": {
+"boss": "Lord Zir",
+"cls": "Necromancer"
+},
+"Judgment of Auriel": {
+"boss": "Lord Zir",
+"cls": "Paladin"
+},
+"Judicant's Glaivehelm": {
+"boss": "Lord Zir",
+"cls": "Paladin"
+},
+"Shroud of Khanduras": {
+"boss": "Lord Zir",
+"cls": "Rogue"
+},
+"Skyhunter": {
+"boss": "Lord Zir",
+"cls": "Rogue"
+},
+"The Umbracrux": {
+"boss": "Lord Zir",
+"cls": "Rogue"
+},
+"Fang of the Vipermagi": {
+"boss": "Lord Zir",
+"cls": "Sorcerer"
+},
+"Rimeblood": {
+"boss": "Lord Zir",
+"cls": "Sorcerer"
+},
+"Staff of Lam Esen": {
+"boss": "Lord Zir",
+"cls": "Sorcerer"
+},
+"Ring of the Midday Hunt": {
+"boss": "Lord Zir",
+"cls": "Spiritborn"
+},
+"Ring of Writhing Moon": {
+"boss": "Lord Zir",
+"cls": "Spiritborn"
+},
+"Dirge of Odium": {
+"boss": "Lord Zir",
+"cls": "Warlock"
+},
+"Elegy": {
+"boss": "Lord Zir",
+"cls": "Warlock"
+},
+"Fleshwrit Carapace": {
+"boss": "Lord Zir",
+"cls": "Warlock"
+},
+"Mantle of Mountain's Fury": {
+"boss": "Urivar",
+"cls": "Barbarian"
+},
+"Unbroken Chain": {
+"boss": "Urivar",
+"cls": "Barbarian"
+},
+"Dark Howl": {
+"boss": "Urivar",
+"cls": "Druid"
+},
+"Dolmen Stone": {
+"boss": "Urivar",
+"cls": "Druid"
+},
+"Kilt of Blackwing": {
+"boss": "Urivar",
+"cls": "Druid"
+},
+"Gospel of the Devotee": {
+"boss": "Urivar",
+"cls": "Necromancer"
+},
+"Will of Rathma": {
+"boss": "Urivar",
+"cls": "Necromancer"
+},
+"Cathedral's Song": {
+"boss": "Urivar",
+"cls": "Paladin"
+},
+"Herald's Morningstar": {
+"boss": "Urivar",
+"cls": "Paladin"
+},
+"Cassia's Grace": {
+"boss": "Urivar",
+"cls": "Rogue"
+},
+"Windforce": {
+"boss": "Urivar",
+"cls": "Rogue"
+},
+"Writhing Band of Trickery": {
+"boss": "Urivar",
+"cls": "Rogue"
+},
+"Flamescar": {
+"boss": "Urivar",
+"cls": "Sorcerer"
+},
+"Iceheart Brais": {
+"boss": "Urivar",
+"cls": "Sorcerer"
+},
+"Molten Band": {
+"boss": "Urivar",
+"cls": "Sorcerer"
+},
+"Band of First Breath": {
+"boss": "Urivar",
+"cls": "Spiritborn"
+},
+"Sunbird's Gorget": {
+"boss": "Urivar",
+"cls": "Spiritborn"
+},
+"Cowl of Malefic Torment": {
+"boss": "Urivar",
+"cls": "Warlock"
+},
+"Infernal Homunculus": {
+"boss": "Urivar",
+"cls": "Warlock"
+},
+"The Blade of Sight Aflame": {
+"boss": "Urivar",
+"cls": "Warlock"
+},
+"Dark Stalker's Medallion": {
+"boss": "Duriel, King of Maggots",
+"cls": "Barbarian"
+},
+"Rage of Harrogath": {
+"boss": "Duriel, King of Maggots",
+"cls": "Barbarian"
+},
+"Sabre of Tsasgal": {
+"boss": "Duriel, King of Maggots",
+"cls": "Barbarian"
+},
+"Fractured Runestone": {
+"boss": "Duriel, King of Maggots",
+"cls": "Druid"
+},
+"Greenwalker's Oath": {
+"boss": "Duriel, King of Maggots",
+"cls": "Druid"
+},
+"Mark of the Old Wolf": {
+"boss": "Duriel, King of Maggots",
+"cls": "Druid"
+},
+"Mutilator Plate": {
+"boss": "Duriel, King of Maggots",
+"cls": "Necromancer"
+},
+"Path of Trag'Oul": {
+"boss": "Duriel, King of Maggots",
+"cls": "Necromancer"
+},
+"The Undercrown": {
+"boss": "Duriel, King of Maggots",
+"cls": "Necromancer"
+},
+"Supplication": {
+"boss": "Duriel, King of Maggots",
+"cls": "Paladin"
+},
+"Ward of the White Dove": {
+"boss": "Duriel, King of Maggots",
+"cls": "Paladin"
+},
+"Bands of Ichorous Rose": {
+"boss": "Duriel, King of Maggots",
+"cls": "Rogue"
+},
+"Condemnation": {
+"boss": "Duriel, King of Maggots",
+"cls": "Rogue"
+},
+"Sea Lord's Fine Gloves": {
+"boss": "Duriel, King of Maggots",
+"cls": "Rogue"
+},
+"Blue Rose": {
+"boss": "Duriel, King of Maggots",
+"cls": "Sorcerer"
+},
+"Galvanic Azurite": {
+"boss": "Duriel, King of Maggots",
+"cls": "Sorcerer"
+},
+"Staff of Endless Rage": {
+"boss": "Duriel, King of Maggots",
+"cls": "Sorcerer"
+},
+"Widow's Web": {
+"boss": "Duriel, King of Maggots",
+"cls": "Spiritborn"
+},
+"Wushe Nak Pa": {
+"boss": "Duriel, King of Maggots",
+"cls": "Spiritborn"
+},
+"Gauntlets of Sheol": {
+"boss": "Duriel, King of Maggots",
+"cls": "Warlock"
+},
+"Morlu Fleshward": {
+"boss": "Duriel, King of Maggots",
+"cls": "Warlock"
+},
+"Rictus of Terror": {
+"boss": "Duriel, King of Maggots",
+"cls": "Warlock"
+},
+"Scourge of Duriel": {
+"boss": "Duriel, King of Maggots",
+"cls": "Warlock"
+},
+"Ancients' Oath": {
+"boss": "Andariel",
+"cls": "Barbarian"
+},
+"Emblem of Staalbreak": {
+"boss": "Andariel",
+"cls": "Barbarian"
+},
+"Hellhammer": {
+"boss": "Andariel",
+"cls": "Barbarian"
+},
+"Greenwalker's Signet": {
+"boss": "Andariel",
+"cls": "Druid"
+},
+"Insatiable Fury": {
+"boss": "Andariel",
+"cls": "Druid"
+},
+"Storm's Companion": {
+"boss": "Andariel",
+"cls": "Druid"
+},
+"Ebonpiercer": {
+"boss": "Andariel",
+"cls": "Necromancer"
+},
+"Kessime's Legacy": {
+"boss": "Andariel",
+"cls": "Necromancer"
+},
+"Lidless Wall": {
+"boss": "Andariel",
+"cls": "Necromancer"
+},
+"Argent Veil": {
+"boss": "Andariel",
+"cls": "Paladin"
+},
+"Dawnfire": {
+"boss": "Andariel",
+"cls": "Paladin"
+},
+"Assassin's Stride": {
+"boss": "Andariel",
+"cls": "Rogue"
+},
+"Beastfall Boots": {
+"boss": "Andariel",
+"cls": "Rogue"
+},
+"Deathmask of Nirmitruq": {
+"boss": "Andariel",
+"cls": "Rogue"
+},
+"Drognan's Anguish": {
+"boss": "Andariel",
+"cls": "Sorcerer"
+},
+"Esadora's Overflowing Cameo": {
+"boss": "Andariel",
+"cls": "Sorcerer"
+},
+"Orsivane": {
+"boss": "Andariel",
+"cls": "Sorcerer"
+},
+"Craze of the Dead God": {
+"boss": "Andariel",
+"cls": "Spiritborn"
+},
+"Jacinth Shell": {
+"boss": "Andariel",
+"cls": "Spiritborn"
+},
+"Anathema of the Primes": {
+"boss": "Andariel",
+"cls": "Warlock"
+},
+"Night Terror": {
+"boss": "Andariel",
+"cls": "Warlock"
+},
+"Scepter of the Three": {
+"boss": "Andariel",
+"cls": "Warlock"
+},
+"Bane of Ahjad-Den": {
+"boss": "Harbinger of Hatred",
+"cls": "Barbarian"
+},
+"Nomad's Longing Heart": {
+"boss": "Harbinger of Hatred",
+"cls": "Barbarian"
+},
+"Ugly Bastard Helm": {
+"boss": "Harbinger of Hatred",
+"cls": "Barbarian"
+},
+"Fleshrender": {
+"boss": "Harbinger of Hatred",
+"cls": "Druid"
+},
+"Ifeh's Dire Totem": {
+"boss": "Harbinger of Hatred",
+"cls": "Druid"
+},
+"Might of the Ursine": {
+"boss": "Harbinger of Hatred",
+"cls": "Druid"
+},
+"Blood Wake": {
+"boss": "Harbinger of Hatred",
+"cls": "Necromancer"
+},
+"Pact of Bone": {
+"boss": "Harbinger of Hatred",
+"cls": "Necromancer"
+},
+"The Gloom Ward": {
+"boss": "Harbinger of Hatred",
+"cls": "Necromancer"
+},
+"Gate of the Red Dawn": {
+"boss": "Harbinger of Hatred",
+"cls": "Paladin"
+},
+"Mantle of the Grey": {
+"boss": "Harbinger of Hatred",
+"cls": "Paladin"
+},
+"Etna's Lost Dagger": {
+"boss": "Harbinger of Hatred",
+"cls": "Rogue"
+},
+"Scoundrel's Leathers": {
+"boss": "Harbinger of Hatred",
+"cls": "Rogue"
+},
+"Shrouded Gift": {
+"boss": "Harbinger of Hatred",
+"cls": "Rogue"
+},
+"Flameweaver": {
+"boss": "Harbinger of Hatred",
+"cls": "Sorcerer"
+},
+"Sidhe Bindings": {
+"boss": "Harbinger of Hatred",
+"cls": "Sorcerer"
+},
+"Tal Rasha's Iridescent Loop": {
+"boss": "Harbinger of Hatred",
+"cls": "Sorcerer"
+},
+"Protean Heart": {
+"boss": "Harbinger of Hatred",
+"cls": "Spiritborn"
+},
+"Sepazontec": {
+"boss": "Harbinger of Hatred",
+"cls": "Spiritborn"
+},
+"Bridle of Tor'Baalos": {
+"boss": "Harbinger of Hatred",
+"cls": "Warlock"
+},
+"Spine of Tathamet": {
+"boss": "Harbinger of Hatred",
+"cls": "Warlock"
+},
+"The Fecund Seal": {
+"boss": "Harbinger of Hatred",
+"cls": "Warlock"
+},
+"Chainscourged Mail": {
+"boss": "The Butcher",
+"cls": "Barbarian"
+},
+"Ramaladni's Magnum Opus": {
+"boss": "The Butcher",
+"cls": "Barbarian"
+},
+"Ring of Red Furor": {
+"boss": "The Butcher",
+"cls": "Barbarian"
+},
+"Fury of the Wilds": {
+"boss": "The Butcher",
+"cls": "Druid"
+},
+"Heart of Azgar": {
+"boss": "The Butcher",
+"cls": "Druid"
+},
+"Purified Lightbringer": {
+"boss": "The Butcher",
+"cls": "Druid"
+},
+"Mace of King Leoric": {
+"boss": "The Butcher",
+"cls": "Necromancer"
+},
+"Red Blessing": {
+"boss": "The Butcher",
+"cls": "Necromancer"
+},
+"Vengeful Sinew": {
+"boss": "The Butcher",
+"cls": "Necromancer"
+},
+"March of the Stalwart Soul": {
+"boss": "The Butcher",
+"cls": "Paladin"
+},
+"Red Sermon": {
+"boss": "The Butcher",
+"cls": "Paladin"
+},
+"Cowl of the Nameless": {
+"boss": "The Butcher",
+"cls": "Rogue"
+},
+"Fist of the Iron Rose": {
+"boss": "The Butcher",
+"cls": "Rogue"
+},
+"Scoundrel's Kiss": {
+"boss": "The Butcher",
+"cls": "Rogue"
+},
+"Emberfury": {
+"boss": "The Butcher",
+"cls": "Sorcerer"
+},
+"Shanar's Resonance": {
+"boss": "The Butcher",
+"cls": "Sorcerer"
+},
+"Staff of Zerae": {
+"boss": "The Butcher",
+"cls": "Sorcerer"
+},
+"Hesha e Kesungi": {
+"boss": "The Butcher",
+"cls": "Spiritborn"
+},
+"Path of the Emissary": {
+"boss": "The Butcher",
+"cls": "Spiritborn"
+},
+"Hellbrand Signet": {
+"boss": "The Butcher",
+"cls": "Warlock"
+},
+"Lurid Pact": {
+"boss": "The Butcher",
+"cls": "Warlock"
+},
+"Moloch's Beating Flame": {
+"boss": "The Butcher",
+"cls": "Warlock"
+},
+"Nails of the Gore-Crowned": {
+"boss": "The Butcher",
+"cls": "Warlock"
+},
+"Battle Trance": {
+"boss": "Astaroth",
+"cls": "Barbarian"
+},
+"Hooves of the Mountain God": {
+"boss": "Astaroth",
+"cls": "Barbarian"
+},
+"The Third Blade": {
+"boss": "Astaroth",
+"cls": "Barbarian"
+},
+"Dirge of Airidah": {
+"boss": "Astaroth",
+"cls": "Druid"
+},
+"Mad Wolf's Glee": {
+"boss": "Astaroth",
+"cls": "Druid"
+},
+"Wildheart Hunger": {
+"boss": "Astaroth",
+"cls": "Druid"
+},
+"Blood Moon Breeches": {
+"boss": "Astaroth",
+"cls": "Necromancer"
+},
+"Bloodless Scream": {
+"boss": "Astaroth",
+"cls": "Necromancer"
+},
+"Ring of the Sacrilegious Soul": {
+"boss": "Astaroth",
+"cls": "Necromancer"
+},
+"Griswold's Opus": {
+"boss": "Astaroth",
+"cls": "Paladin"
+},
+"Herald of Zakarum": {
+"boss": "Astaroth",
+"cls": "Paladin"
+},
+"Asheara's Khanjar": {
+"boss": "Astaroth",
+"cls": "Rogue"
+},
+"Eyes in the Dark": {
+"boss": "Astaroth",
+"cls": "Rogue"
+},
+"Gladiator's Triumph": {
+"boss": "Astaroth",
+"cls": "Rogue"
+},
+"Esu's Heirloom": {
+"boss": "Astaroth",
+"cls": "Sorcerer"
+},
+"Fractured Winterglass": {
+"boss": "Astaroth",
+"cls": "Sorcerer"
+},
+"Hail of Verglas": {
+"boss": "Astaroth",
+"cls": "Sorcerer"
+},
+"Echo of Kwatli": {
+"boss": "Astaroth",
+"cls": "Spiritborn"
+},
+"Ring of the Midnight Sun": {
+"boss": "Astaroth",
+"cls": "Spiritborn"
+},
+"Rod of Kepeleke": {
+"boss": "Astaroth",
+"cls": "Spiritborn"
+},
+"Bindings of Attrition": {
+"boss": "Astaroth",
+"cls": "Warlock"
+},
+"Footfalls of the Waning World": {
+"boss": "Astaroth",
+"cls": "Warlock"
+},
+"Hecaton Chasm": {
+"boss": "Astaroth",
+"cls": "Warlock"
+},
+"Litany of Sable": {
+"boss": "Astaroth",
+"cls": "Warlock"
+},
+"Arreat's Bearing": {
+"boss": "Bartuc",
+"cls": "Barbarian"
+},
+"The Open Eye of Gorgorra": {
+"boss": "Bartuc",
+"cls": "Barbarian"
+},
+"Tuskhelm of Joritz the Mighty": {
+"boss": "Bartuc",
+"cls": "Barbarian"
+},
+"Earthbreaker": {
+"boss": "Bartuc",
+"cls": "Druid"
+},
+"Khamsin Steppewalkers": {
+"boss": "Bartuc",
+"cls": "Druid"
+},
+"Mjölnic Ryng": {
+"boss": "Bartuc",
+"cls": "Druid"
+},
+"Gravewalker's Hand": {
+"boss": "Bartuc",
+"cls": "Necromancer"
+},
+"Omen of Pain": {
+"boss": "Bartuc",
+"cls": "Necromancer"
+},
+"The Unmaker": {
+"boss": "Bartuc",
+"cls": "Necromancer"
+},
+"Arcadia": {
+"boss": "Bartuc",
+"cls": "Paladin"
+},
+"Sundered Night": {
+"boss": "Bartuc",
+"cls": "Paladin"
+},
+"Grasp of Shadow": {
+"boss": "Bartuc",
+"cls": "Rogue"
+},
+"Misericorde": {
+"boss": "Bartuc",
+"cls": "Rogue"
+},
+"Word of Hakan": {
+"boss": "Bartuc",
+"cls": "Rogue"
+},
+"Axial Conduit": {
+"boss": "Bartuc",
+"cls": "Sorcerer"
+},
+"Ophidian Iris": {
+"boss": "Bartuc",
+"cls": "Sorcerer"
+},
+"Raiment of the Infinite": {
+"boss": "Bartuc",
+"cls": "Sorcerer"
+},
+"Harmony of Ebewaka": {
+"boss": "Bartuc",
+"cls": "Spiritborn"
+},
+"Loyalty's Mantle": {
+"boss": "Bartuc",
+"cls": "Spiritborn"
+},
+"Eye of Baal": {
+"boss": "Bartuc",
+"cls": "Warlock"
+},
+"Hand of Apotheosis": {
+"boss": "Bartuc",
+"cls": "Warlock"
+},
+"Sashes of the Wretched": {
+"boss": "Bartuc",
+"cls": "Warlock"
+},
+"The Hemat Stone": {
+"boss": "Bartuc",
+"cls": "Warlock"
+},
+"Shard of Verathiel": {
+"boss": "Echo of Varshan",
+"cls": "Multiple"
+},
+"Shroud of False Death": {
+"boss": "Echo of Varshan",
+"cls": "Multiple"
+},
+"Paingorger's Gauntlets": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Multiple"
+},
+"Tyrael's Might": {
+"boss": "Grigoire, The Galvanic Saint",
+"cls": "Multiple"
+},
+"Signet of Pelghain": {
+"boss": "The Beast in the Ice",
+"cls": "Multiple"
+},
+"Doombringer": {
+"boss": "The Beast in the Ice",
+"cls": "Multiple"
+},
+"X'Fal's Corroded Signet": {
+"boss": "Lord Zir",
+"cls": "Multiple"
+},
+"The Grandfather": {
+"boss": "Lord Zir",
+"cls": "Multiple"
+},
+"Yen's Blessing": {
+"boss": "Urivar",
+"cls": "Multiple"
+},
+"El'Druin, Sword of Justice": {
+"boss": "Urivar",
+"cls": "Multiple"
+},
+"Razorplate": {
+"boss": "Duriel, King of Maggots",
+"cls": "Multiple"
+},
+"Melted Heart of Selig": {
+"boss": "Duriel, King of Maggots",
+"cls": "Multiple"
+},
+"Godslayer Crown": {
+"boss": "Andariel",
+"cls": "Multiple"
+},
+"Andariel's Visage": {
+"boss": "Andariel",
+"cls": "Multiple"
+},
+"Temerity": {
+"boss": "Harbinger of Hatred",
+"cls": "Multiple"
+},
+"Heir of Perdition": {
+"boss": "Harbinger of Hatred",
+"cls": "Multiple"
+},
+"The Butcher's Cleaver": {
+"boss": "The Butcher",
+"cls": "Multiple"
+},
+"Harlequin Crest": {
+"boss": "The Butcher",
+"cls": "Multiple"
+},
+"Crown of Lucion": {
+"boss": "Astaroth",
+"cls": "Multiple"
+},
+"Ring of Starless Skies": {
+"boss": "Astaroth",
+"cls": "Multiple"
+},
+"Azurewrath": {
+"boss": "Bartuc",
+"cls": "Multiple"
+},
+"Shattered Vow": {
+"boss": "Bartuc",
+"cls": "Multiple"
+}
+},
+"info": {
+"Echo of Varshan": {
+"key": "Lair Key",
+"txt": "Echo of Varshan Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Complete Tree of Whispers Boss Lair Key : 1x Lair Key Element Type : Shadow / Physical Cosmetic Reward : Flesh-weld Rod Trophy Lair of Runes : Kry , Thul , Tam The Malignant Burrow is located near the Tree of Whispers Waypoint in Hawezar Barbarian : 100,000 Steps Overkill Druid : Autumnal Crown Greatstaff of the Crone Stone of Vehemen Necromancer : Hangman's Hand The Hand of Naz Paladin : Seal of the Second Trumpet Wreath of Auric Laurel Rogue : Death's Pavane Eaglehorn Pitfighter's Gull Sorcer"
+},
+"Grigoire, The Galvanic Saint": {
+"key": "Lair Key",
+"txt": "Grigoire, The Galvanic Saint Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Recommended : Complete Helltide Boss Lair Key : 1x Lair Key Element Type : Lightning Cosmetic Reward : Demonbinder Mount Armor Cosmetic Lair of Runes : Yax , Poc , Bac . The Hall of the Penitent is located South of Ked Bardu in the Dry Steppes Barbarian : Gohr's Devastating Grips Might of Qual-Kehk Druid : Hunter's Zenith The Basilisk Will of Stone Necromancer : Deathgrip The Mortacrux Paladin : Bastion of Sir Matthias Sunbrand Rogue : Desperate March The Maestro Sorcerer : Strike of Stormhor"
+},
+"The Beast in the Ice": {
+"key": "Lair Key",
+"txt": "The Beast in the Ice Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Recommended : Complete Nightmare Dungeons Boss Lair Key : 1x Lair Key Element Type : Cold Cosmetic Reward : Skull Torch and Binding the Fell Steed Lair of Runes : Moni , Nagu , Jah The Glacial Fissure is located South-west of Kyovashad in the Fractured Peaks Barbarian : Ring of the Ravenous The Relentless Heart Druid : Accord of the Wilds Airidah's Inexorable Will Malefic Crescent Necromancer : Deathless Visage Howl from Below Paladin : Light's Rebuke Sanctis of Kethamar Rogue : Orphan Maker Saboteur"
+},
+"Lord Zir": {
+"key": "Lair Key",
+"txt": "Lord Zir Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Recommended : Blood Maiden in Helltide Boss Lair Key : 1x Lair Key Element Type : Fire Cosmetic Reward : Diadem of the Ancient Helm Cosmetic Lair of Runes : Ner , Kel , Eom The Darkened Way is East of Kyovashad in the Fractured Peaks Barbarian : Fields of Crimson Twin Strikes Druid : Gathlen's Birthright Unsung Ascetic's Wraps Waxing Gibbous Necromancer : Cruor's Embrace Sanguivor, Blade of Zir Paladin : Judgment of Auriel Judicant's Glaivehelm Rogue : Shroud of Khanduras Skyhunter The Umbracrux Sorcerer : Fang "
+},
+"Urivar": {
+"key": "Lair Key",
+"txt": "Urivar Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Recommended : Kurast Undercity Boss Lair Key : 1x Lair Key Element Type : Fire Cosmetic Reward : Unknown Lair of Runes : Tzic , Mot , Yul Urivar is located in Nahantu , near the Kichuk Waypoint. Barbarian : Mantle of Mountain's Fury Unbroken Chain Druid : Dark Howl Dolmen Stone Kilt of Blackwing Necromancer : Gospel of the Devotee Will of Rathma Paladin : Cathedral's Song Herald's Morningstar Rogue : Cassia's Grace Windforce Writhing Band of Trickery Sorcerer : Flamescar Iceheart Brais Molten Band Spiritborn : Ban"
+},
+"Duriel, King of Maggots": {
+"key": "Greater Lair Key",
+"txt": "Duriel, King of Maggots Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Collect keys from defeating Initiate Lair Bosses Boss Lair Key : 1x Greater Lair Key Element Type : Poison Cosmetic Reward : The Smoldering Brimstone Mount Lair of Runes : Noc , Tam The Gaping Crevasse to the East of Gea Kul in Kehjistan . Barbarian : Dark Stalker's Medallion Rage of Harrogath Sabre of Tsasgal Druid : Fractured Runestone Greenwalker's Oath Mark of the Old Wolf Necromancer : Mutilator Plate Path of Trag'Oul The Undercrown Paladin : Supplication Ward of the White Dove Rog"
+},
+"Andariel": {
+"key": "Greater Lair Key",
+"txt": "Andariel Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Collect keys from defeating Initiate Lair Bosses Boss Lair Key : 1x Greater Lair Key Element Type : All Cosmetic Reward : The Smoldering Brimstone Mount Lair of Runes : Cem , Zan , Igni Hanged Man's Hall to the East of Tarsarak Barbarian : Ancients' Oath Emblem of Staalbreak Hellhammer Druid : Greenwalker's Signet Insatiable Fury Storm's Companion Necromancer : Ebonpiercer Kessime's Legacy Lidless Wall Paladin : Argent Veil Dawnfire Rogue : Assassin's Stride Beastfall Boots Deathmask of Nirmitruq Sorc"
+},
+"Harbinger of Hatred": {
+"key": "Greater Lair Key",
+"txt": "Harbinger of Hatred Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Collect keys from defeating Initiate Lair Bosses Boss Lair Key : 1x Greater Lair Key Element Type : Shadow Cosmetic Reward : Unknown Lair of Runes : Teb , Wat , Yom Harbinger of Hatred is located in Nahantu , near the Kurast Docks Waypoint. Barbarian : Bane of Ahjad-Den Nomad's Longing Heart Ugly Bastard Helm Druid : Fleshrender Ifeh's Dire Totem Might of the Ursine Necromancer : Blood Wake Pact of Bone The Gloom Ward Paladin : Gate of the Red Dawn Mantle of the Grey Rogue : Etna's Lost Dag"
+},
+"The Butcher": {
+"key": "Greater Lair Key",
+"txt": "The Butcher Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Collect keys from defeating Initiate Lair Bosses Boss Lair Key : 1x Greater Lair Key Element Type : Fire / Physical Cosmetic Reward : Unknown Lair of Runes : Qua , Que , Vex The Butcher is located in Gea Kul . Barbarian : Chainscourged Mail Ramaladni's Magnum Opus Ring of Red Furor Druid : Fury of the Wilds Heart of Azgar Purified Lightbringer Necromancer : Mace of King Leoric Red Blessing Vengeful Sinew Paladin : March of the Stalwart Soul Red Sermon Rogue : Cowl of the Nameless Fist of the Iron R"
+},
+"Astaroth": {
+"key": "",
+"txt": "Astaroth Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Complete Escalating Nightmare Dungeons Boss Lair Key : 1x Escalation Sigil Element Type : Fire Cosmetic Reward : Unknown Astaroth is located at the end of Escalating Nightmare Dungeons. Barbarian : Battle Trance Hooves of the Mountain God The Third Blade Druid : Dirge of Airidah Mad Wolf's Glee Wildheart Hunger Necromancer : Blood Moon Breeches Bloodless Scream Ring of the Sacrilegious Soul Paladin : Griswold's Opus Herald of Zakarum Rogue : Asheara's Khanjar Eyes in the Dark Gladiator's Triumph Sorce"
+},
+"Bartuc": {
+"key": "",
+"txt": "Bartuc Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Gather 666 Burning Aether in Infernal Hordes Boss Lair Key : 1x Infernal Hordes Compass Element Type : Fire and Shadow Cosmetic Reward : Unknown Bartuc resides in Infernal Hordes, found in Kehjistan , near the Yshari Sanctum Waypoint. Barbarian : Arreat's Bearing The Open Eye of Gorgorra Tuskhelm of Joritz the Mighty Druid : Earthbreaker Khamsin Steppewalkers Mjölnic Ryng Necromancer : Gravewalker's Hand Omen of Pain The Unmaker Paladin : Arcadia Sundered Night Rogue : Grasp of Shadow Misericorde Word o"
+},
+"Belial, Lord of Lies": {
+"key": "",
+"txt": "Belial, Lord of Lies Boss Loot Tables Basic Information Requires Torment 1 or higher. Activity Required : Collect keys from defeating Belial in the Ambush Encounter . Boss Lair Key : 1x Superior Lair Key Element Type : Shadow and Poison Cosmetic Reward : Unknown Belial, Lord of Lies , is unique in that his Loot Table mimics whatever boss you select. For example, if you choose Beast in the Ice , he will drop items from that loot table. See previous bosses on this page based on the selection you make. Belial, Lord of Lies , is located in Kehjistan , west of the Tarsarak Waypoint."
+}
+},
+"tro": {
+"Varshan": "Malignant Heart",
+"Grigoire": "Living Steel",
+"Beast in the Ice": "Distilled Fear",
+"Lord Zir": "Exquisite Blood",
+"Urivar": "Judicator's Mask",
+"Duriel": "Shard of Agony",
+"Andariel": "Pincushioned Doll",
+"Harbinger": "Abhorrent Heart",
+"The Butcher": "Fresh Meat",
+"Astaroth": "Ash of the Charred Duke",
+"Bartuc": "Chaotic Essence"
+},
+"nonboss": [
+"Banished Lord's Talisman",
+"Blood-Mad Idol",
+"Endurant Faith",
+"Fists of Fate",
+"Flickerstep",
+"Frostburn",
+"Locran's Talisman",
+"Mother's Embrace",
+"Penitent Greaves",
+"Rakanoth's Wake",
+"Rustbitten Dirk",
+"Soulbrand",
+"Tassets of the Dawning Sky",
+"Thousand-Eye Reaver",
+"Thundergod's Blessing",
+"Tibault's Will",
+"Wendigo Brand",
+"Wyrdskin"
+],
+"s15": [
+"Arioc's Needle",
+"Henri's Perquisition",
+"Leoric's Crown",
+"In-Geom",
+"Squirt's Blouse",
+"Nemesis Bracers",
+"Stone of Jordan",
+"The Furnace",
+"Messerschmidt's Reaver"
+],
+"myth": {
+"Andariel's Visage": "All",
+"Ahavarion, Spear of Lycander": "Druid, Sorc",
+"Doombringer": "All but Spiritborn",
+"El'Druin, Sword of Justice": "All but Spiritborn",
+"Harlequin Crest": "All",
+"Heir of Perdition": "All",
+"Melted Heart of Selig": "All",
+"Nesekem, the Herald": "Spiritborn",
+"Ring of Starless Skies": "All",
+"Shattered Vow": "Barb, Druid, Spiritborn",
+"Shroud of False Death": "All",
+"The Grandfather": "Barb, Necro, Paladin, Warlock",
+"Tyrael's Might": "All"
+}
+}

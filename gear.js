@@ -1,0 +1,89 @@
+/* Equipamento em "boneco" (paper doll), ficha do item e skill tree do D4.
+   Usado nas páginas de build de todos os jogos. */
+(()=>{
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RAR={unique:'Único',mythic:'Mythic',legendary:'Legendary',rare:'Rare',magic:'Magic',normal:'Normal',set:'Peça de set',charm:'Charm',seal:'Seal',relic:'Relic',jewel:'Jewel'};
+const SRC={boss:'Chefe',random:'Drop aleatório',mythic:'Mythic',unknown:'A confirmar'};
+
+/* posição de cada espaço no boneco: [coluna, linha, largura, altura] */
+const LAY={
+ poe:{cols:'var(--gA) var(--gB) var(--gA) var(--gB) var(--gA)',rows:'var(--gA) var(--gB) var(--gB) var(--gA)',
+  pos:{w1:[1,1,1,3],hm:[3,1,1,1],w2:[5,1,1,3],r1:[2,2,1,1],bd:[3,2,1,2],am:[4,2,1,1],r2:[4,3,1,1],gl:[1,4,2,1],bt:[3,4,1,1],bo:[4,4,2,1]}},
+ d4:{cols:'var(--gA) var(--gA) var(--gA)',rows:'var(--gA) var(--gA) var(--gA) var(--gA) var(--gA)',
+  pos:{w1:[1,1,1,1],w2:[1,2,1,1],w3:[1,3,1,1],w4:[1,4,1,1],hm:[2,1,1,1],ch:[2,2,1,1],gl:[2,3,1,1],pa:[2,4,1,1],bo:[2,5,1,1],am:[3,1,1,1],r1:[3,2,1,1],r2:[3,3,1,1]}}};
+const LBL={w1:'Arma',w2:'Off-hand',w3:'Arma',w4:'Arma',hm:'Helmet',bd:'Body Armour',ch:'Chest',gl:'Gloves',bo:'Boots',bt:'Belt',am:'Amulet',r1:'Ring',r2:'Ring',pa:'Pants'};
+
+let UID=0;const STORE={};
+const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:${p[1]} / span ${p[3]}`;
+ if(!it)return `<div class="gdc empty" style="${st}" aria-hidden="true"><small>${LBL[k]||''}</small></div>`;
+ return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${it.ico?`<img src="${esc(it.ico)}" alt="" loading="lazy">`:`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}</button>`};
+const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${it.ico?`<img src="${esc(it.ico)}" alt="" loading="lazy">`:`<span class="gdn">${esc(it.n)}</span>`}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
+
+const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';
+ return `<div class="gdt r-${esc(it.r||'rare')}">${it.ico?`<img src="${esc(it.ico)}" alt="" width="64" height="64">`:''}<div><b class="gdtn">${esc(it.n)}</b><small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small>
+  ${it.p?`<p>${esc(it.p)}</p>`:''}
+  ${it.asp?`<p><b>Aspect:</b> ${esc(it.asp)}</p>${it.aspd?`<details><summary>Texto do aspect no jogo (inglês)</summary><p class="gden">${esc(it.aspd)}</p></details>`:''}`:''}
+  ${it.set?`<p><b>Set:</b> ${esc(it.set)}</p>${it.setb&&it.setb.length?`<details><summary>Bônus do set (inglês)</summary>${it.setb.map(x=>`<p class="gden"><b>${x.q} peças:</b> ${esc(x.t)}</p>`).join('')}</details>`:''}`:''}
+  ${it.pw?`<details${it.p?'':' open'}><summary>Poder do único no jogo (inglês)</summary><p class="gden">${esc(it.pw)}</p></details>`:''}
+  ${it.mods&&it.mods.length?`<details><summary>Atributos para procurar</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:''}
+  ${it.src?`<p class="gdsrc"><span class="tag">${esc(SRC[it.src.k]||'Onde conseguir')}</span> ${esc(it.src.t)}</p>`:''}</div></div>`};
+
+/* sets = [{t:'Fase', slots:{w1:item,...}, extra:[item...], extraT:'Flasks e Charms'}] */
+const doll=(game,sets,opt={})=>{const id='gd'+(++UID);STORE[id]={sets,game,cur:0};const L=LAY[game]||LAY.poe;
+ const tabs=sets.length>1?`<div class="gbgt gdtabs" role="tablist" aria-label="${esc(opt.tabsLabel||'Fase')}">${sets.map((s,i)=>`<button type="button" role="tab" data-gdt="${id}" data-i="${i}" aria-selected="${i===(opt.start||0)}">${esc(s.t)}</button>`).join('')}</div>`:'';
+ STORE[id].cur=opt.start||0;
+ return `<div class="gdwrap" id="${id}">${tabs}<div class="gdbody">${body(id)}</div></div>`};
+const body=id=>{const S=STORE[id],s=S.sets[S.cur],L=LAY[S.game]||LAY.poe;
+ const sw=s.swap&&s.swap.length?`<div class="seg gdsw" role="group" aria-label="Weapon set">${s.swap.map((x,i)=>`<button type="button" data-gds="${id}" data-i="${i}" aria-pressed="${(S.sw||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
+ const slots={...s.slots,...(s.swap&&s.swap.length?s.swap[S.sw||0].slots:{})};
+ const keys=Object.keys(L.pos).filter(k=>slots[k]||!/^w[34]$/.test(k));
+ const grid=`<div class="gdgrid" style="grid-template-columns:${L.cols};grid-template-rows:${L.rows}">${keys.map(k=>cell(id,k,slots[k],L.pos[k])).join('')}</div>`;
+ const ex=(s.extra||[]).length?`<div class="gdex"><small>${esc(s.extraT||'Flasks e Charms')}</small><div>${s.extra.map((it,i)=>chip(id,'x'+i,it)).join('')}</div></div>`:'';
+ S.all={...slots};(s.extra||[]).forEach((it,i)=>S.all['x'+i]=it);
+ const first=Object.keys(S.all).find(k=>S.all[k]&&(S.all[k].r==='unique'||S.all[k].r==='mythic'))||Object.keys(S.all).find(k=>S.all[k]);S.sel=first;
+ return `${sw}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}`};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-gd]');if(c){const S=STORE[c.dataset.gd];if(!S)return;S.sel=c.dataset.gk;const w=document.getElementById(c.dataset.gd);w.querySelector('.gdtip').innerHTML=tip(S.all[S.sel]);w.querySelectorAll('[data-gd]').forEach(x=>x.classList.toggle('on',x===c));return}
+ const t=e.target.closest('[data-gdt]');if(t){const id=t.dataset.gdt,S=STORE[id];S.cur=+t.dataset.i;S.sw=0;const w=document.getElementById(id);w.querySelectorAll('[data-gdt]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));w.querySelector('.gdbody').innerHTML=body(id);return}
+ const sb=e.target.closest('[data-gds]');if(sb){const id=sb.dataset.gds,S=STORE[id];S.sw=+sb.dataset.i;document.getElementById(id).querySelector('.gdbody').innerHTML=body(id)}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-gdt]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;const a=[...t.parentElement.querySelectorAll('[data-gdt]')],i=a.indexOf(t),n=a[(i+(e.key==='ArrowRight'?1:a.length-1))%a.length];n.focus();n.click()});
+
+/* ---------- D4: itens do perfil viram o boneco ---------- */
+const D4S={'Helm':'hm','Chest Armor':'ch','Gloves':'gl','Pants':'pa','Boots':'bo','Amulet':'am'};
+const d4doll=b=>{if(!b.gear||!b.gear.length)return'';const slots={},extra=[];let r=0,w=0;const PT={};[...(b.uni||[]),...(b.asp||[])].forEach(x=>{PT[x.n]=x.p});
+ b.gear.forEach(g=>{const it={...g};if(PT[g.n])it.p=PT[g.n];else if(g.asp&&PT[g.asp])it.p=PT[g.asp];if(it.r==='set'){it.setI=1}
+  if(D4S[g.tipo]&&!slots[D4S[g.tipo]])slots[D4S[g.tipo]]=it;
+  else if(g.tipo==='Ring'&&r<2)slots['r'+(++r)]=it;
+  else if(/Charm|Seal/.test(g.tipo))extra.push(it);
+  else if(w<4)slots['w'+(++w)]=it});
+ return doll('d4',[{t:b.prof||'Perfil',slots,extra,extraT:'Talismãs (Seal e Charms)'}])};
+
+/* ---------- D4: skill tree ---------- */
+const TREES={};
+const d4tree=b=>b.tree&&b.tree.order&&b.tree.order.length?`<div class="d4tr" data-d4tree="${esc(b.tree.cls)}" data-bid="${esc(b.id)}"><p class="meta">Carregando a skill tree…</p></div>`:'';
+const drawTree=async(el,b)=>{const cls=el.dataset.d4tree;let T=TREES[cls];
+ if(!T){try{T=TREES[cls]=await fetch('builds/d4/tree/'+encodeURIComponent(cls)+'.json').then(r=>r.json())}catch(e){el.innerHTML='<p class="meta">Não consegui carregar a skill tree.</p>';return}}
+ const tr=b.tree,rk=tr.rank,info=tr.info;const by={};T.nodes.forEach(n=>by[n.i]=n);
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;T.nodes.filter(n=>rk[n.i]>0||n.r===1).forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)});
+ const pad=420,W=x1-x0+pad*2,Hh=y1-y0+pad*2,X=x=>x-x0+pad,Y=y=>y-y0+pad;
+ const on=id=>rk[id]>0;
+ const lines=T.con.map(([a,c])=>{const A=by[a],B=by[c];if(!A||!B)return'';const lit=(on(a)||A.r)&&(on(c)||B.r)&&(on(a)||on(c));return `<line x1="${X(A.x)}" y1="${Y(A.y)}" x2="${X(B.x)}" y2="${Y(B.y)}" class="${lit?'on':''}"/>`}).join('');
+ const step={};tr.order.forEach((o,i)=>{if(!(o[0] in step))step[o[0]]=i+1});
+ const nodes=T.nodes.map(n=>{const a=on(n.i),I=info[n.i],x=X(n.x),y=Y(n.y);
+  if(n.r)return `<circle cx="${x}" cy="${y}" r="${n.r===1?120:70}" class="rt${n.r===1?' big':''}"/>`;
+  if(!a)return `<circle cx="${x}" cy="${y}" r="${I&&I.k==='skill'?95:60}" class="nd"/>`;
+  const R=I&&I.k==='skill'?150:105;
+  return `<g class="nd on" data-tn="${n.i}" tabindex="0" role="button" aria-label="${esc((I?I.n:'')+' '+rk[n.i]+' de '+(I?I.max:''))}"><circle cx="${x}" cy="${y}" r="${R+18}" class="ring"/>${I&&I.ico?`<image href="${esc(I.ico)}" x="${x-R}" y="${y-R}" width="${R*2}" height="${R*2}" clip-path="circle(50%)"/>`:''}<rect x="${x+R-90}" y="${y+R-110}" width="190" height="130" rx="30" class="rk"/><text x="${x+R+5}" y="${y+R-14}" class="rkt">${rk[n.i]}/${I?I.max:''}</text></g>`}).join('');
+ const ord=tr.order.map((o,i)=>{const I=info[o[0]];return I?`<li data-tn="${o[0]}"><span class="tro">${i+1}</span>${I.ico?`<img src="${esc(I.ico)}" alt="" width="34" height="34" loading="lazy">`:''}<span><b>${esc(I.n)}</b>${I.of&&I.k==='mod'?`<small>upgrade de ${esc(I.of)}</small>`:I.k==='passive'?'<small>passiva</small>':'<small>skill</small>'}</span><em>+${o[1]}</em></li>`:''}).join('');
+ el.innerHTML=`<div class="d4trw"><svg viewBox="0 0 ${Math.round(W)} ${Math.round(Hh)}" role="img" aria-label="Skill tree da build com os pontos marcados">${lines}${nodes}</svg></div>
+  <p class="meta">Os nós com ícone são os que a build pega, com os pontos colocados (ex.: 5/5). Toque num nó para ver o nome. Abaixo está a ordem para colocar os ${tr.pts} pontos, como no guia.</p>
+  <div class="d4trs" aria-live="polite"></div><ol class="d4tro">${ord}</ol>`;
+ const show=id=>{const I=info[id];el.querySelector('.d4trs').innerHTML=I?`<b>${esc(I.n)}</b>${I.of&&I.k==='mod'?` · upgrade de ${esc(I.of)}`:''} · ${rk[id]}/${I.max} pontos`:'';el.querySelectorAll('[data-tn]').forEach(x=>x.classList.toggle('sel',x.dataset.tn==id))};
+ el.addEventListener('click',e=>{const t=e.target.closest('[data-tn]');if(t)show(t.dataset.tn)});
+ el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-tn]')){e.preventDefault();show(e.target.closest('[data-tn]').dataset.tn)}})};
+
+/* ícone ao lado do nome de skills e itens nas listas */
+const icoN=(x)=>x&&x.ico?`<img class="gbni" src="${esc(x.ico)}" alt="" width="40" height="40" loading="lazy">`:'';
+
+window.__gear={doll,d4doll,d4tree,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b))}};
+})();
