@@ -1,206 +1,209 @@
-# Tutorial do zero: nome, domínio, e-mail e contas do site
+# Tutorial do zero: e-mail do site e contas (sem domínio próprio)
 
-Siga **na ordem**. Cada etapa depende da anterior. Se pular uma, é aí que dá o "recomeçar do zero".
+O site fica no **GitHub Pages**, no endereço:
+**https://artcurvelo.github.io/PoE2-f-site/**
 
-Nos exemplos, troque:
-- `seudominio.com.br` pelo domínio que você comprar;
-- `Nome do Site` pelo nome oficial que você escolher.
+Sem domínio próprio, o jeito mais simples e grátis de enviar os e-mails de confirmação é:
+- criar um **Gmail só para o site** (ex.: `nomedosite@gmail.com`);
+- deixar o **Supabase** enviar os e-mails por esse Gmail.
 
-> **Regra de ouro das senhas e chaves:** nenhuma senha ou chave secreta vai para o chat, para o GitHub ou para o código do site. Guarde tudo num gerenciador de senhas (Bitwarden é grátis). A **única** chave que pode ir para o site é a **anon/publishable** do Supabase, porque ela foi feita para ser pública.
+O SendGrid não é necessário: ele [não tem mais plano grátis](https://www.twilio.com/en-us/changelog/sendgrid-free-plan), e sem domínio próprio os e-mails dele costumam cair no spam. Enviando pelo próprio Gmail, os e-mails chegam como e-mail normal.
 
----
+Siga **na ordem**. Cada etapa usa algo da anterior.
 
-## Visão geral: quem faz o quê
-
-| Peça | Para que serve | Custo |
-|---|---|---|
-| **Domínio** (`seudominio.com.br`) | O endereço do site e dos e-mails | ~R$ 40/ano (.com.br) ou ~US$ 10/ano (.com) |
-| **Cloudflare** | Cuida do DNS do domínio e **recebe** e-mails (repassa para o seu Gmail) | Grátis |
-| **GitHub Pages** | Hospeda o site | Grátis |
-| **Serviço de envio** (Brevo, Resend ou SendGrid) | **Envia** os e-mails de confirmação e de troca de senha | Brevo: grátis até 300/dia |
-| **Supabase** | Cadastro, login e o progresso salvo de cada conta, mais os pedidos de build | Grátis |
-
-### Sobre o SendGrid
-
-O SendGrid **acabou com o plano grátis em 2025**. Hoje ele tem só um teste de 60 dias; depois disso é preciso pagar (a partir de cerca de US$ 20 por mês). Confira os valores atuais em sendgrid.com/pricing.
-
-Por isso, este tutorial usa o **Brevo**, que tem plano grátis permanente de 300 e-mails por dia, o suficiente para um fan site. Se mesmo assim preferir o SendGrid, a **etapa 5B** mostra o que muda: só os dados de SMTP.
+> **Regra de ouro:** nenhuma senha ou chave secreta vai para o chat, para o GitHub ou para o código do site. Guarde tudo num gerenciador de senhas (o **Bitwarden** é grátis). A **única** chave que pode ir para o site é a **anon/publishable** do Supabase, que foi feita para ser pública.
 
 ---
 
-## Etapa 1: escolha o nome (antes de tudo)
+## Etapa 0: prepare o gerenciador de senhas (5 min)
 
-1. Escolha o nome oficial do site. Curto, fácil de falar e de digitar. Evite "PoE", "Path of Exile" e "Grinding Gear" no domínio: são marcas da GGG, e um fan site fica mais seguro sem elas no endereço.
-2. Veja se o domínio está livre:
-   - `.com.br`: pesquise em **registro.br**;
-   - `.com`: pesquise na Cloudflare (dash.cloudflare.com → Domain Registration → Register Domains).
-3. Veja também se o nome está livre como @ no Discord, no YouTube e nas outras redes que pretende usar.
-4. **Só avance quando o domínio estiver livre.** Trocar o nome depois obriga a refazer as etapas 3 a 7.
+1. Crie uma conta em **bitwarden.com** (ou use o gerenciador do Google/Chrome, se preferir).
+2. Crie uma pasta chamada `Site PoE2`. Tudo o que este tutorial mandar "guardar" vai nela.
 
 ---
 
-## Etapa 2: crie a conta na Cloudflare
+## Etapa 1: escolha o nome do site (5 min)
 
-1. Entre em **dash.cloudflare.com** e crie uma conta com o seu e-mail pessoal.
-2. Ative a verificação em duas etapas: perfil → Authentication → Two-Factor.
-
----
-
-## Etapa 3: compre o domínio e ligue na Cloudflare
-
-### Opção A: domínio `.com` (o mais simples)
-
-1. Na Cloudflare: **Domain Registration → Register Domains**, busque o nome e compre.
-2. Pronto: o domínio já usa o DNS da Cloudflare. Pule para a etapa 4.
-
-### Opção B: domínio `.com.br`
-
-1. Compre no **registro.br**. Você precisa de CPF e de uma conta lá.
-2. Na Cloudflare: **Add a domain** → digite `seudominio.com.br` → plano **Free** → continue.
-3. A Cloudflare mostra **2 nameservers**, parecidos com `ana.ns.cloudflare.com` e `bob.ns.cloudflare.com`. Copie os dois.
-4. No registro.br: abra o domínio → **DNS → Alterar servidores DNS** → cole os 2 nameservers → Salvar.
-5. Espere a Cloudflare mostrar o domínio como **Active**. Pode levar de minutos a algumas horas; ela também manda um e-mail.
-6. **Não siga para a etapa 4 antes do "Active".**
+1. Escolha o nome oficial. Curto e fácil de digitar.
+2. Evite "PoE", "Path of Exile" e "Grinding Gear" no nome do e-mail: são marcas da GGG.
+3. Veja se o Gmail com esse nome está livre (a própria tela de criação da etapa 2 avisa).
+4. **Decida antes de seguir.** O nome aparece no remetente dos e-mails e trocar depois dá trabalho.
 
 ---
 
-## Etapa 4: ponha o site no domínio (GitHub Pages)
+## Etapa 2: crie o Gmail do site (10 min)
 
-1. Na Cloudflare, abra o domínio → **DNS → Records → Add record**. Crie os 4 registros abaixo. Em todos, o **Proxy status** deve ficar **DNS only** (nuvem cinza):
+1. Saia da sua conta pessoal ou abra uma **janela anônima**.
+2. Vá em **accounts.google.com/signup**:
+   - Nome: o nome do site;
+   - endereço: `nomedosite@gmail.com`;
+   - senha: gere uma forte e **guarde no gerenciador**;
+   - telefone e e-mail de recuperação: use os seus, para não perder a conta.
 
-   | Type | Name | Content |
-   |---|---|---|
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
+### 2.1: ligue a verificação em duas etapas (obrigatório)
 
-2. Crie mais este registro, também com nuvem cinza:
+1. Entre no Gmail novo e abra **myaccount.google.com → Segurança**.
+2. Em **"Como você faz login no Google"**, ative a **Verificação em duas etapas** (pelo celular).
+3. Sem isso, o passo 2.2 não aparece.
 
-   | Type | Name | Content |
-   |---|---|---|
-   | CNAME | `www` | `artcurvelo.github.io` |
+### 2.2: crie a "senha de app" para o Supabase
 
-3. No GitHub, abra o repositório **PoE2-f-site** → **Settings → Pages → Custom domain**. Digite `www.seudominio.com.br` e clique em **Save**.
-4. Espere o aviso "DNS check successful" e marque **Enforce HTTPS**. O certificado pode levar até 1 hora.
-5. Recomendado: na sua conta do GitHub, **Settings → Pages → Add a domain** e siga a verificação. Isso impede que outra pessoa use o seu domínio.
-6. Me avise o domínio. Preciso manter o arquivo `CNAME` nos próximos envios e trocar o endereço do site nas configurações das contas.
+1. Abra **myaccount.google.com/apppasswords**. Se pedir, entre de novo.
+2. Em **Nome do app**, digite `Supabase` e clique em **Criar**.
+3. O Google mostra uma senha de **16 letras**, em 4 blocos (ex.: `abcd efgh ijkl mnop`).
+4. **Copie agora e guarde no gerenciador**, com o nome `Senha de app Gmail → Supabase`. Ela só aparece uma vez.
+5. Ao colar no Supabase, use **sem os espaços**: `abcdefghijklmnop`.
 
----
+> Essa senha de app **não é** a senha do Gmail. Se um dia ela vazar, apague-a nesta mesma página e crie outra: a senha do Gmail continua segura.
 
-## Etapa 5: o e-mail do site
-
-São duas partes diferentes:
-- **receber** e-mails (ex.: `contato@seudominio.com.br` chegando no seu Gmail);
-- **enviar** os e-mails automáticos (ex.: `nao-responda@seudominio.com.br`).
-
-### 5.1: receber (Cloudflare Email Routing, grátis)
-
-1. Na Cloudflare, abra o domínio → **Email → Email Routing → Get started**.
-2. Crie o endereço `contato` e escolha como destino o seu Gmail pessoal.
-3. Confirme o e-mail de verificação que vai chegar no Gmail.
-4. Deixe a Cloudflare **adicionar os registros MX e SPF** que ela sugerir: clique em "Add records automatically".
-5. Teste: mande um e-mail de outra conta para `contato@seudominio.com.br`. Ele deve chegar no seu Gmail.
-
-### 5.2: enviar (Brevo, recomendado)
-
-1. Crie a conta em **brevo.com**. Use `contato@seudominio.com.br` como e-mail da conta: ele já chega no seu Gmail.
-2. Ative a verificação em duas etapas.
-3. Vá em **Senders, Domains & Dedicated IPs → Domains → Add a domain** e digite `seudominio.com.br`.
-4. O Brevo mostra alguns registros (um **TXT** de código do Brevo, um **DKIM**, às vezes um segundo DKIM, e o **DMARC**). Para cada um:
-   - Na Cloudflare: **DNS → Records → Add record**, com o mesmo **Type**, **Name** e **Content** que o Brevo mostrou, e **DNS only** (nuvem cinza).
-   - Cuidado: no campo Name, a Cloudflare completa o domínio sozinha. Se o Brevo mostrar `mail._domainkey.seudominio.com.br`, digite só `mail._domainkey`.
-   - Se o Brevo oferecer **"Authenticate automatically with Cloudflare"**, use: ele cria tudo sozinho.
-5. **SPF:** só pode existir **um** registro TXT que começa com `v=spf1`. A Cloudflare já criou um na etapa 5.1. Não crie outro: **edite** o existente para incluir o Brevo, se o Brevo pedir. Exemplo:
-   `v=spf1 include:_spf.mx.cloudflare.net include:spf.brevo.com ~all`
-6. **DMARC:** se ainda não existir, crie um TXT com Name `_dmarc` e Content `v=DMARC1; p=none; rua=mailto:contato@seudominio.com.br`.
-7. Volte ao Brevo e clique em **Verify/Authenticate**. Todos os itens devem ficar verdes. Se algum falhar, espere 30 minutos e tente de novo.
-8. Em **Senders → Add a sender**, crie o remetente: nome `Nome do Site`, e-mail `nao-responda@seudominio.com.br`.
-9. Em **SMTP & API → SMTP**, clique em **Generate a new SMTP key**. Dê o nome `supabase` e **copie a chave para o gerenciador de senhas**: ela só aparece uma vez. Anote também o **Login** do SMTP, que aparece na mesma tela. Ele **não** é o seu e-mail; parece `xxxx@smtp-brevo.com`.
-
-### 5B: se escolher o SendGrid em vez do Brevo
-
-Os passos são equivalentes:
-- **Settings → Sender Authentication → Authenticate Your Domain**, com os registros CNAME na Cloudflare em nuvem cinza;
-- **Settings → API Keys → Create API Key** (permissão "Mail Send"), guardada no gerenciador de senhas.
-
-Na etapa 6.5 os dados ficam: host `smtp.sendgrid.net`, porta `587`, usuário `apikey` (literalmente essa palavra), senha = a API key. Lembre que ele é pago depois de 60 dias.
+**Limite:** o Gmail envia até cerca de **500 e-mails por dia**. Para um fan site, é bastante.
 
 ---
 
-## Etapa 6: Supabase (contas e progresso)
+## Etapa 3: crie o projeto no Supabase (10 min)
 
-### 6.1: crie o projeto
+1. Entre em **supabase.com → Start your project** e faça login **com o GitHub** (a mesma conta do repositório).
+2. Se pedir, crie uma **Organization**: nome à vontade, plano **Free**.
+3. Clique em **New project**:
+   - **Name**: o nome do site;
+   - **Database Password**: clique em **Generate a password** e **guarde no gerenciador**;
+   - **Region**: **South America (São Paulo)**;
+   - clique em **Create new project**.
+4. Espere 1–2 minutos até o projeto ficar pronto.
 
-1. Entre em **supabase.com** com a sua conta do GitHub.
-2. **New project**:
-   - nome: o nome do site;
-   - **Database Password**: clique em Generate e **guarde no gerenciador de senhas**;
-   - **Region**: South America (São Paulo).
-3. Espere o projeto ficar pronto (1–2 min).
+> No plano grátis, o Supabase **pausa** o projeto depois de cerca de 1 semana sem nenhum acesso. Se acontecer, entre no painel e clique em **Restore**: nada é perdido.
 
-### 6.2: crie as tabelas
+---
 
-1. Menu da esquerda: **SQL Editor → New query**.
-2. Abra o arquivo `docs/supabase-schema.sql` deste repositório, copie tudo, cole e clique em **Run**. Deve aparecer "Success. No rows returned".
-3. Confira em **Table Editor**: devem existir as tabelas `progress` e `build_requests`, ambas com o selo **RLS enabled**.
+## Etapa 4: crie as tabelas (5 min)
 
-### 6.3: login por e-mail
+1. No menu da esquerda: **SQL Editor → New query**.
+2. Abra o arquivo **`docs/supabase-schema.sql`** deste repositório. No GitHub: clique no arquivo → botão **Copy raw file**.
+3. Cole no editor e clique em **Run**. Deve aparecer `Success. No rows returned`.
+4. Confira em **Table Editor**: devem existir **`progress`** e **`build_requests`**, as duas com o selo **RLS enabled**.
 
-1. **Authentication → Sign In / Providers → Email**:
+O que cada tabela guarda:
+- **progress**: o progresso de cada conta. Cada pessoa só lê e muda o próprio.
+- **build_requests**: os pedidos de build. Qualquer visitante envia, mas só você lê, pelo painel.
+
+---
+
+## Etapa 5: ligue o login por e-mail com confirmação (3 min)
+
+1. **Authentication → Sign In / Providers** (em algumas versões: **Providers**) **→ Email**.
+2. Deixe assim:
    - **Enable Email provider**: ligado;
-   - **Confirm email**: **ligado** (é isso que exige e-mail revisado);
+   - **Confirm email**: **ligado** (é isso que exige o e-mail confirmado);
+   - **Secure email change**: ligado;
    - **Minimum password length**: `8`.
-2. Salve.
+3. Clique em **Save**.
 
-### 6.4: endereços do site
+---
 
-1. **Authentication → URL Configuration**:
-   - **Site URL**: `https://www.seudominio.com.br/` (enquanto não tiver domínio, use `https://artcurvelo.github.io/PoE2-f-site/`);
-   - **Redirect URLs**: adicione os dois endereços, cada um terminando em `/**`:
-     - `https://www.seudominio.com.br/**`
-     - `https://artcurvelo.github.io/PoE2-f-site/**`
-2. Salve. Se o endereço estiver errado aqui, o link do e-mail de confirmação leva para o lugar errado.
+## Etapa 6: endereço do site (2 min)
 
-### 6.5: ligue o envio de e-mails
+1. **Authentication → URL Configuration**.
+2. **Site URL**: `https://artcurvelo.github.io/PoE2-f-site/`
+3. Em **Redirect URLs → Add URL**, adicione: `https://artcurvelo.github.io/PoE2-f-site/**`
+4. **Save**.
 
-1. **Authentication → Emails → SMTP Settings → Enable Custom SMTP**:
-   - **Sender email**: `nao-responda@seudominio.com.br`
-   - **Sender name**: `Nome do Site`
-   - **Host**: `smtp-relay.brevo.com`
-   - **Port**: `587`
-   - **Username**: o Login do SMTP do Brevo (o `xxxx@smtp-brevo.com`)
-   - **Password**: a SMTP key do Brevo (cole direto do gerenciador de senhas)
-2. Salve.
-3. **Authentication → Rate Limits**: suba o limite de e-mails por hora para `100`. O padrão é baixo.
+Se isso estiver errado, o link do e-mail de confirmação leva para o lugar errado.
 
-### 6.6: e-mails em português
+---
+
+## Etapa 7: envio de e-mails pelo Gmail (5 min)
+
+1. **Authentication → Emails → SMTP Settings** (ou **Project Settings → Authentication → SMTP**).
+2. Ligue **Enable Custom SMTP** e preencha:
+
+   | Campo | Valor |
+   |---|---|
+   | Sender email | `nomedosite@gmail.com` |
+   | Sender name | `Nome do Site` |
+   | Host | `smtp.gmail.com` |
+   | Port number | `587` |
+   | Minimum interval between emails | deixe o padrão |
+   | Username | `nomedosite@gmail.com` (o endereço inteiro) |
+   | Password | a **senha de app** da etapa 2.2, **sem espaços** |
+
+3. **Save**.
+4. **Authentication → Rate Limits**: em **emails sent per hour**, coloque `100` e salve. O padrão é baixo.
+
+> O **Sender email** tem que ser **o mesmo Gmail** do Username. Se for outro, o Gmail troca o remetente ou recusa.
+
+---
+
+## Etapa 8: e-mails em português (5 min)
 
 1. **Authentication → Emails → Templates**.
-2. **Confirm signup**: assunto `Confirme seu e-mail no Nome do Site`. No corpo, cole o conteúdo de `docs/email-confirmar.html`.
-3. **Reset password**: assunto `Trocar a senha no Nome do Site`. No corpo, cole `docs/email-senha.html`.
-4. Troque "Estudo PoE2" pelo nome oficial nos dois textos. Mantenha o `{{ .ConfirmationURL }}` exatamente como está: é ele que vira o link.
-
-### 6.7: me mande os dados públicos
-
-1. **Project Settings → API Keys** (ou **Data API**).
-2. Copie e me mande:
-   - **Project URL** (ex.: `https://abcdxyz.supabase.co`);
-   - a chave **anon** / **publishable** (começa com `eyJ…` ou `sb_publishable_…`).
-3. **NUNCA** mande a **service_role** nem a **secret key**. Elas dão acesso total ao banco.
-4. Eu coloco a URL e a chave no site, envio para o GitHub e as contas passam a funcionar.
+2. **Confirm signup**:
+   - **Subject**: `Confirme seu e-mail no Nome do Site`
+   - **Body**: apague tudo e cole o conteúdo de **`docs/email-confirmar.html`**.
+3. **Reset password** (ou **Reset Password**):
+   - **Subject**: `Trocar a senha no Nome do Site`
+   - **Body**: cole o conteúdo de **`docs/email-senha.html`**.
+4. Nos dois textos, troque "Estudo PoE2" pelo nome oficial.
+5. **Não mexa** em `{{ .ConfirmationURL }}`: é ele que vira o link do botão.
+6. **Save** em cada um.
 
 ---
 
-## Etapa 7: teste final (depois que eu ligar as contas)
+## Etapa 9: me mande os dados públicos (2 min)
 
-1. Abra o site numa **aba anônima** → **Entrar → Criar conta** com um e-mail seu.
-2. O e-mail de confirmação deve chegar em menos de 1 minuto, **fora do spam**, enviado por `nao-responda@seudominio.com.br`.
-3. Clique no link. O site abre e mostra "E-mail confirmado".
-4. Mude o nível em "Meu personagem". Abra o site em outro aparelho, entre na mesma conta: o nível deve aparecer igual.
-5. Teste "Esqueci minha senha".
-6. Mande um pedido de build e confira no Supabase: **Table Editor → build_requests**.
-7. Se o e-mail caiu no spam: confira no Brevo se o domínio está todo verde (DKIM e DMARC).
+1. **Project Settings** (engrenagem) **→ API Keys** e **Data API**.
+2. Copie e me mande aqui no chat **só estas duas coisas**:
+   - **Project URL**: algo como `https://abcdxyz.supabase.co`
+   - a chave **anon** / **publishable**: começa com `eyJ…` ou `sb_publishable_…`
+3. **NUNCA** mande:
+   - a **service_role** ou a **secret key** (dão acesso total ao banco);
+   - a senha do banco;
+   - a senha de app do Gmail.
+4. Eu coloco os dados no site, envio para o GitHub e as contas passam a funcionar em 1–2 minutos.
+
+---
+
+## Etapa 10: teste final (10 min)
+
+Faça depois que eu avisar que liguei as contas.
+
+1. Abra **https://artcurvelo.github.io/PoE2-f-site/** numa **janela anônima**.
+2. Clique em **Entrar → Criar conta**, com um e-mail seu que **não seja** o Gmail do site.
+3. O e-mail **"Confirme seu e-mail"** deve chegar em menos de 1 minuto, vindo de `Nome do Site <nomedosite@gmail.com>`. Se não chegar, olhe o spam.
+4. Clique em **Confirmar meu e-mail**. O site abre e mostra **"E-mail confirmado! Sua conta está ativa."**
+5. Mude o nível em **Meu personagem** (na build). No **celular**, entre na mesma conta: o nível deve aparecer igual.
+6. Saia e teste **Esqueci minha senha** do começo ao fim.
+7. Na página **Builds**, mande um **pedido de build** de teste.
+8. No Supabase, **Table Editor → build_requests**: o pedido deve estar lá.
+9. Se algo falhar, veja a seção **Problemas comuns**.
+
+---
+
+## Depois de pronto: o dia a dia
+
+### Ver os pedidos de build
+
+1. Supabase → **Table Editor → build_requests**.
+2. Cada linha tem o link, a classe, o nível, a dificuldade e o contato (se a pessoa deixou).
+3. Quando fizer a build, troque a coluna **status** de `novo` para `feito`: clique duas vezes na célula.
+4. Me mande o link da build e eu monto a página traduzida.
+
+### Ver quem tem conta
+
+- Supabase → **Authentication → Users**: a lista de e-mails, a data de cadastro e se já confirmou.
+
+### Apagar uma conta (se alguém pedir)
+
+1. **Authentication → Users** → clique nos **⋯** da pessoa → **Delete user**.
+2. O progresso dela é apagado junto, automaticamente.
+
+### Quando o Gmail do site receber respostas
+
+- Os e-mails saem do `nomedosite@gmail.com`. Se alguém responder, a resposta chega nele. Dê uma olhada de vez em quando, ou configure no Gmail do site o encaminhamento para o seu e-mail pessoal: **Configurações → Encaminhamento e POP/IMAP**.
+
+### Atualizações do site
+
+- Eu altero e envio para o GitHub, e o Pages atualiza sozinho em 1–2 minutos.
+- Para conferir se publicou: no GitHub, aba **Actions** → "pages build and deployment" com ✓ verde.
 
 ---
 
@@ -208,9 +211,22 @@ Na etapa 6.5 os dados ficam: host `smtp.sendgrid.net`, porta `587`, usuário `ap
 
 | Problema | Causa provável | Solução |
 |---|---|---|
-| Domínio não fica "Active" na Cloudflare | Nameservers errados no registro.br | Confira letra por letra; espere até 24 h |
-| GitHub diz "DNS check unsuccessful" | Nuvem laranja ou registro faltando | Deixe os registros A e CNAME em **DNS only** |
-| E-mail de confirmação não chega | SMTP errado ou limite atingido | Supabase → **Logs → Auth**: a mensagem diz o motivo |
-| E-mail chega no spam | Domínio não autenticado | Brevo → Domains: tudo verde; um só SPF |
-| Link do e-mail abre o site errado | Site URL ou Redirect URLs | Corrija na etapa 6.4 |
-| "Email link is invalid or has expired" | Link usado duas vezes ou antigo | Peça outro: "Criar conta" de novo ou "Esqueci minha senha" |
+| Não aparece a página de "Senhas de app" | Verificação em duas etapas desligada | Ligue na etapa 2.1 e abra de novo myaccount.google.com/apppasswords |
+| E-mail de confirmação não chega | Senha de app com espaço ou errada, ou Sender email diferente do Username | Confira a etapa 7. Em **Logs → Auth**, o Supabase mostra o motivo do erro |
+| "Error sending confirmation email" no site | O mesmo da linha acima | O mesmo da linha acima |
+| E-mail chega no spam | Primeiros envios de um Gmail novo | Marque "Não é spam" nos primeiros testes; melhora com o tempo |
+| Link do e-mail abre página errada ou em branco | Site URL ou Redirect URLs | Corrija na etapa 6 |
+| "Esse link expirou" | Link antigo ou usado duas vezes | Peça outro: "Criar conta" de novo com o mesmo e-mail, ou "Esqueci minha senha" |
+| "Muitas tentativas" | Limite de e-mails por hora | Suba em **Authentication → Rate Limits** |
+| Nada funciona, painel diz "Paused" | Projeto pausado por falta de uso | Clique em **Restore project** |
+| Gmail bloqueou o envio | Passou de ~500 e-mails no dia | Espere 24 h |
+
+---
+
+## Se um dia quiser domínio próprio
+
+Nada disto se perde. Com domínio, só muda:
+- o endereço nas **etapas 6 e 10**;
+- o envio na **etapa 7**: troca o Gmail por um serviço como Brevo, com o domínio autenticado.
+
+O site e as contas continuam iguais.
