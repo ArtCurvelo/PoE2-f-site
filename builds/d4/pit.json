@@ -1,0 +1,272 @@
+{
+ "fonte": "https://helltides.com/pit",
+ "data": "2026-12-21",
+ "season": 16,
+ "classes": [
+  {
+   "cls": "Warlock",
+   "runs": 11,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Umbral Chains (Vollach)",
+     "id": null,
+     "runs": 5,
+     "top": 150,
+     "low": 150,
+     "best": "2:25"
+    },
+    {
+     "n": "Bombardment e Dark Prison",
+     "id": null,
+     "runs": 2,
+     "top": 145,
+     "low": 121,
+     "best": "10:44"
+    },
+    {
+     "n": "Dread Claws",
+     "id": "d4-dread-claws-warlock",
+     "runs": 3,
+     "top": 140,
+     "low": 110,
+     "best": "9:05"
+    },
+    {
+     "n": "Blazing Scream",
+     "id": null,
+     "runs": 1,
+     "top": 15,
+     "low": 15,
+     "best": "5:23"
+    }
+   ]
+  },
+  {
+   "cls": "Necromancer",
+   "runs": 15,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Army of the Dead (lacaios)",
+     "id": null,
+     "runs": 1,
+     "top": 150,
+     "low": 150,
+     "best": "3:03"
+    },
+    {
+     "n": "Sever e Bone Storm",
+     "id": null,
+     "runs": 9,
+     "top": 147,
+     "low": 120,
+     "best": "12:48"
+    },
+    {
+     "n": "Bone Spirit",
+     "id": "d4-bone-spirit-necromancer",
+     "runs": 2,
+     "top": 145,
+     "low": 120,
+     "best": "9:22"
+    },
+    {
+     "n": "Blood Lance",
+     "id": null,
+     "runs": 1,
+     "top": 145,
+     "low": 145,
+     "best": "14:05"
+    },
+    {
+     "n": "Lacaios e Bone Storm",
+     "id": null,
+     "runs": 1,
+     "top": 142,
+     "low": 142,
+     "best": "14:06"
+    },
+    {
+     "n": "Bone Spear",
+     "id": null,
+     "runs": 1,
+     "top": 140,
+     "low": 140,
+     "best": "11:24"
+    }
+   ]
+  },
+  {
+   "cls": "Druid",
+   "runs": 9,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Trample e Hurricane",
+     "id": "d4-trample-druid",
+     "runs": 6,
+     "top": 150,
+     "low": 120,
+     "best": "3:26"
+    },
+    {
+     "n": "Cataclysm e Ravens",
+     "id": null,
+     "runs": 2,
+     "top": 125,
+     "low": 105,
+     "best": "9:05"
+    },
+    {
+     "n": "Poison Creeper e companheiros",
+     "id": null,
+     "runs": 1,
+     "top": 100,
+     "low": 100,
+     "best": "5:52"
+    }
+   ]
+  },
+  {
+   "cls": "Sorcerer",
+   "runs": 25,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Meteor e Inferno",
+     "id": null,
+     "runs": 8,
+     "top": 150,
+     "low": 140,
+     "best": "4:37"
+    },
+    {
+     "n": "Ball Lightning e Hydra",
+     "id": "d4-ball-lightning-sorcerer",
+     "runs": 17,
+     "top": 150,
+     "low": 101,
+     "best": "5:54"
+    }
+   ]
+  },
+  {
+   "cls": "Paladin",
+   "runs": 6,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Blessed Shield (Fortress)",
+     "id": null,
+     "runs": 5,
+     "top": 150,
+     "low": 130,
+     "best": "5:47"
+    },
+    {
+     "n": "Zenith e Consecration",
+     "id": null,
+     "runs": 1,
+     "top": 131,
+     "low": 131,
+     "best": "8:04"
+    }
+   ]
+  },
+  {
+   "cls": "Barbarian",
+   "runs": 10,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Flay (Gritos)",
+     "id": null,
+     "runs": 2,
+     "top": 150,
+     "low": 146,
+     "best": "8:15"
+    },
+    {
+     "n": "Whirlwind",
+     "id": "d4-whirlwind-barbarian",
+     "runs": 7,
+     "top": 145,
+     "low": 100,
+     "best": "13:26"
+    },
+    {
+     "n": "Leap e Call of the Ancients",
+     "id": null,
+     "runs": 1,
+     "top": 120,
+     "low": 120,
+     "best": "0:51"
+    }
+   ]
+  },
+  {
+   "cls": "Rogue",
+   "runs": 18,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Barrage (Shadow Clone)",
+     "id": null,
+     "runs": 2,
+     "top": 150,
+     "low": 150,
+     "best": "8:52"
+    },
+    {
+     "n": "Flurry e Dance of Knives",
+     "id": "d4-flurry-rogue",
+     "runs": 13,
+     "top": 150,
+     "low": 100,
+     "best": "14:34"
+    },
+    {
+     "n": "Puncture e Rain of Arrows",
+     "id": null,
+     "runs": 1,
+     "top": 142,
+     "low": 142,
+     "best": "14:28"
+    },
+    {
+     "n": "Death Trap",
+     "id": null,
+     "runs": 2,
+     "top": 140,
+     "low": 140,
+     "best": "8:00"
+    }
+   ]
+  },
+  {
+   "cls": "Spiritborn",
+   "runs": 3,
+   "top": 150,
+   "arch": [
+    {
+     "n": "Rock Splitter (The Devourer)",
+     "id": null,
+     "runs": 2,
+     "top": 150,
+     "low": 130,
+     "best": "11:15"
+    },
+    {
+     "n": "Rushing Claw",
+     "id": null,
+     "runs": 1,
+     "top": 140,
+     "low": 140,
+     "best": "13:09"
+    }
+   ]
+  }
+ ],
+ "total": 97
+}
