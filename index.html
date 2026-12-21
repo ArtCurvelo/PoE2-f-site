@@ -4116,7 +4116,7 @@ document.getElementById('fanok').onclick=close;document.getElementById('fanx').o
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});if(!ok)__fanOpen()})();</script>
 <script>/* =================== contas (Supabase) =================== */
 /* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave "anon/publishable" é pública por natureza: pode ficar no site. */
-window.POE2_SUPA={url:'',key:''};
+window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mails (confirmação e troca de senha) estiver configurado no Supabase */
 (()=>{const C=window.POE2_SUPA,ON=!!(C.url&&C.key),$=s=>document.querySelector(s),m=$('#acm');
  const SITE=location.origin+location.pathname;
  const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -4178,8 +4178,9 @@ window.POE2_SUPA={url:'',key:''};
   const go=$('#acgo');go.disabled=true;say('Aguarde…');
   try{if(mode==='in'){const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:em,password:pw}});keep(j);$('#acp').value='';ui();await pull(true);if($('#acpick').hidden)say('')}
    else if(mode==='up'){const j=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:em,password:pw}});
-    if(j&&j.access_token){keep(j);ui();await pull(true)}else if(j&&j.identities&&!j.identities.length)say('Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.','bad');
+    if(j&&j.access_token){keep(j);ui();say('');status('Conta criada! Você já está conectado e seu progresso será salvo na conta.');await pull(true)}else if(j&&j.identities&&!j.identities.length)say('Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.','bad');
     else{say(`Quase lá! Enviamos um link de confirmação para ${em}. Abra o e-mail (veja também o spam) e toque no link para ativar a conta.`,'good');$('#acp').value='';$('#acp2').value=''}}
+   else if(!C.mail){say('A troca de senha por e-mail ainda não está disponível. Ela chega junto com a confirmação de e-mail, em breve.','bad')}
    else{await api('/auth/v1/recover?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:em}});say('Se existir uma conta com esse e-mail, enviamos um link para trocar a senha.','good')}}
   catch(x){say(errMsg(x.j,x.st),'bad')}finally{go.disabled=false}});
  $('#acnew').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#acnp').value,o=$('#acnmsg');if(pw.length<8){o.textContent='A senha precisa ter pelo menos 8 caracteres.';o.className='meta bad';return}
