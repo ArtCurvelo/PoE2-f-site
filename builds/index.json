@@ -1,0 +1,21 @@
+[
+{
+"id": "ice-shot-deadeye",
+"game": "poe2",
+"t": "Ice Shot Deadeye",
+"cls": "Ranger",
+"asc": "Deadeye",
+"sk": "Ice Shot",
+"d": "Ice Shot e Ice-Tipped Arrows congelam e limpam a tela; nos chefes, Freezing Mark e Snipe carregado. Guia de aer0 (Maxroll), explicado em português.",
+"tag": "Arco de gelo",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame"
+],
+"ver": "1.0",
+"upd": "2026-12-21",
+"author": "aer0",
+"src": "https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide"
+}
+]

@@ -5,6 +5,8 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<style>html.boot [data-view]{display:none!important}</style>
 <title>Grimório · builds e manuais em português</title>
 <meta name="claude:search" content="Material de estudo pessoal, sem fins lucrativos, em português sobre uma build de Path of Exile 2: Cyclone e Charged Slash com Duelist Master at Arms, do leveling ao endgame. Traz abas por fase com equipamento, skill gems, supports e passive tree desenhada com zoom, combo animado, ícones de gems e itens, checklist de quest rewards e um glossário com explicações dos termos do jogo. Visual escuro de jogo de fantasia, como um guia de build ou wiki de ARPG.">
 <link rel="icon" type="image/svg+xml" href="icons/site.svg">
@@ -39,7 +41,7 @@ button{font:inherit;color:inherit}
 
 /* topo */
 .hero{background:radial-gradient(ellipse at 70% 60%,#1d2c44 0%,var(--bg) 60%);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .tag{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--p2);color:var(--mute)}
 .tag.r{border-color:var(--red);color:#ffb3b7}
@@ -969,7 +971,7 @@ nav.toc .scroll a{font-size:13.5px;padding:8px 11px}
 .ffight{display:grid;gap:8px;padding-left:20px}
 body:not([data-view="build"]) #notice{display:none}
 .fanm{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,4,8,.72);backdrop-filter:blur(4px)}
-.fanm[hidden]{display:none}.fanx{z-index:3}.admlink[hidden]{display:none!important}
+.fanm[hidden]{display:none}.fanx{z-index:3}.admlink[hidden]{display:none!important}#upbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-radius:12px;background:#1c1616;border:1px solid var(--gold);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:14px}#upbar button{border:0;border-radius:8px;padding:7px 12px;background:var(--gold);color:#1a1210;font-weight:700;cursor:pointer}@media (hover:none),(max-width:900px){body{background-attachment:scroll}nav.toc{backdrop-filter:none;background:rgba(12,10,16,.97)}.fpanel.sticky{backdrop-filter:none}}.it .iimg:empty{display:none}
 .fanb{position:relative;max-width:460px;width:100%;padding:24px 22px 20px;border-radius:18px;background:var(--p1);border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .fanb h2{margin:0 0 10px;font-size:22px}.fanb p{margin:0 0 10px;color:var(--ink)}.fanb small{display:block;color:var(--mute);margin-bottom:14px}
 .fanx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}.fanx:hover{color:var(--ink);background:var(--p2)}
@@ -1097,38 +1099,7 @@ body.sidelock{overflow:hidden}
       </div>
       <div class="stepinfo" id="stepinfo" aria-live="polite"></div>
     </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 520 460" role="img">
-        <defs>
-          <radialGradient id="gr" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4f8fd8" stop-opacity=".75"/><stop offset="1" stop-color="#12202f" stop-opacity="0"/></radialGradient>
-          <linearGradient id="bl" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb3c6"/></linearGradient>
-          <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8262f"/><stop offset="1" stop-color="#5e1218"/></linearGradient>
-        </defs>
-        <ellipse cx="260" cy="360" rx="240" ry="70" fill="url(#gr)"/>
-        <g stroke="#bfe0ff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9">
-          <path d="M120 360 l30 -8 l-10 14 l36 -6"/><path d="M380 350 l26 6 l-12 8 l34 4"/><path d="M200 395 l22 6 l-6 10 l30 2"/><path d="M300 330 l18 -10 l0 12 l22 -8"/><path d="M90 380 l-20 8"/><path d="M430 378 l22 10"/>
-        </g>
-        <ellipse cx="260" cy="372" rx="70" ry="16" fill="#000" opacity=".45"/>
-        <g class="spin">
-          <ellipse cx="260" cy="250" rx="200" ry="60" fill="none" stroke="#e0414a" stroke-width="3" stroke-dasharray="180 120" opacity=".8"/>
-          <ellipse cx="260" cy="250" rx="160" ry="44" fill="none" stroke="#efe7dc" stroke-width="2" stroke-dasharray="90 160" opacity=".7"/>
-          <ellipse cx="260" cy="250" rx="225" ry="72" fill="none" stroke="#8cc4ff" stroke-width="1.5" stroke-dasharray="40 220" opacity=".8"/>
-        </g>
-        <path d="M232 200 q-30 70 -46 160 l74 6 l76 -8 q-18 -90 -48 -158z" fill="url(#cape)"/>
-        <path d="M244 200 l-6 92 l14 70 h18 l14 -70 l-6 -92z" fill="#2b2322"/>
-        <path d="M244 200 l-6 92 l10 0 l8 -92z" fill="#3b302e"/>
-        <rect x="236" y="150" width="48" height="62" rx="14" fill="#3a2f2d"/>
-        <rect x="236" y="150" width="20" height="62" rx="10" fill="#4a3d3a"/>
-        <circle cx="260" cy="128" r="24" fill="#d9b9a0"/>
-        <path d="M236 124 q24 -34 48 0 q-4 -24 -24 -26 q-20 2 -24 26z" fill="#1a1312"/>
-        <path d="M284 176 L470 214" stroke="url(#bl)" stroke-width="9" stroke-linecap="round"/>
-        <path d="M284 176 L470 214" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>
-        <rect x="270" y="168" width="22" height="16" rx="4" fill="#8e1f26" transform="rotate(12 281 176)"/>
-        <path d="M236 176 L60 230" stroke="url(#bl)" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-        <text x="470" y="244" fill="#efe7dc" font-family="Inter,sans-serif" font-size="14" text-anchor="end">Two-handed sword</text>
-        <text x="260" y="440" fill="#bfe0ff" font-family="Inter,sans-serif" font-size="14" text-anchor="middle">Shocked Ground</text>
-      </svg>
-    </div>
+
   </div>
 </header>
 
@@ -1202,7 +1173,7 @@ body.sidelock{overflow:hidden}
     </div>
     <h2>Manuais</h2>
     <div class="mgrid" id="homem"></div>
-    <p class="meta" style="margin-top:18px">Projeto pessoal, sem fins lucrativos, para estudo. Não tem afiliação com a Grinding Gear Games, com o Mobalytics nem com os autores dos guias originais.</p>
+    <p class="meta" style="margin-top:18px">Projeto pessoal, sem fins lucrativos, para estudo. Não tem afiliação com a Grinding Gear Games, com o Mobalytics, com o Maxroll nem com os autores dos guias originais.</p>
   </div>
 </section>
 
@@ -3092,7 +3063,7 @@ const fReset={
 document.addEventListener('click',e=>{const a=e.target.closest('[data-fpill],[data-fclear]');if(!a)return;if(a.dataset.fclear)return fReset[a.dataset.fclear]();const [x,k]=a.dataset.fpill.split(':');fReset[x](k)});
 const stuckChk=()=>{const nh=($('nav.toc')?.offsetHeight||56)+10;$$('.fpanel.sticky').forEach(pn=>{const z=pn.parentElement.getBoundingClientRect(),r=pn.getBoundingClientRect();const want=innerWidth>=900&&z.top<nh-2&&Math.abs(r.top-nh)<2&&!pn.contains(document.activeElement);if(want===pn.classList.contains('stuck'))return;
  const de=document.documentElement;de.style.overflowAnchor='none';pn.classList.toggle('stuck',want);void pn.offsetHeight;clearTimeout(stuckChk.t);stuckChk.t=setTimeout(()=>de.style.overflowAnchor='',150)})};
-let stQ=0;addEventListener('scroll',()=>{if(!stQ)stQ=requestAnimationFrame(()=>{stQ=0;stuckChk();queueGlide()})},{passive:true});
+let stQ=0;addEventListener('scroll',()=>{if(!stQ)stQ=requestAnimationFrame(()=>{stQ=0;stuckChk()})},{passive:true});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fsearch]');if(!b)return;const pn=b.closest('.fpanel');pn.classList.remove('stuck');const i=pn.querySelector('.fsearch');i.focus({preventScroll:true});queueGlide()});
 document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('.fpanel'))setTimeout(stuckChk,150)});
 const fTop=pn=>requestAnimationFrame(()=>{if(pn.closest('.fsheet'))return;const z=pn.parentElement,nh=($('nav.toc')?.offsetHeight||56);const t=z.getBoundingClientRect().top;if(t<nh-4)scrollTo({top:scrollY+t-nh-8,behavior:RM?'auto':'smooth'})});
@@ -4202,8 +4173,8 @@ var MANS=[
 /* =================== v2: indicador deslizante, scrollspy, reveal =================== */
 function glide(c){let g=c.querySelector(':scope>.glider');if(!g){g=document.createElement('span');g.className='glider';g.setAttribute('aria-hidden','true');c.prepend(g)}
  const a=c.querySelector(':scope>[aria-selected=true],:scope>[aria-pressed=true]');if(!a||!c.offsetParent){g.style.opacity=0;return}
- if(c.scrollWidth>c.clientWidth+2){const L=a.offsetLeft,R=L+a.offsetWidth;if(L<c.scrollLeft||R>c.scrollLeft+c.clientWidth)c.scrollTo({left:Math.max(0,L-24),behavior:RM?'auto':'smooth'})}
- g.style.opacity=1;g.style.width=a.offsetWidth+'px';g.style.height=a.offsetHeight+'px';g.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`}
+ if(c.__ga!==a&&c.scrollWidth>c.clientWidth+2){const L=a.offsetLeft,R=L+a.offsetWidth;if(L<c.scrollLeft||R>c.scrollLeft+c.clientWidth)c.scrollTo({left:Math.max(0,L-24),behavior:RM?'auto':'smooth'})}
+ c.__ga=a;g.style.opacity=1;g.style.width=a.offsetWidth+'px';g.style.height=a.offsetHeight+'px';g.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`}
 var gq=0;function queueGlide(){if(gq)return;gq=requestAnimationFrame(()=>{gq=0;$$('.gl').forEach(glide)})}
 new MutationObserver(ms=>{if(ms.some(m=>m.type==='attributes'))queueGlide()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed','hidden']});
 addEventListener('resize',queueGlide);document.fonts&&document.fonts.ready.then(queueGlide);queueGlide();setTimeout(queueGlide,400);
@@ -4231,7 +4202,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   <p><a class="btn" href="#itens">‹ Voltar para os itens da build</a></p>`;
   $('#itpg .fsteps').addEventListener('change',e=>{const c=e.target.closest('[data-fs]');if(!c)return;const i=+c.dataset.fs;let L=fdone[f.id]||[];L=c.checked?[...new Set([...L,i])]:L.filter(x=>x!==i);fdone[f.id]=L;store.set('cd-farm',fdone);c.closest('li').classList.toggle('done',c.checked);$('#fsp').textContent=`${L.length} de ${f.steps.length} passos feitos`})};MANS.forEach(m=>{if(m.v)TT[m.v]='Manual: '+m.t});
  const views=$$('[data-view]');let cur=null;
- const showView=(v,top)=>{if(v!==cur){cur=v;views.forEach(el=>el.classList.toggle('voff',el.dataset.view!==v));document.body.dataset.view=v;
+ const showView=(v,top)=>{document.documentElement.classList.remove('boot');if(v!==cur){cur=v;views.forEach(el=>el.classList.toggle('voff',el.dataset.view!==v));document.body.dataset.view=v;
    $$('#subnav a[data-v]').forEach(a=>a.hidden=!a.dataset.v.split(' ').includes(v));
    $$('#side a[data-r]').forEach(a=>{const on=a.dataset.r===v||(a.dataset.r==='man'&&/^m-/.test(v))||(a.dataset.r==='builds'&&(v==='build'||v==='itemp'||v==='gb'));a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
    $('#subnav').hidden=!$$('#subnav a[data-v]').some(a=>!a.hidden);if(window.__setNavH)__setNavH();$$('#sideman a').forEach(a=>{const on=a.dataset.mv===v;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
@@ -4241,7 +4212,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  window.__showFor=el=>{const w=el&&el.closest&&el.closest('[data-view]');if(w&&w.classList.contains('voff')){const v=w.dataset.view;showView(v);if(RO[v])history.pushState(null,'',(el.id?'#'+el.id:RO[v]))}};
  const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){__showFor(this);return _siv.apply(this,a)};
  const route=()=>{const h=decodeURIComponent(location.hash||'');
-  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(p==='/admin'){if(window.__drawJogo)window.__drawJogo('');showView('admin',true);if(window.__drawAdmin)__drawAdmin();return}if(p==='/pedido'||p.startsWith('/pedido/')){const g=p.slice(8)||'';if(window.__reqGame)__reqGame(g);if(window.__sideGame)__sideGame(g&&g!=='poe2'?g:'poe2');$$('.topbar .game').forEach(a=>{const on=!!g&&a.dataset.game===g;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});document.title='Pedir uma build · Grimório';showView('pedido',true);return}if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Grimório'}showView(R[p]||'home',true);return}
+  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(p==='/admin'){if(window.__drawJogo)window.__drawJogo('');showView('admin',true);if(window.__drawAdmin)__drawAdmin();return}if(p==='/pedido'||p.startsWith('/pedido/')){const g=p.slice(8)||'';if(window.__reqGame)__reqGame(g);if(window.__sideGame)__sideGame(g&&g!=='poe2'?g:'poe2');$$('.topbar .game').forEach(a=>{const on=!!g&&a.dataset.game===g;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});document.title='Pedir uma build · Grimório';showView('pedido',true);return}if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&!R[p]&&/^[a-z0-9-]+$/.test(p.slice(7)))R[p]='gb';if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Grimório'}showView(R[p]||'home',true);return}
   const id=h.slice(1);if(V.some(x=>x.id===id)){showView('build');requestAnimationFrame(()=>$('#variantes').scrollIntoView());return}
   const el=document.getElementById(id);if(!el){showView('home',true);return}
   const w=el.closest('[data-view]');if(w&&w.dataset.view==='gb'&&window.__drawGB)__drawGB(store.get('cd-gb-last','edc-infernalist'));showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
@@ -4252,14 +4223,14 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   if(cur==='home'||cur==='builds'){const lv=+store.get('cd-lvl',1)||1,ph=lv>=65?'early-endgame':lv>=46?'lvl46-65':lv>=23?'lvl23-46':'lvl1-23';const own=new Set(store.get('cd-own',[]));const cs2=store.get('cd-camp',{});
    const stp=CAMPD.filter(c=>c.p===3),dn=stp.filter(c=>cs2[c.id]).length;
    const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter</span></div><h3>Cyclone / Charged Slash</h3><p>Campanha com Bloodied Blade + Charged Slash; no endgame, gira com Cyclone e explode packs com Herald of Blood. Guia de Ronarray, explicado em português.</p><div class="bc-ph">${V.map(v=>`<span class="${v.id===ph?'on':''}">${esc(v.tab)}</span>`).join('')}</div><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const edc=`<a class="bcard" href="#/build/edc-infernalist"><div class="bc-art"><span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(154%24)*72}px -${Math.floor(154/24)*72}px"></span></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Witch</span><span class="tag">Infernalist</span><span class="tag">League starter</span></div><h3>ED Contagion Infernalist</h3><p>Essence Drain + Contagion para limpar a tela, Demon Form na campanha e Soulrend ou Soul Extraction nos chefes. Guia de DEADRABB1T, explicado em português.</p><div class="bc-ph">${['Act 1','Act 2','Act 3','Act 4-6','Early Endgame','Endgame'].map(t=>`<span>${t}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`;
-   $('#homeb').innerHTML=[edc,cyc.replace(/<div class="bc-me">[\s\S]*?<\/div><\/div><span class="bc-go">/,'</div><span class="bc-go">')].slice(0,8).join('');
+   $('#homeb').innerHTML=[...Object.values(BLDX).sort((x,y)=>(y.upd||'').localeCompare(x.upd||'')).slice(0,2).map(b=>xcard(b)),edc,cyc.replace(/<div class="bc-me">[\s\S]*?<\/div><\/div><span class="bc-go">/,'</div><span class="bc-go">')].slice(0,8).join('');
    $('#bldf').innerHTML=chipBtns([['all','Todas',BLDS.length],...BCLS.map(c=>[c,c,BLDS.filter(b=>b.cls===c).length])],bF,'bldf');
    const BL=BLDS.filter(b=>bF==='all'||b.cls===bF);$('#bldc').innerHTML=`Mostrando <b>${BL.length}</b> de ${BLDS.length} build${BLDS.length>1?'s':''}`;
-   $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:b.id==='edc-infernalist'?edc:'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`);
+      $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:b.id==='edc-infernalist'?edc:BLDX[b.id]?xcard(BLDX[b.id]):'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`);
    $('#homem').innerHTML=MANS.map(mcard).join('');$('#hmanc').textContent=`${MANS.filter(m=>!m.soon).length} manuais prontos, explicados do zero, com busca por palavra-chave.`}
   if(cur==='ini')$('#inim').innerHTML=MANS.filter(m=>m.ini).map(mcard).join('');
   if(cur==='man')drawMan()};
- const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist'}],BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';
+ const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist'}],BLDX={},xcard=b=>`<a class="bcard" href="#/build/${b.id}"><div class="bc-art">${gi(b.sk,72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver||'1.0')}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.asc)}</span><span class="tag">${esc(b.tag)}</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="bc-ph">${(b.tabs||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`,BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';fetch('builds/index.json').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(b=>{BLDX[b.id]=b;if(!BLDS.some(x=>x.id===b.id))BLDS.push({id:b.id,cls:b.cls,asc:b.asc})});drawHubs()}).catch(()=>{});
  // ---------- builds geradas a partir de JSON (builds/<id>.json)
  {const GBC={},GBX={};let SKX=null;
   const gload=id=>GBC[id]||(GBC[id]=fetch('builds/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));
@@ -4308,7 +4279,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   </div>
   <div class="pane" data-gpane="1" hidden>
    <div class="beg"><span class="bt">Como ler esta aba</span><p>Cada bloco é uma skill. A lista numerada são os supports que vão nela, do mais para o menos importante. Passe o mouse num support para ver o que ele faz. Se faltar atributo (Str, Dex, Int), pegue nós de atributo na árvore.</p></div>
-   <div class="req"><span class="s">Str ${f.req[0]}</span><span class="d">Dex ${f.req[1]}</span><span class="i">Int ${f.req[2]}</span></div>
+   ${f.req&&f.req.length?`<div class="req"><span class="s">Str ${f.req[0]}</span><span class="d">Dex ${f.req[1]}</span><span class="i">Int ${f.req[2]}</span></div>`:''}
    <div class="gems">${gems}</div>
    ${f.spirit&&f.spirit.length?`<h3>Skills de Spirit</h3><p>${f.spirit.map(x=>`<b>${esc(x)}</b>`).join(', ')} ${f.spirit.length>1?'ficam':'fica'} ligada${f.spirit.length>1?'s':''} o tempo todo e “reservam” Spirit em vez de gastar mana. Se o Spirit não der para tudo, ligue primeiro a ${esc(f.spirit[0])}. Você ganha Spirit em quests (The King in the Mists, Ignagduk, Source of the Blight) e em alguns itens.</p>`:''}
    ${f.fonte.length?`<h3>Onde conseguir as gems</h3><ol class="order">${f.fonte.map(g=>`<li>${gn(b,K,g[0],22)}${esc(g[0])} <small>→ ${esc(g[1])}</small></li>`).join('')}</ol>`:''}
@@ -4359,7 +4330,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
     <div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver)}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.ascN)}</span><span class="tag">${esc(b.tag)}</span></div>
     <h1 class="hh">${esc(b.t)}</h1>
     <p class="lede">${esc(b.resumo[0])}</p>
-    <p class="meta">Guia original de <b>${esc(b.author)}</b> no Mobalytics, traduzido e explicado em português. Site de fã, sem fins lucrativos. <a href="${esc(b.src)}" target="_blank" rel="noopener">Ver o guia original ↗</a></p>`;
+    <p class="meta">Guia original de <b>${esc(b.author)}</b> no ${/maxroll/.test(b.src)?'Maxroll':'Mobalytics'}, traduzido e explicado em português. Site de fã, sem fins lucrativos. <a href="${esc(b.src)}" target="_blank" rel="noopener">Ver o guia original ↗</a></p>`;
     W('gb-comecar').innerHTML=`<h2>Comece aqui</h2>
     <div class="road">${C.passos.map(p=>`<div class="card"><p style="margin:0">${esc(p)}</p></div>`).join('')}</div>
     <h3>A build em 3 passos</h3><div class="concept">${C.tres.map((t,i)=>`<div class="card"><h4>${i+1}. ${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>
@@ -4519,7 +4490,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  <button type="button" class="linkb" id="acwipe">Sair e apagar o progresso deste aparelho (computador compartilhado)</button>
 </div>
 </div></div>
-<div class="fanm" id="fanm" role="dialog" aria-modal="true" aria-labelledby="fant" hidden><div class="fanb"><button type="button" class="fanx" id="fanx" aria-label="Fechar">✕</button><h2 id="fant">Bem-vindo ao Grimório</h2><p>Este é um <b>site feito por fãs</b>, <b>sem fins lucrativos</b>: ninguém ganha nada com ele. É material de estudo, em português, de Path of Exile 2, Path of Exile e Diablo.</p><small>Não tem afiliação com a Grinding Gear Games, com a Blizzard Entertainment, com o Mobalytics nem com os autores dos guias originais. Path of Exile é marca da Grinding Gear Games. Diablo é marca da Blizzard Entertainment.</small><button type="button" class="btn" id="fanok">OK, entendi</button></div></div>
+<div class="fanm" id="fanm" role="dialog" aria-modal="true" aria-labelledby="fant" hidden><div class="fanb"><button type="button" class="fanx" id="fanx" aria-label="Fechar">✕</button><h2 id="fant">Bem-vindo ao Grimório</h2><p>Este é um <b>site feito por fãs</b>, <b>sem fins lucrativos</b>: ninguém ganha nada com ele. É material de estudo, em português, de Path of Exile 2, Path of Exile e Diablo.</p><small>Não tem afiliação com a Grinding Gear Games, com a Blizzard Entertainment, com o Mobalytics, com o Maxroll nem com os autores dos guias originais. Path of Exile é marca da Grinding Gear Games. Diablo é marca da Blizzard Entertainment.</small><button type="button" class="btn" id="fanok">OK, entendi</button></div></div>
 <script>(()=>{const m=document.getElementById('fanm');let ok=false;try{ok=localStorage.getItem('cd-fan-ok')==='1'}catch(e){}
 const close=()=>{m.hidden=true;try{localStorage.setItem('cd-fan-ok','1')}catch(e){}};
 window.__fanOpen=()=>{m.hidden=false;document.getElementById('fanok').focus()};
@@ -4673,5 +4644,10 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
    TR=new RegExp('(^|[^A-Za-zÀ-ÿ0-9\\-])('+ks.join('|')+')(?![A-Za-zÀ-ÿ0-9])','g')}
   fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
 })()</script>
+<script>/* recarrega sozinho quando sai uma versão nova do site */(()=>{const V=window.__VER='20261221152427';let busy=false;
+ const typing=()=>{const e=document.activeElement;return !!(e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button)$/.test(e.type))||e.isContentEditable)&&String(e.value||'').trim())};
+ const bar=()=>{if(document.getElementById('upbar'))return;const d=document.createElement('div');d.id='upbar';d.setAttribute('role','status');d.innerHTML='<span>Saiu uma versão nova do site.</span><button type="button">Atualizar</button>';d.querySelector('button').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())};document.body.appendChild(d)};
+ const chk=async()=>{if(busy||document.hidden||V.startsWith('__'))return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j.v&&j.v!==V){let k='';try{k=sessionStorage.getItem('cd-upv')}catch(e){}if(typing()||k===j.v)bar();else{try{sessionStorage.setItem('cd-upv',j.v)}catch(e){}const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}}}catch(e){}busy=false};
+ setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk);setTimeout(chk,8000)})()</script>
 </body>
 </html>
