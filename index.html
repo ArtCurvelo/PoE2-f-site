@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261221154525';(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}</style>
 <title>Grimório · builds e manuais em português</title>
 <meta name="claude:search" content="Material de estudo pessoal, sem fins lucrativos, em português sobre uma build de Path of Exile 2: Cyclone e Charged Slash com Duelist Master at Arms, do leveling ao endgame. Traz abas por fase com equipamento, skill gems, supports e passive tree desenhada com zoom, combo animado, ícones de gems e itens, checklist de quest rewards e um glossário com explicações dos termos do jogo. Visual escuro de jogo de fantasia, como um guia de build ou wiki de ARPG.">
@@ -306,7 +306,7 @@ nav.toc a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px
 .gl>button{position:relative;z-index:1;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:10px!important;color:var(--mute);cursor:pointer;transition:color .25s;min-height:40px;padding:8px 14px;font-weight:600}
 .gl>button:hover{color:var(--ink)}
 .gl>button[aria-selected=true],.gl>button[aria-pressed=true]{color:#1b1307!important}
-.gl>.glider{position:absolute;left:0;top:0;z-index:0;border-radius:10px;background:linear-gradient(135deg,#f3d699,var(--gold) 55%,#c99a4d);box-shadow:0 4px 16px rgba(232,195,124,.35);transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1),height .3s,opacity .2s;pointer-events:none;opacity:0}
+.gl>.glider{position:absolute;left:0;top:0;z-index:0;border-radius:10px;background:linear-gradient(135deg,#f3d699,var(--gold) 55%,#c99a4d);box-shadow:0 4px 16px rgba(232,195,124,.35);transition:transform .2s cubic-bezier(.3,1.2,.4,1),width .2s cubic-bezier(.3,1.2,.4,1),height .2s,opacity .15s;pointer-events:none;opacity:0}
 .gl.red>.glider{background:linear-gradient(135deg,#ff7a7f,var(--red) 60%,#b92d35);box-shadow:0 4px 16px rgba(229,72,79,.35)}
 .gl.red>button[aria-selected=true],.gl.red>button[aria-pressed=true]{color:#fff!important}
 .sub.gl{border-bottom:1px solid var(--line);margin:14px 0 4px}
@@ -766,7 +766,7 @@ nav.toc .nsep{flex:none;width:1px;margin:8px 6px;background:var(--line)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
 .brh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.brh a{font-size:14px;font-weight:600}
 .brow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;cursor:grab;scrollbar-width:thin;overscroll-behavior-x:contain}.brow.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.brow.drag a{pointer-events:none}
-.brow>.bcard{flex:0 0 min(88%,440px);scroll-snap-align:start}
+.brow>.bcard{flex:0 0 min(88%,440px);scroll-snap-align:start}.brow.car{display:block;overflow:hidden;scroll-snap-type:none;cursor:default;padding:4px 0 6px;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}.car .bctrack{display:flex;gap:14px;transition:transform .9s cubic-bezier(.45,0,.2,1);will-change:transform}.car .bctrack>.bcard{flex:0 0 min(88%,440px)}.car .bcard{padding:14px 16px;gap:12px;min-height:0}.car .bcard h3{font-size:19px;margin:6px 0 4px}.car .bcard p{font-size:14px;margin:0}.car .bcard .tags{gap:5px}.car .bcard .tag{font-size:11.5px;padding:2px 8px}.car .bc-go{margin-top:8px}.car .bc-art .bcico,.car .bc-art .skic{width:56px!important;height:56px!important}.car .bctrack>.bcard{flex:0 0 min(84%,360px)}.bcico{width:72px;height:72px;border-radius:14px;display:block;object-fit:cover}
 @media (max-width:860px){.bgrid{grid-template-columns:1fr}}
 .bcard{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:18px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 140% at 0% 0%,rgba(229,72,79,.14),transparent 55%),linear-gradient(180deg,rgba(30,25,38,.95),rgba(18,15,24,.95));color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
 a.bcard:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 14px 40px rgba(0,0,0,.4)}
@@ -971,7 +971,7 @@ nav.toc .scroll a{font-size:13.5px;padding:8px 11px}
 .ffight{display:grid;gap:8px;padding-left:20px}
 body:not([data-view="build"]) #notice{display:none}
 .fanm{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,4,8,.72);backdrop-filter:blur(4px)}
-.fanm[hidden]{display:none}.fanx{z-index:3}.admlink[hidden]{display:none!important}#upbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-radius:12px;background:#1c1616;border:1px solid var(--gold);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:14px}#upbar button{border:0;border-radius:8px;padding:7px 12px;background:var(--gold);color:#1a1210;font-weight:700;cursor:pointer}@media (hover:none),(max-width:900px){body{background-attachment:scroll}nav.toc{backdrop-filter:none;background:rgba(12,10,16,.97)}.fpanel.sticky{backdrop-filter:none}}.it .iimg:empty{display:none}
+.fanm[hidden]{display:none}.fanx{z-index:3}.admlink[hidden]{display:none!important}.bfilt{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--p1)}.bfsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}.bfsel select{background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 14px Inter,sans-serif}.bseg{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--p2);border:1px solid var(--line)}.bseg button{border:0;background:transparent;color:var(--mute);font:600 14px Inter,sans-serif;padding:7px 12px;border-radius:9px;cursor:pointer;transition:background .12s,color .12s}.bseg button[aria-pressed=true]{background:linear-gradient(135deg,#f3d699,var(--gold) 55%,#c99a4d);color:#1a1210}.tag.tipo{border-color:var(--gold);color:var(--gold)}#upbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 16px;border-radius:12px;background:#1c1616;border:1px solid var(--gold);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:14px}#upbar button{border:0;border-radius:8px;padding:7px 12px;background:var(--gold);color:#1a1210;font-weight:700;cursor:pointer}@media (hover:none),(max-width:900px){body{background-attachment:scroll}nav.toc{backdrop-filter:none;background:rgba(12,10,16,.97)}.fpanel.sticky{backdrop-filter:none}}.it .iimg:empty{display:none}
 .fanb{position:relative;max-width:460px;width:100%;padding:24px 22px 20px;border-radius:18px;background:var(--p1);border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .fanb h2{margin:0 0 10px;font-size:22px}.fanb p{margin:0 0 10px;color:var(--ink)}.fanb small{display:block;color:var(--mute);margin-bottom:14px}
 .fanx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}.fanx:hover{color:var(--ink);background:var(--p2)}
@@ -1088,7 +1088,7 @@ body.sidelock{overflow:hidden}
     <div>
       <nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/">Builds</a><span aria-hidden="true">›</span><b>Cyclone Duelist</b></nav>
       <div class="tags"><span class="tag r">Path of Exile 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter → endgame</span></div>
-      <h1>Cyclone Duelist: guia de estudo</h1>
+      <h1>Ciclone e Corte Energizado · Mestre de Armas</h1>
       <p class="lede">Build de espada que gira pelo mapa com <b class="t" data-k="cyclone">Cyclone</b>. No começo da campanha, o dano vem do combo <b class="t" data-k="bloodied blade">Bloodied Blade</b> + <b class="t" data-k="charged slash">Charged Slash</b>. A troca para o Cyclone só acontece quando os itens certos chegam.</p>
       <p class="meta">Baseado no guia de <b>Ronarray</b> (atualizado em 18 dez 2026), reescrito e explicado em português. Os termos do jogo continuam em inglês: passe o mouse ou toque nos termos sublinhados para ver o que significam.</p>
 
@@ -1149,8 +1149,8 @@ body.sidelock{overflow:hidden}
   <div class="wrap">
     <nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>Builds</b></nav>
     <h1 class="hh">Builds</h1>
-    <p class="lede">Todas as builds do site, explicadas em português. Filtre pela classe do seu personagem.</p>
-    <div class="fzone"><div class="fpanel"><div class="frow"><span class="lbl">Classe</span><div class="gl chips" id="bldf" role="group" aria-label="Classe"></div></div></div></div>
+    <p class="lede">Todas as builds do site, explicadas em português. Filtre pela classe e pelo tipo: League Starter (do level 1 ao endgame) ou Endgame (para quem já terminou a campanha).</p>
+    <div class="bfilt" data-noptn><label class="bfsel"><span>Classe</span><select id="bfc" aria-label="Classe"></select></label><div class="bseg" role="group" aria-label="Tipo de build"><button type="button" data-bft="all" aria-pressed="true">Todas</button><button type="button" data-bft="starter" aria-pressed="false">League Starter</button><button type="button" data-bft="endgame" aria-pressed="false">Endgame</button></div></div>
     <p class="meta" id="bldc"></p>
     <div class="bgrid" id="bldg"></div>
   </div>
@@ -4222,15 +4222,15 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  const drawHubs=()=>{
   if(cur==='home'||cur==='builds'){const lv=+store.get('cd-lvl',1)||1,ph=lv>=65?'early-endgame':lv>=46?'lvl46-65':lv>=23?'lvl23-46':'lvl1-23';const own=new Set(store.get('cd-own',[]));const cs2=store.get('cd-camp',{});
    const stp=CAMPD.filter(c=>c.p===3),dn=stp.filter(c=>cs2[c.id]).length;
-   const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag">League starter</span></div><h3>Cyclone / Charged Slash</h3><p>Campanha com Bloodied Blade + Charged Slash; no endgame, gira com Cyclone e explode packs com Herald of Blood. Guia de Ronarray, explicado em português.</p><div class="bc-ph">${V.map(v=>`<span class="${v.id===ph?'on':''}">${esc(v.tab)}</span>`).join('')}</div><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const edc=`<a class="bcard" href="#/build/edc-infernalist"><div class="bc-art"><span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(154%24)*72}px -${Math.floor(154/24)*72}px"></span></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Witch</span><span class="tag">Infernalist</span><span class="tag">League starter</span></div><h3>ED Contagion Infernalist</h3><p>Essence Drain + Contagion para limpar a tela, Demon Form na campanha e Soulrend ou Soul Extraction nos chefes. Guia de DEADRABB1T, explicado em português.</p><div class="bc-ph">${['Act 1','Act 2','Act 3','Act 4-6','Early Endgame','Endgame'].map(t=>`<span>${t}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`;
-   $('#homeb').innerHTML=[...Object.values(BLDX).sort((x,y)=>(y.upd||'').localeCompare(x.upd||'')).slice(0,2).map(b=>xcard(b)),edc,cyc.replace(/<div class="bc-me">[\s\S]*?<\/div><\/div><span class="bc-go">/,'</div><span class="bc-go">')].slice(0,8).join('');
-   $('#bldf').innerHTML=chipBtns([['all','Todas',BLDS.length],...BCLS.map(c=>[c,c,BLDS.filter(b=>b.cls===c).length])],bF,'bldf');
-   const BL=BLDS.filter(b=>bF==='all'||b.cls===bF);$('#bldc').innerHTML=`Mostrando <b>${BL.length}</b> de ${BLDS.length} build${BLDS.length>1?'s':''}`;
-      $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc:b.id==='edc-infernalist'?edc:BLDX[b.id]?xcard(BLDX[b.id]):'').join(''):`<div class="fempty">Ainda não tem build de <b>${esc(bF)}</b>. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`);
+   const cyc=`<a class="bcard" href="#/build/cyclone-duelist"><div class="bc-art">${gi('Cyclone',72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Duelist</span><span class="tag">Master at Arms</span><span class="tag tipo">League Starter</span></div><h3>Ciclone e Corte Energizado · Mestre de Armas</h3><p>Gira com Cyclone no endgame e limpa a tela com raios. Guia de Ronarray (Mobalytics).</p><div class="bc-me"><span>Seu personagem: <b>nível ${lv}</b></span><span>Itens: <b>${ITEMS.filter(i=>own.has(i.k)).length}/${ITEMS.length}</b></span><span>Quests essenciais: <b>${dn}/${stp.length}</b></span></div></div><span class="bc-go">Abrir build →</span></a>`;const edc=`<a class="bcard" href="#/build/edc-infernalist"><div class="bc-art"><img class="bcico" src="icons/sk/edc-infernalist.webp" alt="" width="72" height="72"></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · 1.0</span><span class="tag">Witch</span><span class="tag">Infernalist</span><span class="tag tipo">League Starter</span></div><h3>Dreno de Essência e Contágio · Infernalista</h3><p>Dano ao longo do tempo que se espalha pelo pack. Guia de DEADRABB1T (Mobalytics).</p></div><span class="bc-go">Abrir build →</span></a>`;
+   {const cycS=cyc.replace(/<div class="bc-me">[\s\S]*?<\/div><\/div><span class="bc-go">/,'</div><span class="bc-go">');const ALL=[...Object.values(BLDX).map(b=>[b.upd||'',xcard(b)]),['2026-12-18',edc],['2026-12-10',cycS]].sort((x,y)=>y[0].localeCompare(x[0])).slice(0,5).map(x=>x[1]);window.__carSet&&__carSet(ALL)}
+   {const CP=(window.__GPT||{}).poe2||{},sel=$('#bfc'),okT=b=>bT==='all'||b.tipo===bT,opts=`<option value="all">Todas as classes (${BLDS.filter(okT).length})</option>`+BCLS.map(c=>`<option value="${c}">${esc(CP[c]||c)} (${BLDS.filter(b=>b.cls===c&&okT(b)).length})</option>`).join('');if(sel.dataset.k!==opts){sel.innerHTML=opts;sel.dataset.k=opts}sel.value=bF;$$('[data-bft]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bft===bT))}
+   const BL=BLDS.filter(b=>(bF==='all'||b.cls===bF)&&(bT==='all'||b.tipo===bT));$('#bldc').innerHTML=`Mostrando <b>${BL.length}</b> de ${BLDS.length} build${BLDS.length>1?'s':''}`;
+      $('#bldg').innerHTML=(BL.length?BL.map(b=>b.id==='cyclone-duelist'?cyc.replace(/<div class="bc-me">[\s\S]*?<\/div><\/div><span class="bc-go">/,'</div><span class="bc-go">'):b.id==='edc-infernalist'?edc:BLDX[b.id]?xcard(BLDX[b.id]):'').join(''):`<div class="fempty">Ainda não tem build com esse filtro. Quando tiver, ela aparece aqui.<br><button type="button" data-bldf="all">Ver todas</button></div>`);
    $('#homem').innerHTML=MANS.map(mcard).join('');$('#hmanc').textContent=`${MANS.filter(m=>!m.soon).length} manuais prontos, explicados do zero, com busca por palavra-chave.`}
   if(cur==='ini')$('#inim').innerHTML=MANS.filter(m=>m.ini).map(mcard).join('');
   if(cur==='man')drawMan()};
- const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist'}],BLDX={},xcard=b=>`<a class="bcard" href="#/build/${b.id}"><div class="bc-art">${b.x!=null?`<span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(b.x%24)*72}px -${Math.floor(b.x/24)*72}px"></span>`:gi(b.sk,72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver||'1.0')}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.asc)}</span><span class="tag">${esc(b.tag)}</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="bc-ph">${(b.tabs||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`,BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';fetch('builds/index.json').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(b=>{BLDX[b.id]=b;if(!BLDS.some(x=>x.id===b.id))BLDS.push({id:b.id,cls:b.cls,asc:b.asc})});drawHubs()}).catch(()=>{});
+ const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms',tipo:'starter'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist',tipo:'starter'}],BLDX={},xcard=b=>`<a class="bcard" href="#/build/${b.id}"><div class="bc-art"><img class="bcico" src="icons/sk/${b.id}.webp" alt="" width="72" height="72" loading="lazy" onerror="this.replaceWith(document.createTextNode(''))"></div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver||'1.0')}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.asc)}</span><span class="tag tipo">${b.tipo==='endgame'?'Endgame':'League Starter'}</span></div><h3>${esc(b.tp||b.t)}</h3><p>${esc(b.d)}</p></div><span class="bc-go">Abrir build →</span></a>`,BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all',bT='all';fetch('builds/index.json').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(b=>{BLDX[b.id]=b;if(!BLDS.some(x=>x.id===b.id))BLDS.push({id:b.id,cls:b.cls,asc:b.asc,tipo:b.tipo||'starter'})});drawHubs()}).catch(()=>{});
  // ---------- builds geradas a partir de JSON (builds/<id>.json)
  {const GBC={},GBX={};let SKX=null;
   const gload=id=>GBC[id]||(GBC[id]=fetch('builds/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));
@@ -4324,11 +4324,11 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    W('gb-eu').querySelectorAll('[data-gblv]').forEach(x=>x.onclick=()=>set(lv+(+x.dataset.gblv)))};
   const go=(b,fid)=>{const f=b.fases.find(x=>x.id===fid)||b.fases[0];$$('#gtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.gtab===f.id));$$('#gpanels .vp').forEach(p=>p.hidden=p.id!=='gp-'+f.id);store.set('cd-gb-'+b.id,f.id);if(!$('#gp-'+f.id+' [data-gpane="2"]').hidden)tree(b,f)};
   window.__drawGB=id=>{store.set('cd-gb-last',id);const w=$('#gbw');if(GB===id&&w.dataset.ok)return;GB=id;w.dataset.ok='';w.innerHTML='<p class="meta">Carregando a build…</p>';$$('[data-view="gb"] [id$="-w"]').forEach(x=>x.innerHTML='');
-   Promise.all([gload(id),sload()]).then(([b,K])=>{if(GB!==id)return;GBB=b;GBK=K;TT.gb=b.t;document.title=b.t+' · Grimório';w.dataset.ok=1;
+   Promise.all([gload(id),sload()]).then(([b,K])=>{if(GB!==id)return;GBB=b;GBK=K;TT.gb=b.tp||b.t;document.title=(b.tp||b.t)+' · Grimório';w.dataset.ok=1;
     const sk=store.get('cd-gb-'+b.id,b.fases[0].id),C=b.comecar,dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
-    w.innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/builds">Builds</a><span aria-hidden="true">›</span><b>${esc(b.t)}</b></nav>
+    w.innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/builds">Builds</a><span aria-hidden="true">›</span><b>${esc(b.tp||b.t)}</b></nav>
     <div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver)}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.ascN)}</span><span class="tag">${esc(b.tag)}</span></div>
-    <h1 class="hh">${esc(b.t)}</h1>
+    <h1 class="hh">${esc(b.tp||b.t)}</h1>${b.tp?`<p class="meta" style="margin-top:-6px">Nome original do guia: ${esc(b.t)}</p>`:''}
     <p class="lede">${esc(b.resumo[0])}</p>
     <p class="meta">Guia original de <b>${esc(b.author)}</b> no ${/maxroll/.test(b.src)?'Maxroll':'Mobalytics'}, traduzido e explicado em português. Site de fã, sem fins lucrativos. <a href="${esc(b.src)}" target="_blank" rel="noopener">Ver o guia original ↗</a></p>`;
     W('gb-comecar').innerHTML=`<h2>Comece aqui</h2>
@@ -4375,13 +4375,6 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
     loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const hit=ids.map(i=>M&&M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
      setTimeout(()=>{if(hit&&box._fly){box.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>box._fly(hit[0]),RM?0:350)}},80)})}});
  }
- {const r=$('#homeb');let d=null,moved=0;
-  r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,s:r.scrollLeft};moved=0});
-  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4){moved=1;r.classList.add('drag')}r.scrollLeft=d.s-dx});
-  addEventListener('pointerup',()=>{if(!d)return;d=null;setTimeout(()=>r.classList.remove('drag'),0)});
-  r.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
-  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:RM?'auto':'smooth'});e.preventDefault()}});
-}
  // ---------- menu lateral, jogos e meta builds
  {const side=$('#side'),ov=$('#sideov'),ob=$('#sideopen'),mq=matchMedia('(min-width:999999px)');
   const setSide=on=>{side.classList.toggle('open',on);ov.hidden=!on;ob.setAttribute('aria-expanded',String(on));document.body.classList.toggle('sidelock',on&&!mq.matches);if(on&&!mq.matches)$('#sidex').focus()};
@@ -4455,7 +4448,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    sideGame(g,mid);gmDraw(g,mid)};
   const metaB=BLDS.filter(b=>b.meta);$('#metae').hidden=metaB.length>0;
  }
- document.addEventListener('click',e=>{const b=e.target.closest('[data-bldf]');if(b){bF=b.dataset.bldf;drawHubs()}});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-bldf]');if(b){bF='all';bT='all';drawHubs();return}const t=e.target.closest('[data-bft]');if(t){bT=t.dataset.bft;drawHubs()}});document.addEventListener('change',e=>{if(e.target.id==='bfc'){bF=e.target.value;drawHubs()}});
  const nz=x=>(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const drawMan=()=>{const q=nz($('#manq').value.trim()),tk=q.split(/\s+/).filter(t=>t.length>1);
   const L=MANS.map(m=>{const hay=nz(m.t+' '+m.d+' '+m.kw);const s=!q?1:tk.reduce((t,w)=>t+(hay.includes(w)?1:0),0);return [s,m]}).filter(r=>r[0]>0).sort((a,b)=>(a[1].soon?1:0)-(b[1].soon?1:0)||b[0]-a[0]).map(r=>r[1]);
@@ -4619,8 +4612,8 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
  const fixTerms=root=>{if(!TR)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3)return 2;return bad(n.parentElement)?2:1}});
   const L=[];let n;while(n=w.nextNode()){TR.lastIndex=0;if(TR.test(n.nodeValue))L.push(n)}
   const seen=new WeakMap(),box=e=>e.closest('.pane,.vp,section,.card,#tip')||document.body,first=(e,k)=>{const b=box(e);let S=seen.get(b);if(!S){S=b.__kwSeen||(b.__kwSeen=new Set());seen.set(b,S)}if(S.has(k))return false;S.add(k);return true};
-  L.forEach(n=>{const s=n.nodeValue,q=on&&!quiet(n.parentElement),inJ=!!n.parentElement.closest('#jogow'),f=document.createDocumentFragment();let last=0;TR.lastIndex=0;let m;
-   while(m=TR.exec(s)){const w0=m[2],key=inJ?null:(T[w0]?w0:AL[w0]),nm=!key&&NM[w0]&&pn(w0);if(!key&&!nm)continue;const st=m.index+m[1].length;const fst=first(n.parentElement,key||w0);if(!fst&&key)continue;f.append(s.slice(last,st));if(!fst){f.append(on?(pn(w0)||w0):w0);last=st+w0.length;continue}
+  L.forEach(n=>{const s=n.nodeValue,q=on&&!quiet(n.parentElement),inJ=!!n.parentElement.closest('#jogow'),inB=!!n.parentElement.closest('[data-view="gb"],[data-view="build"]'),f=document.createDocumentFragment();let last=0;TR.lastIndex=0;let m;
+   while(m=TR.exec(s)){const w0=m[2],key=inJ?null:(T[w0]?w0:AL[w0]),nm=!key&&NM[w0]&&pn(w0);if(!key&&!nm)continue;const st=m.index+m[1].length;if(!inB){if(!nm||!on)continue;f.append(s.slice(last,st));f.append(pn(w0));if(q&&first(n.parentElement,'n:'+w0)){const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';f.append(en)}last=st+w0.length;continue}const fst=first(n.parentElement,key||w0);if(!fst&&key)continue;f.append(s.slice(last,st));if(!fst){f.append(on?(pn(w0)||w0):w0);last=st+w0.length;continue}
     const sp=document.createElement('span');sp.className='t kw';sp.tabIndex=0;if(nm){sp.dataset.nm=w0;if(q){sp.textContent=pn(w0);const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';sp.append(en)}else sp.textContent=w0;f.append(sp);last=st+w0.length;continue}sp.dataset.kw=key;
     if(q&&T[w0]&&T[w0][0].toLowerCase()!==w0.toLowerCase()){sp.textContent=T[w0][0];const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';sp.append(en)}else sp.textContent=w0;
     f.append(sp);last=st+w0.length}
@@ -4644,10 +4637,25 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
    TR=new RegExp('(^|[^A-Za-zÀ-ÿ0-9\\-])('+ks.join('|')+')(?![A-Za-zÀ-ÿ0-9])','g')}
   fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
 })()</script>
-<script>/* recarrega sozinho quando sai uma versão nova do site */(()=>{const V=window.__VER='20261221153124';let busy=false;
+<script>/* recarrega sozinho quando sai uma versão nova do site */(()=>{const V=window.__VER;let busy=false;
  const typing=()=>{const e=document.activeElement;return !!(e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button)$/.test(e.type))||e.isContentEditable)&&String(e.value||'').trim())};
  const bar=()=>{if(document.getElementById('upbar'))return;const d=document.createElement('div');d.id='upbar';d.setAttribute('role','status');d.innerHTML='<span>Saiu uma versão nova do site.</span><button type="button">Atualizar</button>';d.querySelector('button').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())};document.body.appendChild(d)};
  const chk=async()=>{if(busy||document.hidden||V.startsWith('__'))return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j.v&&j.v!==V){let k='';try{k=sessionStorage.getItem('cd-upv')}catch(e){}if(typing()||k===j.v)bar();else{try{sessionStorage.setItem('cd-upv',j.v)}catch(e){}const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}}}catch(e){}busy=false};
- setInterval(chk,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk);setTimeout(chk,8000)})()</script>
+ setInterval(chk,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('focus',chk);setTimeout(chk,8000)})()</script>
+<script>/* carrossel de builds recentes: anda sozinho e volta suave ao início */(()=>{let key='',i=0,n=0,tm=0,hold=false;const r=document.getElementById('homeb');if(!r)return;r.classList.add('car');r.removeAttribute('tabindex');r.setAttribute('aria-label','Builds recentes');
+ const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
+ const tr=()=>r.querySelector('.bctrack');
+ const step=()=>{const t=tr();if(!t||n<2)return;const c=t.children[0];if(!c)return;const w=c.getBoundingClientRect().width+14;
+  if(i>=n){t.style.transition='none';i=0;t.style.transform='translateX(0)';void t.offsetWidth;t.style.transition=''}
+  i++;t.style.transform=`translateX(${-w*i}px)`};
+ const onEnd=e=>{const t=tr();if(e.target!==t)return;if(i>=n){t.style.transition='none';i=0;t.style.transform='translateX(0)';void t.offsetWidth;t.style.transition=''}};
+ const start=()=>{clearInterval(tm);if(n>1&&!RMQ.matches)tm=setInterval(()=>{if(!hold&&!document.hidden&&r.offsetParent)step()},4500)};
+ window.__carSet=cards=>{const k=cards.join('');if(k===key)return;key=k;n=cards.length;i=0;
+  r.innerHTML=`<div class="bctrack">${cards.join('')}${cards.join('').replace(/<a class="bcard"/g,'<a class="bcard" aria-hidden="true" tabindex="-1"')}</div>`;
+  tr().addEventListener('transitionend',onEnd);start()};
+ r.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold=true});r.addEventListener('pointerleave',()=>{hold=false});
+ r.addEventListener('focusin',()=>{hold=true});r.addEventListener('focusout',()=>{hold=false});
+ addEventListener('resize',()=>{const t=tr();if(!t)return;t.style.transition='none';i=0;t.style.transform='translateX(0)';void t.offsetWidth;t.style.transition=''});
+})()</script>
 </body>
 </html>

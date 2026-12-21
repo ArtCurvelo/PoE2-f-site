@@ -171,7 +171,8 @@ def run(slug, sid):
     # skills usadas (todas as fases) com descrição em PT do jogo
     allsk = list(dict.fromkeys(gm[0] for f in fases for gm in f['gems']))
     gl = [[n, (SK.get(n) or {}).get('p', '')] for n in allsk if (SK.get(n) or {}).get('p')]
-    out = {'id': sid, 't': T['t'], 'cls': cls, 'ascN': ascN, 'author': T.get('author', 'Maxroll'), 'src': f'https://maxroll.gg/poe2/build-guides/{slug}',
+    TPM = json.load(open(H + '/tp.json')) if os.path.exists(H + '/tp.json') else {}
+    out = {'id': sid, 't': T['t'], 'tp': T.get('tp') or TPM.get(sid, ''), 'cls': cls, 'ascN': ascN, 'author': T.get('author', 'Maxroll'), 'src': f'https://maxroll.gg/poe2/build-guides/{slug}',
            'planner': f'https://maxroll.gg/poe2/planner/{pid}', 'ver': T.get('ver', '1.0'), 'tag': T['tag'], 'imp': 1, 'upd': d.get('date', '')[:10],
            'resumo': T['resumo'], 'fortes': T['fortes'], 'atencao': T['atencao'], 'gl': T.get('gl') or gl[:10],
            'fases': fases, 'ascNodes': ascNodes, 'ascEdges': ascEdges, 'icons': {}, 'icCols': 1, 'video': T.get('video', ''),
@@ -188,8 +189,8 @@ def run(slug, sid):
     L = json.load(open(ix)) if os.path.exists(ix) else []
     L = [e for e in L if e['id'] != sid]
     L.append({'id': sid, 'game': 'poe2', 't': T['t'], 'cls': cls, 'asc': ascN, 'sk': T.get('sk') or (fases[-1]['gems'][0][0] if fases[-1]['gems'] else ''),
-              'd': T.get('d', T['resumo'][0]), 'tag': T.get('tagc', 'Maxroll'), 'tabs': [f['tab'] for f in fases], 'ver': out['ver'], 'upd': out['upd'],
-              'author': out['author'], 'src': out['src'], 'x': (SK.get(T.get('sk') or '') or {}).get('x')})
+              'd': (json.load(open(H + '/ds.json')).get(sid) if os.path.exists(H + '/ds.json') else None) or T.get('d', T['resumo'][0]), 'tag': T.get('tagc', 'Maxroll'), 'tabs': [f['tab'] for f in fases], 'ver': out['ver'], 'upd': out['upd'],
+              'author': out['author'], 'src': out['src'], 'x': (SK.get(T.get('sk') or '') or {}).get('x'), 'tipo': T.get('tipo', 'starter'), 'tp': out['tp']})
     json.dump(L, open(ix, 'w'), ensure_ascii=False, indent=0)
     return out
 

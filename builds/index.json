@@ -1,23 +1,47 @@
 [
 {
-"id": "ice-shot-deadeye",
+"id": "earthshatter-titan",
 "game": "poe2",
-"t": "Ice Shot Deadeye",
-"cls": "Ranger",
-"asc": "Deadeye",
-"sk": "Ice Shot",
-"d": "Ice Shot e Ice-Tipped Arrows congelam e limpam a tela; nos chefes, Freezing Mark e Snipe carregado. Guia de aer0 (Maxroll), explicado em português.",
-"tag": "Arco de gelo",
+"t": "Earthshatter Titan",
+"cls": "Warrior",
+"asc": "Titan",
+"sk": "Earthshatter",
+"d": "Maça para mapas, com espinhos de pedra em cadeia. Guia de Palsteron (Maxroll).",
+"tag": "Endgame",
 "tabs": [
-"Campanha",
-"Mapas",
-"Endgame"
+"Começo dos mapas",
+"Endgame",
+"Aspiracional"
 ],
 "ver": "1.0",
-"upd": "2026-12-21",
-"author": "aer0",
-"src": "https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide",
-"x": 246
+"upd": "2026-12-18",
+"author": "Palsteron",
+"src": "https://maxroll.gg/poe2/build-guides/earthshatter-titan-build-guide",
+"x": 131,
+"tipo": "endgame",
+"tp": "Rachaterra · Titã"
+},
+{
+"id": "sandstorm-knight",
+"game": "poe2",
+"t": "Sandblast Knight",
+"cls": "Duelist",
+"asc": "Knight",
+"sk": "Sandblast",
+"d": "Tempestade de areia que segue você pelos mapas. Guia do Maxroll.",
+"tag": "Endgame",
+"tabs": [
+"Mapas",
+"Endgame",
+"Aspiracional"
+],
+"ver": "1.0",
+"upd": "2026-12-16",
+"author": "Maxroll",
+"src": "https://maxroll.gg/poe2/build-guides/sandstorm-knight-build-guide",
+"x": 385,
+"tipo": "endgame",
+"tp": "Explosão Arenosa · Cavaleiro"
 },
 {
 "id": "lightning-spear-amazon",
@@ -26,7 +50,7 @@
 "cls": "Huntress",
 "asc": "Amazon",
 "sk": "Lightning Spear",
-"d": "Lightning Spear explode em raios que limpam a tela; nos chefes, Storm Lance e Explosive Spear. Guia de Crouching_Tuna (Maxroll), explicado em português.",
+"d": "Lança que explode em raios pela tela. Guia de Crouching_Tuna (Maxroll).",
 "tag": "Lança de raio",
 "tabs": [
 "Campanha",
@@ -38,7 +62,9 @@
 "upd": "2026-12-20",
 "author": "Crouching_Tuna",
 "src": "https://maxroll.gg/poe2/build-guides/lightning-spear-amazon",
-"x": 277
+"x": 277,
+"tipo": "starter",
+"tp": "Lança Relampejante · Amazona"
 },
 {
 "id": "boneshatter-titan",
@@ -47,7 +73,7 @@
 "cls": "Warrior",
 "asc": "Titan",
 "sk": "Boneshatter",
-"d": "Boneshatter na campanha e Earthshatter com Aftershocks no endgame, com maça e escudo. Guia de CptnGarbage (Maxroll), explicado em português.",
+"d": "Maça e escudo, muito tanque, sem unique obrigatório. Guia de CptnGarbage (Maxroll).",
 "tag": "Maça e terremoto",
 "tabs": [
 "Campanha",
@@ -58,7 +84,9 @@
 "upd": "2026-12-16",
 "author": "CptnGarbage",
 "src": "https://maxroll.gg/poe2/build-guides/boneshatter-titan-leveling-guide",
-"x": 61
+"x": 61,
+"tipo": "starter",
+"tp": "Esmaga-ossos · Titã"
 },
 {
 "id": "permafrost-witchhunter",
@@ -67,7 +95,7 @@
 "cls": "Mercenary",
 "asc": "Witchhunter",
 "sk": "Permafrost Bolts",
-"d": "Permafrost Bolts congela, Fragmentation Rounds explode os congelados e Explosive Grenade nos chefes. Guia de aer0 (Maxroll), explicado em português.",
+"d": "Besta que congela e explode os inimigos. Guia de aer0 (Maxroll).",
 "tag": "Besta de gelo",
 "tabs": [
 "Campanha",
@@ -78,7 +106,9 @@
 "upd": "2026-12-21",
 "author": "aer0",
 "src": "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide",
-"x": 323
+"x": 323,
+"tipo": "starter",
+"tp": "Setas de Gelo Perpétuo · Caçador de Bruxas"
 },
 {
 "id": "varashta-minion",
@@ -87,7 +117,7 @@
 "cls": "Sorceress",
 "asc": "Disciple of Varashta",
 "sk": "Raging Spirits",
-"d": "Exército de lacaios, Spectres e djinns da Disciple of Varashta, com muita defesa em Energy Shield. Guia do Maxroll, explicado em português.",
+"d": "Exército de lacaios e djinns com muita defesa. Guia do Maxroll.",
 "tag": "Lacaios e djinns",
 "tabs": [
 "Campanha",
@@ -99,7 +129,9 @@
 "upd": "2026-12-19",
 "author": "Maxroll",
 "src": "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide",
-"x": 347
+"x": 347,
+"tipo": "starter",
+"tp": "Lacaios · Discípula de Varashta"
 },
 {
 "id": "minion-army-lich",
@@ -108,7 +140,7 @@
 "cls": "Witch",
 "asc": "Lich",
 "sk": "Raging Spirits",
-"d": "Exército de lacaios e Spectres para a Bruxa Lich, com muita defesa em Energy Shield. Guia do Maxroll, explicado em português.",
+"d": "Exército de lacaios e Spectres com Energy Shield. Guia do Maxroll.",
 "tag": "Exército de lacaios",
 "tabs": [
 "Campanha",
@@ -120,7 +152,9 @@
 "upd": "2026-12-19",
 "author": "Maxroll",
 "src": "https://maxroll.gg/poe2/build-guides/minion-army-lich-build-guide",
-"x": 347
+"x": 347,
+"tipo": "starter",
+"tp": "Exército de Lacaios · Necromante"
 },
 {
 "id": "falling-thunder-martial-artist",
@@ -129,7 +163,7 @@
 "cls": "Monk",
 "asc": "Martial Artist",
 "sk": "Falling Thunder",
-"d": "Falling Thunder gasta Power Charges para dano enorme; Combo Points geram mais cargas no endgame. Guia de MilkyBK (Maxroll), explicado em português.",
+"d": "Bastão que gasta cargas em golpes enormes. Guia de MilkyBK (Maxroll).",
 "tag": "Bastão e Power Charges",
 "tabs": [
 "Campanha",
@@ -140,7 +174,9 @@
 "upd": "2026-12-13",
 "author": "MilkyBK",
 "src": "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide",
-"x": 167
+"x": 167,
+"tipo": "starter",
+"tp": "Pancada Trovejante · Artista Marcial"
 },
 {
 "id": "walking-calamity-shaman",
@@ -149,7 +185,7 @@
 "cls": "Druid",
 "asc": "Shaman",
 "sk": "Walking Calamity",
-"d": "Urso tanque com chuva de meteoros constante do Walking Calamity; Rampage e Molten Crash nos chefes. Guia de CptnGarbage (Maxroll), explicado em português.",
+"d": "Urso tanque com chuva de meteoros. Guia de CptnGarbage (Maxroll).",
 "tag": "Urso e meteoros",
 "tabs": [
 "Campanha",
@@ -160,7 +196,9 @@
 "upd": "2026-12-11",
 "author": "CptnGarbage",
 "src": "https://maxroll.gg/poe2/build-guides/walking-calamity-shaman-build-guide",
-"x": 514
+"x": 514,
+"tipo": "starter",
+"tp": "Calamidade Ambulante · Xamã"
 },
 {
 "id": "eclipse-assassin",
@@ -169,7 +207,7 @@
 "cls": "Shadow",
 "asc": "Assassin",
 "sk": "Blade of Night",
-"d": "Blade of Night e Shadow Assault com Eclipse quase permanente, muita mobilidade com Shroud. Guia de MilkyBK (Maxroll), explicado em português.",
+"d": "Duas adagas, muita mobilidade e dano das sombras. Guia de MilkyBK (Maxroll).",
 "tag": "Adagas e escuridão",
 "tabs": [
 "Começo",
@@ -180,7 +218,9 @@
 "upd": "2026-12-20",
 "author": "MilkyBK",
 "src": "https://maxroll.gg/poe2/build-guides/eclipse-blade-of-night-assassin",
-"x": 41
+"x": 41,
+"tipo": "starter",
+"tp": "Eclipse e Lâmina da Noite · Assassino"
 },
 {
 "id": "charged-slash-knight",
@@ -189,7 +229,7 @@
 "cls": "Duelist",
 "asc": "Knight",
 "sk": "Charged Slash",
-"d": "Bloodied Blade entra em Ready Stance e Charged Slash limpa a tela; Eviscerate com Frenzy Charges nos chefes. Guia de Zizaran (Maxroll), explicado em português.",
+"d": "Espada de raio com combo de dois botões. Guia de Zizaran (Maxroll).",
 "tag": "Espada de raio",
 "tabs": [
 "Campanha",
@@ -200,6 +240,30 @@
 "upd": "2026-12-19",
 "author": "Zizaran",
 "src": "https://maxroll.gg/poe2/build-guides/charged-slash-eviscerate-knight-build-guide",
-"x": 81
+"x": 81,
+"tipo": "starter",
+"tp": "Corte Energizado e Eviscerar · Cavaleiro"
+},
+{
+"id": "ice-shot-deadeye",
+"game": "poe2",
+"t": "Ice Shot Deadeye",
+"cls": "Ranger",
+"asc": "Deadeye",
+"sk": "Ice Shot",
+"d": "Arco de gelo que congela e estilhaça os packs. Guia de aer0 (Maxroll).",
+"tag": "Arco de gelo",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame"
+],
+"ver": "1.0",
+"upd": "2026-12-21",
+"author": "aer0",
+"src": "https://maxroll.gg/poe2/build-guides/ice-shot-deadeye-build-guide",
+"x": 246,
+"tipo": "starter",
+"tp": "Disparo de Gelo · Atiradora"
 }
 ]
