@@ -356,6 +356,10 @@ nav.toc a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px
 tr.wsq td{background:rgba(140,196,255,.06)}
 .gem.flash{outline:2px solid var(--gold);outline-offset:3px;transition:outline-color .6s}
 .enn{font-size:.78em;font-weight:400;color:var(--mute)}
+.admstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:10px 0 16px}.admstats div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03)}.admstats b{font-size:24px;display:block}.admstats small{color:var(--mute)}
+.admbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.admbar select,.admbar input{background:var(--panel,#16121a);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit}.admbar input{flex:1;min-width:180px}
+.admlist{display:grid;gap:10px}.admr p{margin:6px 0}.admh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.admh small{margin-left:auto}.admlnk{word-break:break-all}
+[data-view="gb"] .wrap>*+*:not(h2):not(h3):not(h4){margin-top:14px}[data-view="gb"] .card>h4:first-child{margin-top:0}[data-view="gb"] .card{margin-bottom:0}[data-view="gb"] .pane>*+*:not(h2):not(h3){margin-top:12px}[data-view="gb"] .vp>.dif,[data-view="gb"] .vp>.callout{margin:12px 0}
 .it .src{font-size:13px;margin-top:8px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.25);border:1px dashed #4a3d58;color:var(--ink)}
 .it .src b{color:var(--gold);font-weight:600}
 .gem .get2{font-size:12.5px;color:var(--mute);margin-top:6px}
@@ -560,7 +564,7 @@ tr.wsq td{background:rgba(140,196,255,.06)}
 .dchip.m{border-color:rgba(229,72,79,.45);background:rgba(229,72,79,.08);color:#f3c9cb;text-decoration:line-through;text-decoration-color:rgba(255,138,143,.6)}
 .dchip i.s{font-style:normal;font-weight:800;width:14px;text-align:center}
 .dchip.p i.s{color:#7fd18b}.dchip.m i.s{color:#ff8a8f}
-.dif.go .dchip{animation:dchip .35s cubic-bezier(.3,1.3,.4,1) forwards}
+.dif.go .dchip,[data-view="gb"] .dif[open] .dchip{animation:dchip .35s cubic-bezier(.3,1.3,.4,1) forwards}
 @keyframes dchip{to{opacity:1;transform:none}}
 .dnone{font-size:13px;color:var(--mute)}
 /* ===== Busca global ===== */
@@ -963,7 +967,7 @@ nav.toc .scroll a{font-size:13.5px;padding:8px 11px}
 .ffight{display:grid;gap:8px;padding-left:20px}
 body:not([data-view="build"]) #notice{display:none}
 .fanm{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,4,8,.72);backdrop-filter:blur(4px)}
-.fanm[hidden]{display:none}
+.fanm[hidden]{display:none}.fanx{z-index:3}.admlink[hidden]{display:none!important}
 .fanb{position:relative;max-width:460px;width:100%;padding:24px 22px 20px;border-radius:18px;background:var(--p1);border:1px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .fanb h2{margin:0 0 10px;font-size:22px}.fanb p{margin:0 0 10px;color:var(--ink)}.fanb small{display:block;color:var(--mute);margin-bottom:14px}
 .fanx{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:22px;cursor:pointer}.fanx:hover{color:var(--ink);background:var(--p2)}
@@ -1057,7 +1061,7 @@ body.sidelock{overflow:hidden}
 <div class="shell">
 <aside class="side" id="side" aria-label="Menu do jogo">
  <div class="sidehd"><span class="gemb poe2" aria-hidden="true" id="sideg0">P2</span><b id="sideg1">Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
- <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a><a href="#/pedido/poe2" class="nb" data-r="pedido"><span aria-hidden="true">✉</span> Pedir uma build</a></div>
+ <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a><a href="#/pedido/poe2" class="nb" data-r="pedido"><span aria-hidden="true">✉</span> Pedir uma build</a><a href="#/admin" class="nb admlink" data-r="admin" hidden><span aria-hidden="true">⚙</span> Painel de ADM</a></div>
 
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
 </div>
@@ -1135,6 +1139,14 @@ body.sidelock{overflow:hidden}
     <div class="callout"><p><b>O que é “meta”?</b> São as builds que a maioria dos jogadores fortes está usando agora, porque estão matando rápido e com segurança. O meta muda a cada liga e a cada patch de balanceamento.</p></div>
     <div class="bgrid" id="metag"></div>
     <div class="empty-meta" id="metae"><p><b>Ainda não há meta builds traduzidas.</b> A primeira build do site, a Cyclone Duelist, é uma <i>league starter</i>: feita para começar a liga do zero, com pouco equipamento.</p><p><a class="btn" href="#/builds">Ver todas as builds</a> <a class="btn" href="#/pedido">Pedir uma build do meta</a></p></div>
+  </div>
+</section>
+<section class="band hub" id="admin" data-view="admin">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>Painel de ADM</b></nav>
+    <h1 class="hh">Painel de ADM</h1>
+    <p class="lede">Pedidos de build enviados pelo site. Só a conta de administrador vê esta página.</p>
+    <div id="admw"></div>
   </div>
 </section>
 <section class="band hub" id="pedir" data-view="pedido">
@@ -4201,7 +4213,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
 /* =================== rotas: Início, build, Iniciante, Manuais =================== */
 {
  const R={'/':'home','/builds':'builds','/meta':'meta','/build/cyclone-duelist':'build','/build/edc-infernalist':'gb','/iniciante':'ini','/manuais':'man'};MANS.forEach(m=>{if(m.v&&!m.soon)R['/m/'+m.id]=m.v});
- const TT={pedido:'Pedir uma build',home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',gb:'Build',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
+ const TT={admin:'Painel de ADM',pedido:'Pedir uma build',home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',gb:'Build',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
  const fdone=store.get('cd-farm',{});
  const drawFarm=id=>{const f=FARM.find(x=>x.id===id);if(!f)return;TT.itemp=f.n;const d=fdone[f.id]||[];
   $('#itpg').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/build/cyclone-duelist">Cyclone Duelist</a><span aria-hidden="true">›</span><a href="#itens">Itens</a><span aria-hidden="true">›</span><b>${esc(f.n)}</b></nav>
@@ -4225,7 +4237,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  window.__showFor=el=>{const w=el&&el.closest&&el.closest('[data-view]');if(w&&w.classList.contains('voff')){const v=w.dataset.view;showView(v);if(RO[v])history.pushState(null,'',(el.id?'#'+el.id:RO[v]))}};
  const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){__showFor(this);return _siv.apply(this,a)};
  const route=()=>{const h=decodeURIComponent(location.hash||'');
-  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(p==='/pedido'||p.startsWith('/pedido/')){const g=p.slice(8)||'';if(window.__reqGame)__reqGame(g);if(window.__sideGame)__sideGame(g&&g!=='poe2'?g:'poe2');$$('.topbar .game').forEach(a=>{const on=!!g&&a.dataset.game===g;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});document.title='Pedir uma build · Estudo de Builds';showView('pedido',true);return}if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
+  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(p==='/admin'){if(window.__drawJogo)window.__drawJogo('');showView('admin',true);if(window.__drawAdmin)__drawAdmin();return}if(p==='/pedido'||p.startsWith('/pedido/')){const g=p.slice(8)||'';if(window.__reqGame)__reqGame(g);if(window.__sideGame)__sideGame(g&&g!=='poe2'?g:'poe2');$$('.topbar .game').forEach(a=>{const on=!!g&&a.dataset.game===g;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});document.title='Pedir uma build · Estudo de Builds';showView('pedido',true);return}if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
   const id=h.slice(1);if(V.some(x=>x.id===id)){showView('build');requestAnimationFrame(()=>$('#variantes').scrollIntoView());return}
   const el=document.getElementById(id);if(!el){showView('home',true);return}
   const w=el.closest('[data-view]');if(w&&w.dataset.view==='gb'&&window.__drawGB)__drawGB(store.get('cd-gb-last','edc-infernalist'));showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
@@ -4257,7 +4269,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const G=[['sk','Skills'],['sup','Supports'],['it','Itens'],['as','Ascendancy']].map(([k,l])=>[l,[...B[k]].filter(x=>!A[k].has(x)),[...A[k]].filter(x=>!B[k].has(x))]).filter(g=>g[1].length||g[2].length);
    const P=G.reduce((t,g)=>t+g[1].length,0),M=G.reduce((t,g)=>t+g[2].length,0);let n=0;
    const chip=(x,c)=>`<span class="dchip ${c}" style="animation-delay:${Math.min(n++,40)*28}ms"><i class="s">${c==='p'?'+':'−'}</i>${gn(b,K,x,20)}${esc(x)}</span>`;
-   return `<details class="dif"><summary>O que muda em relação a ${esc(p.tab)} <span class="sum"><b class="p">+${P}</b> entram · <b class="m">−${M}</b> saem</span></summary><div class="difg">${G.map(g=>`<div><h5>${esc(g[0])}</h5><div class="dchips">${g[1].map(x=>chip(x,'p')).join('')}${g[2].map(x=>chip(x,'m')).join('')}</div></div>`).join('')||'<p class="dnone">Nada muda nos itens e gems.</p>'}</div></details>`};
+   return `<details class="dif" open><summary>O que muda em relação a ${esc(p.tab)} <span class="sum"><b class="p">+${P}</b> entram · <b class="m">−${M}</b> saem</span></summary><div class="difg">${G.map(g=>`<div><h5>${esc(g[0])}</h5><div class="dchips">${g[1].map(x=>chip(x,'p')).join('')}${g[2].map(x=>chip(x,'m')).join('')}</div></div>`).join('')||'<p class="dnone">Nada muda nos itens e gems.</p>'}</div></details>`};
   const panel=(b,K,f,i)=>{
    const gx=f.gx||{};
    const card=(slot,g,x)=>`<div class="it${g[2]?' u':''}"><div class="ih"><span class="iimg">${gic(b,g[1],52)}</span><div><div class="slot">${slot}</div><div class="nm">${esc(g[1])}</div></div></div>${g[3].length?`<ul>${li(g[3])}</ul>`:''}${g[4].length?`<div class="st">Sockets: ${g[4].map(esc).join(', ')}</div>`:''}${x&&(x.n||x.lv)?`<div class="src">${x.n?esc(x.n):''}${x.lv?`${x.n?'<br>':''}<b>Base:</b> cai a partir do level ${x.lv}${x.sk?`, dá a skill ${esc(x.sk)}`:''}. <span class="badge">nível ${x.lv}+</span>`:''}</div>`:''}${x&&x.tr?`<a class="trl" href="${esc(x.tr)}" target="_blank" rel="noopener">Buscar parecido no trade ↗</a>`:''}</div>`;
@@ -4499,7 +4511,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  <p>Conectado como <b id="acwho"></b>.</p>
  <p class="meta" id="acsync">Seu progresso é salvo na conta automaticamente.</p>
  <div id="acpick" hidden class="callout"><p id="acpickt"></p><div class="reqact"><button type="button" class="btn" id="acuseacc">Usar o da conta</button><button type="button" class="btn" id="acusedev">Enviar o deste aparelho</button></div></div>
- <div class="reqact"><button type="button" class="btn" id="acnow">Salvar agora</button><button type="button" class="btn" id="aclogout">Sair</button></div>
+ <p class="admlink" hidden><a class="btn" href="#/admin">Abrir o painel de ADM</a></p><div class="reqact"><button type="button" class="btn" id="acnow">Salvar agora</button><button type="button" class="btn" id="aclogout">Sair</button></div>
  <button type="button" class="linkb" id="acwipe">Sair e apagar o progresso deste aparelho (computador compartilhado)</button>
 </div>
 </div></div>
@@ -4511,43 +4523,42 @@ document.getElementById('fanok').onclick=close;document.getElementById('fanx').o
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});__fanOpen()})();</script>
 <script>/* =================== contas (Supabase) =================== */
 /* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave "anon/publishable" é pública por natureza: pode ficar no site. */
-window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mails (confirmação e troca de senha) estiver configurado no Supabase */
-(()=>{const C=window.POE2_SUPA,ON=!!(C.url&&C.key),$=s=>document.querySelector(s),m=$('#acm');
- const SITE=location.origin+location.pathname;
+window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1a2-b3c4-d5e6.n7.xano.io/api:AbCdEfGh */
+(()=>{const C=window.POE2_XANO,ON=!!C.base,$=s=>document.querySelector(s),m=$('#acm');
  const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
  const SKIP=new Set(['cd-last','cd-fan-ok']);
  const keys=()=>Object.keys(localStorage).filter(k=>/^cd-/.test(k)&&!SKIP.has(k));
  const snap=()=>{const o={};keys().forEach(k=>{try{o[k]=JSON.parse(localStorage.getItem(k))}catch(e){}});return o};
- const PREF=new Set(['cd-plat','cd-beg','cd-beg-on','cd-tab','cd-lf','cd-sdt','cd-spt','cd-pac','cd-pad','cd-qrt','cd-itf','cd-ito','cd-itp','cd-skf','cd-skp']);
+ const PREF=new Set(['cd-plat','cd-beg','cd-beg-on','cd-tab','cd-lf','cd-sdt','cd-spt','cd-pac','cd-pad','cd-qrt','cd-itf','cd-ito','cd-itp','cd-skf','cd-skp','cd-ptn']);
  const hasProgress=()=>LS.get('poe2-touched')===1&&keys().some(k=>!PREF.has(k));let acted=false;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>{acted=true},{capture:true,once:true}));
- let ses=LS.get('poe2-auth'),sync=LS.get('poe2-sync')||{},tmr=0,busy=false,mode='in';
+ let ses=LS.get('poe2-xauth'),sync=LS.get('poe2-sync')||{},tmr=0,busy=false,mode='in';
  const say=(t,cls)=>{const e=$('#acmsg');e.textContent=t;e.className='meta'+(cls?' '+cls:'')};
- const errMsg=(j,st)=>{const c=(j&&(j.error_code||j.code||j.error))||'',d=(j&&(j.msg||j.message||j.error_description))||'';
-  if(/invalid_credentials|invalid_grant/.test(c)||/invalid login/i.test(d))return'E-mail ou senha errados.';
-  if(/email_not_confirmed/.test(c)||/not confirmed/i.test(d))return'Confirme seu e-mail antes de entrar: abra o link que enviamos. Não chegou? Veja o spam ou toque em “Criar conta” de novo com o mesmo e-mail.';
-  if(/weak_password/.test(c)||/password/i.test(d)&&/at least|characters/i.test(d))return'Senha fraca: use pelo menos 8 caracteres, misturando letras e números.';
-  if(/over_email_send_rate_limit|over_request_rate_limit/.test(c)||st===429)return'Muitas tentativas. Espere alguns minutos e tente de novo.';
-  if(/user_already_exists|email_exists/.test(c))return'Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.';
-  if(/email_address_invalid|validation_failed/.test(c))return'E-mail inválido.';
-  return'Não deu certo agora'+(st?` (erro ${st})`:'')+'. Tente de novo em instantes.'};
- const api=async(path,{method='GET',body,auth,prefer}={})=>{const h={apikey:C.key,'Content-Type':'application/json'};
-  if(auth){await fresh();if(!ses)throw{st:401,j:{}};h.Authorization='Bearer '+ses.access_token}else h.Authorization='Bearer '+C.key;
-  if(prefer)h.Prefer=prefer;let r;try{r=await fetch(C.url.replace(/\/$/,'')+path,{method,headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw{st:0,j:{msg:'sem conexão'}}}
-  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw{st:r.status,j};return j};
- const keep=j=>{ses={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}};LS.set('poe2-auth',ses)};
- const fresh=async()=>{if(!ses||ses.expires_at-60>Date.now()/1000)return;try{const j=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:ses.refresh_token}});keep(j)}catch(e){if(e.st&&e.st<500){ses=null;LS.set('poe2-auth',null);ui()}}};
+ const errMsg=(j,st)=>{const d=((j&&(j.message||j.payload&&j.payload.message))||'')+'';
+  if(st===401||st===403&&/credential|password|login/i.test(d)||/invalid credentials/i.test(d))return'E-mail ou senha errados.';
+  if(/already|exists|duplicate|unique/i.test(d))return'Já existe uma conta com esse e-mail. Use “Entrar”.';
+  if(/password/i.test(d))return'Senha fraca: use pelo menos 8 caracteres, misturando letras e números.';
+  if(st===429)return'Muitas tentativas. Espere alguns minutos e tente de novo.';
+  if(!st)return'Sem conexão. Confira a internet e tente de novo.';
+  return'Não deu certo agora (erro '+st+'). Tente de novo em instantes.'};
+ const api=async(path,{method='GET',body,auth}={})=>{const h={'Content-Type':'application/json'};
+  if(auth){if(!ses)throw{st:401,j:{}};h.Authorization='Bearer '+ses.token}
+  let r;try{r=await fetch(C.base.replace(/\/$/,'')+path,{method,headers:h,body:body?JSON.stringify(body):undefined})}catch(e){throw{st:0,j:{}}}
+  const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
+  if(r.status===401&&auth){ses=null;LS.set('poe2-xauth',null);ui()}
+  if(!r.ok)throw{st:r.status,j};return j};
+ const me=async tok=>{const r=await fetch(C.base.replace(/\/$/,'')+'/auth/me',{headers:{Authorization:'Bearer '+tok}});if(!r.ok)throw{st:r.status,j:null};return r.json()};
+ const keep=async tok=>{const u=await me(tok);ses={token:tok,user:{id:u.id,email:u.email,admin:u.role==='admin'}};LS.set('poe2-xauth',ses)};
  /* ---- sincronização ---- */
  const status=t=>{const e=$('#acsync');if(e)e.textContent=t};
- const push=async()=>{if(!ses||busy)return;busy=true;clearTimeout(tmr);try{const at=new Date().toISOString();
-   await api('/rest/v1/progress?on_conflict=user_id',{method:'POST',auth:1,prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:ses.user.id,data:snap(),updated_at:at}});
+ const push=async()=>{if(!ses||busy)return;busy=true;clearTimeout(tmr);try{const j=await api('/progress/me',{method:'POST',auth:1,body:{data:snap()}});const at=(j&&j.updated_at)||Date.now();
    sync={uid:ses.user.id,at,dirty:false};LS.set('poe2-sync',sync);status('Progresso salvo na conta às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.')}
   catch(e){status('Não consegui salvar agora. Tento de novo na próxima mudança.')}finally{busy=false}};
- const apply=d=>{LS.set('poe2-touched',null);Object.keys(localStorage).filter(k=>/^cd-/.test(k)&&!SKIP.has(k)).forEach(k=>localStorage.removeItem(k));Object.entries(d||{}).forEach(([k,v])=>{if(/^cd-/.test(k)&&!SKIP.has(k))LS.set(k,v)})};
+ const apply=d=>{LS.set('poe2-touched',null);keys().forEach(k=>localStorage.removeItem(k));Object.entries(d||{}).forEach(([k,v])=>{if(/^cd-/.test(k)&&!SKIP.has(k))LS.set(k,v)})};
  const reloadOnce=()=>{try{if(sessionStorage.getItem('poe2-rl')==='1'){sessionStorage.removeItem('poe2-rl');return}sessionStorage.setItem('poe2-rl','1')}catch(e){}location.reload()};
  let remote=null;
- const pull=async(fromLogin)=>{if(!ses)return;status('Conferindo o progresso da conta…');let rows;
-  try{rows=await api('/rest/v1/progress?select=data,updated_at&user_id=eq.'+encodeURIComponent(ses.user.id),{auth:1})}catch(e){status('Não consegui ler a conta agora. Seu progresso continua salvo neste aparelho.');return}
-  const r=rows&&rows[0];remote=r||null;const same=sync.uid===ses.user.id;
+ const pull=async(fromLogin)=>{if(!ses)return;status('Conferindo o progresso da conta…');let r;
+  try{r=await api('/progress/me',{auth:1})}catch(e){status('Não consegui ler a conta agora. Seu progresso continua salvo neste aparelho.');return}
+  if(r&&!r.data)r=null;remote=r;const same=sync.uid===ses.user.id;
   if(!r){await push();return}
   if(same&&!sync.dirty){if(r.updated_at!==sync.at){apply(r.data);sync={uid:ses.user.id,at:r.updated_at,dirty:false};LS.set('poe2-sync',sync);reloadOnce()}else status('Tudo em dia com a conta.');return}
   if(same&&sync.dirty){await push();return}
@@ -4560,43 +4571,60 @@ window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mai
  const btn=$('#acopen');
  const setMode=x=>{mode=x;document.querySelectorAll('[data-acm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.acm===x)));
   $('#acpw').hidden=x==='forgot';$('#acpw2').hidden=x!=='up';$('#acp').autocomplete=x==='up'?'new-password':'current-password';
-  $('#acpwh').textContent=x==='up'?'(mínimo 8 caracteres)':'';$('#acgo').textContent=x==='up'?'Criar conta':x==='forgot'?'Enviar link para trocar a senha':'Entrar';$('#acforgot').textContent=x==='forgot'?'Voltar para entrar':'Esqueci minha senha';say('')};
- const ui=()=>{btn.textContent=ses?'Conta':'Entrar';btn.classList.toggle('on',!!ses);$('#acoff').hidden=ON;$('#acout').hidden=!ON||!!ses;$('#acin').hidden=!ses;if(ses)$('#acwho').textContent=ses.user.email;$('#act').textContent=ses?'Sua conta':ON?'Entrar ou criar conta':'Contas'};
+  $('#acpwh').textContent=x==='up'?'(mínimo 8 caracteres)':'';$('#acgo').textContent=x==='up'?'Criar conta':x==='forgot'?'Pedir ajuda com a senha':'Entrar';$('#acforgot').textContent=x==='forgot'?'Voltar para entrar':'Esqueci minha senha';say('')};
+ const adm=()=>{document.querySelectorAll('.admlink').forEach(a=>a.hidden=!(ses&&ses.user.admin))};
+ const ui=()=>{btn.textContent=ses?'Conta':'Entrar';btn.classList.toggle('on',!!ses);$('#acoff').hidden=ON;$('#acout').hidden=!ON||!!ses;$('#acin').hidden=!ses;if(ses)$('#acwho').textContent=ses.user.email;$('#act').textContent=ses?'Sua conta':ON?'Entrar ou criar conta':'Contas';adm()};
  const open=()=>{ui();$('#acnew').hidden=true;m.hidden=false;(ses?$('#acnow'):ON?$('#ace'):$('#acx')).focus()};const close=()=>{m.hidden=true;btn.focus()};
  btn.addEventListener('click',open);$('#acx').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
  document.querySelectorAll('[data-acm]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.acm)));
  $('#acforgot').addEventListener('click',()=>setMode(mode==='forgot'?'in':'forgot'));
  $('#acf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#ace').value.trim(),pw=$('#acp').value;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say('Digite um e-mail válido.','bad');$('#ace').focus();return}
-  if(mode!=='forgot'&&pw.length<8){say('A senha precisa ter pelo menos 8 caracteres.','bad');$('#acp').focus();return}
+  if(mode==='forgot'){say('A troca de senha por e-mail ainda não está ligada. Peça ajuda pelo formulário “Pedir uma build”, no campo de contato, com o seu e-mail.','bad');return}
+  if(pw.length<8){say('A senha precisa ter pelo menos 8 caracteres.','bad');$('#acp').focus();return}
   if(mode==='up'&&pw!==$('#acp2').value){say('As duas senhas não são iguais.','bad');$('#acp2').focus();return}
   const go=$('#acgo');go.disabled=true;say('Aguarde…');
-  try{if(mode==='in'){const j=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:em,password:pw}});keep(j);$('#acp').value='';ui();await pull(true);if($('#acpick').hidden)say('')}
-   else if(mode==='up'){const j=await api('/auth/v1/signup?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:em,password:pw}});
-    if(j&&j.access_token){keep(j);ui();say('');status('Conta criada! Você já está conectado e seu progresso será salvo na conta.');await pull(true)}else if(j&&j.identities&&!j.identities.length)say('Já existe uma conta com esse e-mail. Use “Entrar” ou “Esqueci minha senha”.','bad');
-    else{say(`Quase lá! Enviamos um link de confirmação para ${em}. Abra o e-mail (veja também o spam) e toque no link para ativar a conta.`,'good');$('#acp').value='';$('#acp2').value=''}}
-   else if(!C.mail){say('A troca de senha por e-mail ainda não está disponível. Ela chega junto com a confirmação de e-mail, em breve.','bad')}
-   else{await api('/auth/v1/recover?redirect_to='+encodeURIComponent(SITE),{method:'POST',body:{email:em}});say('Se existir uma conta com esse e-mail, enviamos um link para trocar a senha.','good')}}
+  try{const j=await api(mode==='up'?'/auth/signup':'/auth/login',{method:'POST',body:{email:em,password:pw}});if(!j||!j.authToken)throw{st:500,j};
+   await keep(j.authToken);$('#acp').value='';$('#acp2').value='';ui();say('');if(mode==='up')status('Conta criada! Seu progresso será salvo na conta.');await pull(true)}
   catch(x){say(errMsg(x.j,x.st),'bad')}finally{go.disabled=false}});
- $('#acnew').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#acnp').value,o=$('#acnmsg');if(pw.length<8){o.textContent='A senha precisa ter pelo menos 8 caracteres.';o.className='meta bad';return}
-  try{await api('/auth/v1/user',{method:'PUT',auth:1,body:{password:pw}});o.textContent='Senha trocada! Você já está conectado.';o.className='meta good';$('#acnp').value='';setTimeout(()=>{$('#acnew').hidden=true;ui()},1200);pull(true)}catch(x){o.textContent=errMsg(x.j,x.st);o.className='meta bad'}});
  $('#acnow').addEventListener('click',()=>{if($('#acpick').hidden)push()});
  $('#acuseacc').addEventListener('click',()=>{if(!remote)return;apply(remote.data);sync={uid:ses.user.id,at:remote.updated_at,dirty:false};LS.set('poe2-sync',sync);location.reload()});
  $('#acusedev').addEventListener('click',async()=>{$('#acpick').hidden=true;await push()});
- const out=async wipe=>{if(ses&&sync.dirty&&$('#acpick').hidden)await push();try{if(ses)await api('/auth/v1/logout',{method:'POST',auth:1})}catch(e){}ses=null;LS.set('poe2-auth',null);
-  if(wipe){apply({});LS.set('poe2-sync',null);location.reload();return}ui();close()};
+ const out=async wipe=>{if(ses&&sync.dirty&&$('#acpick').hidden)await push();ses=null;LS.set('poe2-xauth',null);
+  if(wipe){apply({});LS.set('poe2-sync',null);location.reload();return}ui();close();if(location.hash==='#/admin')location.hash='#/'};
  $('#aclogout').addEventListener('click',()=>out(false));$('#acwipe').addEventListener('click',()=>out(true));
- /* pedidos de build vão para a tabela build_requests */
- window.__acReq=ON?async p=>{await api('/rest/v1/build_requests',{method:'POST',auth:!!ses,prefer:'return=minimal',body:{link:p.l,class:[p.g,p.c].filter(Boolean).join(' · ')||null,level:null,difficulty:p.t||null,contact:p.k||null}});return true}:null;
+ /* pedidos de build */
+ window.__acReq=ON?async p=>{await api('/build_request',{method:'POST',body:{link:p.l,game:p.g||'',class:p.c||'',difficulty:p.t||'',contact:p.k||''}});return true}:null;
+ /* ---- painel de ADM ---- */
+ const ST=[['novo','Novo'],['andamento','Em andamento'],['feito','Feito'],['recusado','Recusado']];
+ let AR=[],af={st:'all',g:'all',q:''};
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const safeUrl=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return''}};
+ const drawAdm=()=>{const w=$('#admw');if(!w)return;
+  if(!ON){w.innerHTML='<div class="callout"><p>As contas ainda não estão ligadas. Coloque a URL do Xano no site para usar o painel.</p></div>';return}
+  if(!ses){w.innerHTML='<div class="callout"><p>Entre com a sua conta de administrador para ver o painel.</p><p><button type="button" class="btn" id="admlogin">Entrar</button></p></div>';$('#admlogin').onclick=open;return}
+  if(!ses.user.admin){w.innerHTML='<div class="callout"><p>Esta área é só para o administrador do site.</p></div>';return}
+  const games=[...new Set(AR.map(r=>r.game||'?'))].sort();
+  const L=AR.filter(r=>(af.st==='all'||(r.status||'novo')===af.st)&&(af.g==='all'||(r.game||'?')===af.g)&&(!af.q||(r.link+' '+r.class+' '+r.difficulty+' '+r.contact).toLowerCase().includes(af.q.toLowerCase())));
+  const cnt=s=>AR.filter(r=>(r.status||'novo')===s).length;
+  w.innerHTML=`<div class="admstats">${ST.map(([k,t])=>`<div><b>${cnt(k)}</b><small>${t}</small></div>`).join('')}<div><b>${AR.length}</b><small>Total</small></div></div>
+   <div class="admbar"><div class="seg gl" role="group" aria-label="Status"><button data-afs="all" aria-pressed="${af.st==='all'}">Todos</button>${ST.map(([k,t])=>`<button data-afs="${k}" aria-pressed="${af.st===k}">${t}</button>`).join('')}</div>
+   <select id="afg" aria-label="Jogo"><option value="all">Todos os jogos</option>${games.map(g=>`<option${af.g===g?' selected':''}>${esc(g)}</option>`).join('')}</select>
+   <input id="afq" type="search" placeholder="Buscar no link, classe, contato…" value="${esc(af.q)}" aria-label="Buscar pedidos"><button type="button" class="btn sm" id="admre">Atualizar</button></div>
+   <p class="meta">Mostrando ${L.length} de ${AR.length} pedidos.</p>
+   ${L.length?`<div class="admlist">${L.map(r=>{const u=safeUrl(r.link);return `<div class="card admr"><div class="admh"><span class="tag">${esc(r.game||'?')}</span>${r.class?`<span class="tag">${esc(r.class)}</span>`:''}<small class="meta">${r.created_at?new Date(r.created_at).toLocaleString('pt-BR'):''}</small></div>
+    <p class="admlnk">${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(r.link)} ↗</a>`:esc(r.link)}</p>
+    ${r.difficulty?`<p><b>O que está difícil:</b> ${esc(r.difficulty)}</p>`:''}${r.contact?`<p><b>Contato:</b> ${esc(r.contact)}</p>`:''}
+    <label class="reqf"><span>Status</span><select data-ars="${esc(r.id)}">${ST.map(([k,t])=>`<option value="${k}"${(r.status||'novo')===k?' selected':''}>${t}</option>`).join('')}</select></label></div>`}).join('')}</div>`:'<div class="fempty">Nenhum pedido com esses filtros.</div>'}`;
+  w.querySelectorAll('[data-afs]').forEach(b=>b.onclick=()=>{af.st=b.dataset.afs;drawAdm()});
+  $('#afg').onchange=e=>{af.g=e.target.value;drawAdm()};$('#afq').oninput=e=>{af.q=e.target.value;clearTimeout(drawAdm.t);drawAdm.t=setTimeout(()=>{drawAdm();const q=$('#afq');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)};
+  $('#admre').onclick=loadAdm;
+  w.querySelectorAll('[data-ars]').forEach(s=>s.onchange=async()=>{const id=s.dataset.ars,v=s.value;s.disabled=true;try{await api('/admin/build_requests/'+encodeURIComponent(id),{method:'PATCH',auth:1,body:{status:v}});const r=AR.find(x=>String(x.id)===id);if(r)r.status=v;drawAdm()}catch(x){s.disabled=false;alert('Não consegui mudar o status (erro '+x.st+').')}})};
+ const loadAdm=async()=>{const w=$('#admw');if(!w)return;if(!ON||!ses||!ses.user.admin){drawAdm();return}w.innerHTML='<p class="meta">Carregando pedidos…</p>';
+  try{AR=(await api('/admin/build_requests',{auth:1}))||[];AR.sort((a,b)=>(b.created_at||0)-(a.created_at||0))}catch(x){w.innerHTML=`<div class="callout"><p>Não consegui carregar os pedidos (erro ${x.st}). ${x.st===403?'Sua conta não tem permissão de administrador no Xano.':''}</p></div>`;return}drawAdm()};
+ window.__drawAdmin=loadAdm;
  setMode('in');ui();
- /* volta dos links de e-mail */
- let cb=null;try{cb=JSON.parse(sessionStorage.getItem('poe2-auth-cb'));sessionStorage.removeItem('poe2-auth-cb')}catch(e){}
- if(ON&&cb){if(cb.error||cb.error_code){open();say(/expired/i.test(cb.error_code+cb.error_description)?'Esse link expirou. Peça um novo: use “Criar conta” de novo ou “Esqueci minha senha”.':'O link não funcionou. Peça um novo.','bad')}
-  else if(cb.access_token){(async()=>{try{const u=await fetch(C.url.replace(/\/$/,'')+'/auth/v1/user',{headers:{apikey:C.key,Authorization:'Bearer '+cb.access_token}}).then(r=>r.ok?r.json():Promise.reject());
-    keep({access_token:cb.access_token,refresh_token:cb.refresh_token,expires_at:+cb.expires_at||0,expires_in:+cb.expires_in||3600,user:u});ui();
-    if(cb.type==='recovery'){open();$('#acin').hidden=true;$('#acnew').hidden=false;$('#act').textContent='Trocar a senha';$('#acnp').focus()}
-    else{open();status('E-mail confirmado! Sua conta está ativa.');await pull(true)}}catch(e){open();say('O link não funcionou. Tente entrar com e-mail e senha.','bad')}})()}}
- else if(ON&&ses)pull(false);
+ if(ON&&ses){(async()=>{try{await keep(ses.token);ui()}catch(e){if(e.st===401){ses=null;LS.set('poe2-xauth',null);ui()}}if(ses)pull(false);if(location.hash==='#/admin')loadAdm()})()}
 })()</script>
 
 <script>(()=>{const K='cd-ptn';let on=true;try{on=localStorage.getItem(K)!=='0'}catch(_){}
@@ -4606,15 +4634,16 @@ window.POE2_SUPA={url:'',key:'',mail:false};/* mail:true quando o envio de e-mai
  const RX=/^(\s*)(.+?)(\s*(?:×\s?\d+|\((?:gloves|luvas)\))?)(\s*)$/;
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  let P=null,T=null,TR=null,AL={},NM={},DS={};const nk=x=>x.replace(/[’',]/g,'').trim();
- const bad=e=>!e||SKIP.has(e.tagName)||e.closest('.ptn,.enn,.t,.kw,[data-noptn],#jogow,.reqpre,#tip,nav,.topbar,#side,.tabs,.sub,[role="tablist"]');
+ const bad=e=>!e||SKIP.has(e.tagName)||e.closest('h1,h2,h3,h4,h5,h6,.ptn,.enn,.t,.kw,[data-noptn],#jogow,.reqpre,#tip,nav,.topbar,#side,.tabs,.sub,[role="tablist"]');
  const quiet=e=>e.closest('.badge,.tag,.tags,.it ul,.st,.src,.tleg,.req,.pts,.prio,.dchips,.ttip,h1,h2,h3,h4,h5,.slot,.nm');
  const fixNames=root=>{if(!P||!on)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3||t.length>60)return 2;const e=n.parentElement;if(!e||SKIPN.has(e.tagName)||e.closest('.ptn,.enn,[data-noptn],#jogow,.reqpre,.kw'))return 2;return 1}});
   const L=[];let n;while(n=w.nextNode()){const m=n.nodeValue.match(RX);if(m&&P[nk(m[2])])L.push([n,m])}
   L.forEach(([n,m])=>{const sp=document.createElement('span');sp.className='ptn';sp.dataset.en=m[2];sp.textContent=P[nk(m[2])];const en=document.createElement('small');en.className='enn';en.textContent=' ('+m[2]+')';const f=document.createDocumentFragment();if(m[1])f.append(m[1]);f.append(sp,en);if(m[3]||m[4])f.append((m[3]||'')+(m[4]||''));n.replaceWith(f)})};
  const fixTerms=root=>{if(!TR)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const t=n.nodeValue;if(!t||t.length<3)return 2;return bad(n.parentElement)?2:1}});
   const L=[];let n;while(n=w.nextNode()){TR.lastIndex=0;if(TR.test(n.nodeValue))L.push(n)}
+  const seen=new WeakMap(),box=e=>e.closest('.pane,.vp,section,.card,#tip')||document.body,first=(e,k)=>{const b=box(e);let S=seen.get(b);if(!S){S=b.__kwSeen||(b.__kwSeen=new Set());seen.set(b,S)}if(S.has(k))return false;S.add(k);return true};
   L.forEach(n=>{const s=n.nodeValue,q=on&&!quiet(n.parentElement),f=document.createDocumentFragment();let last=0;TR.lastIndex=0;let m;
-   while(m=TR.exec(s)){const w0=m[2],key=T[w0]?w0:AL[w0],nm=!key&&NM[w0];if(!key&&!nm)continue;const st=m.index+m[1].length;f.append(s.slice(last,st));
+   while(m=TR.exec(s)){const w0=m[2],key=T[w0]?w0:AL[w0],nm=!key&&NM[w0];if(!key&&!nm)continue;const st=m.index+m[1].length;const fst=first(n.parentElement,key||w0);if(!fst&&key)continue;f.append(s.slice(last,st));if(!fst){f.append(on?(P[w0]||P[nk(w0)]||w0):w0);last=st+w0.length;continue}
     const sp=document.createElement('span');sp.className='t kw';sp.tabIndex=0;if(nm){sp.dataset.nm=w0;if(q){sp.textContent=P[w0]||P[nk(w0)];const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';sp.append(en)}else sp.textContent=w0;f.append(sp);last=st+w0.length;continue}sp.dataset.kw=key;
     if(q&&T[w0]&&T[w0][0].toLowerCase()!==w0.toLowerCase()){sp.textContent=T[w0][0];const en=document.createElement('small');en.className='enn';en.textContent=' ('+w0+')';sp.append(en)}else sp.textContent=w0;
     f.append(sp);last=st+w0.length}
