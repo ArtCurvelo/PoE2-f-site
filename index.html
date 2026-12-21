@@ -4230,7 +4230,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    $('#homem').innerHTML=MANS.map(mcard).join('');$('#hmanc').textContent=`${MANS.filter(m=>!m.soon).length} manuais prontos, explicados do zero, com busca por palavra-chave.`}
   if(cur==='ini')$('#inim').innerHTML=MANS.filter(m=>m.ini).map(mcard).join('');
   if(cur==='man')drawMan()};
- const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist'}],BLDX={},xcard=b=>`<a class="bcard" href="#/build/${b.id}"><div class="bc-art">${gi(b.sk,72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver||'1.0')}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.asc)}</span><span class="tag">${esc(b.tag)}</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="bc-ph">${(b.tabs||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`,BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';fetch('builds/index.json').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(b=>{BLDX[b.id]=b;if(!BLDS.some(x=>x.id===b.id))BLDS.push({id:b.id,cls:b.cls,asc:b.asc})});drawHubs()}).catch(()=>{});
+ const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'},{id:'edc-infernalist',cls:'Witch',asc:'Infernalist'}],BLDX={},xcard=b=>`<a class="bcard" href="#/build/${b.id}"><div class="bc-art">${b.x!=null?`<span class="skic" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background-size:${1056*72/44}px auto;background-position:-${(b.x%24)*72}px -${Math.floor(b.x/24)*72}px"></span>`:gi(b.sk,72)}</div><div class="bc-b"><div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver||'1.0')}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.asc)}</span><span class="tag">${esc(b.tag)}</span></div><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p><div class="bc-ph">${(b.tabs||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><span class="bc-go">Abrir build →</span></a>`,BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';fetch('builds/index.json').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(b=>{BLDX[b.id]=b;if(!BLDS.some(x=>x.id===b.id))BLDS.push({id:b.id,cls:b.cls,asc:b.asc})});drawHubs()}).catch(()=>{});
  // ---------- builds geradas a partir de JSON (builds/<id>.json)
  {const GBC={},GBX={};let SKX=null;
   const gload=id=>GBC[id]||(GBC[id]=fetch('builds/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));
@@ -4305,7 +4305,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    loadTree().then(d=>{const i=b.fases.indexOf(f),pv=i>0?b.fases[i-1].tree:null;
     bx.forEach(x=>{x.dataset.done=1;x.querySelector('.tmsg')?.remove();
      if(x.dataset.kind==='asc'){const M=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));makeView(x,M,b.ascEdges,{a:f.tree.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a})}
-     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,s3n:'Weapon Set 2',ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})});
+     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:({Warrior:'MARAUDER',Sorceress:'WITCH',Huntress:'RANGER',Mercenary:'DUELIST',Monk:'SHADOW',Shadow:'SHADOW',Druid:'TEMPLAR',Templar:'TEMPLAR'}[b.cls]||b.cls.toUpperCase()),autoplay:1,s3n:'Weapon Set 2',ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})});
     const AM=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));
     p.querySelectorAll('[data-gnn]').forEach(c=>{if(c.dataset.ic)return;const M=c.dataset.asc?AM:d.N,ids=c.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const n=ids.map(z=>M.get(z)).find(z=>z&&z[4]&&z[4][0]===c.dataset.gnn);if(!n)return;c.dataset.ic=1;const ic=c.querySelector('.nic');if(ic&&n[5]>=0)ic.style.cssText=iconCss(n[5],26)});
     const cs=p.querySelector('.cmpstat');if(cs&&pv){const A=new Set([...pv.m,...pv.s1,...pv.s3]),B=new Set([...f.tree.m,...f.tree.s1,...f.tree.s3]);let ad=0,rm=0;B.forEach(z=>{if(!A.has(z))ad++});A.forEach(z=>{if(!B.has(z))rm++});cs.textContent=`+${ad} novos, −${rm} removidos em relação a ${b.fases[i-1].tab}`}
@@ -4495,7 +4495,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
 const close=()=>{m.hidden=true;try{localStorage.setItem('cd-fan-ok','1')}catch(e){}};
 window.__fanOpen=()=>{m.hidden=false;document.getElementById('fanok').focus()};
 document.getElementById('fanok').onclick=close;document.getElementById('fanx').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});__fanOpen()})();</script>
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});let acc=false;try{acc=localStorage.getItem('cd-has-acc')==='1'||!!JSON.parse(localStorage.getItem('poe2-xauth')||'null')}catch(e){}if(!acc)__fanOpen()})();</script>
 <script>/* =================== contas (Supabase) =================== */
 /* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave "anon/publishable" é pública por natureza: pode ficar no site. */
 window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1a2-b3c4-d5e6.n7.xano.io/api:AbCdEfGh */
@@ -4522,7 +4522,7 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
   if(r.status===401&&auth){ses=null;LS.set('poe2-xauth',null);ui()}
   if(!r.ok)throw{st:r.status,j};return j};
  const me=async tok=>{const r=await fetch(C.base.replace(/\/$/,'')+'/auth/me',{headers:{Authorization:'Bearer '+tok}});if(!r.ok)throw{st:r.status,j:null};return r.json()};
- const keep=async tok=>{const u=await me(tok);ses={token:tok,user:{id:u.id,email:u.email,admin:u.role==='admin'}};LS.set('poe2-xauth',ses)};
+ const keep=async tok=>{const u=await me(tok);ses={token:tok,user:{id:u.id,email:u.email,admin:u.role==='admin'}};LS.set('poe2-xauth',ses);try{localStorage.setItem('cd-has-acc','1')}catch(e){}};
  /* ---- sincronização ---- */
  const status=t=>{const e=$('#acsync');if(e)e.textContent=t};
  const push=async()=>{if(!ses||busy)return;busy=true;clearTimeout(tmr);try{const j=await api('/progress/me',{method:'POST',auth:1,body:{data:snap()}});const at=(j&&j.updated_at)||Date.now();
@@ -4644,7 +4644,7 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
    TR=new RegExp('(^|[^A-Za-zÀ-ÿ0-9\\-])('+ks.join('|')+')(?![A-Za-zÀ-ÿ0-9])','g')}
   fix(document.body);mo.observe(document.body,{childList:true,subtree:true,characterData:true})});
 })()</script>
-<script>/* recarrega sozinho quando sai uma versão nova do site */(()=>{const V=window.__VER='20261221152427';let busy=false;
+<script>/* recarrega sozinho quando sai uma versão nova do site */(()=>{const V=window.__VER='20261221153124';let busy=false;
  const typing=()=>{const e=document.activeElement;return !!(e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(checkbox|radio|range|button)$/.test(e.type))||e.isContentEditable)&&String(e.value||'').trim())};
  const bar=()=>{if(document.getElementById('upbar'))return;const d=document.createElement('div');d.id='upbar';d.setAttribute('role','status');d.innerHTML='<span>Saiu uma versão nova do site.</span><button type="button">Atualizar</button>';d.querySelector('button').onclick=()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now());location.replace(u.toString())};document.body.appendChild(d)};
  const chk=async()=>{if(busy||document.hidden||V.startsWith('__'))return;busy=true;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(j.v&&j.v!==V){let k='';try{k=sessionStorage.getItem('cd-upv')}catch(e){}if(typing()||k===j.v)bar();else{try{sessionStorage.setItem('cd-upv',j.v)}catch(e){}const u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.toString())}}}}catch(e){}busy=false};

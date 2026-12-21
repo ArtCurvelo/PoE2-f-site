@@ -6,7 +6,7 @@ Nada aqui pede senha ou chave secreta no site: o Xano gera um token para cada pe
 ## 1. Criar o workspace
 
 1. Crie uma conta em xano.com (o plano grátis serve para começar).
-2. Crie um **Workspace** (ex.: `estudo-de-builds`).
+2. Crie um **Workspace** (ex.: `grimorio`).
 
 ## 2. Tabela `user` (já vem pronta)
 
@@ -15,6 +15,12 @@ O Xano cria a tabela `user` com `email` e `password`. Adicione um campo:
 | Campo | Tipo | Padrão |
 |---|---|---|
 | `role` | text | `user` |
+| `email_verified` | boolean | `false` |
+| `verify_deadline` | timestamp | (vazio) |
+| `disabled` | boolean | `false` |
+
+Os três últimos ficam parados por enquanto (sempre `false` e vazio). A verificação por código de 6 dígitos entra numa etapa futura (veja o fim deste arquivo).
+Criar a conta agora já salva e-mail, data de criação, progresso e pedidos no Xano.
 
 Depois de criar a sua conta pelo site, abra a tabela `user` no Xano e troque o seu `role` para `admin`.
 Só quem tem `admin` vê o painel.
@@ -68,6 +74,21 @@ Em **Settings → CORS**, libere `https://artcurvelo.github.io`.
 
 Copie a **URL base do API Group** (algo como `https://x1a2-b3c4-d5e6.n7.xano.io/api:AbCdEfGh`) e mande.
 Ela vai em `window.POE2_XANO={base:'...'}` no `index.html`. Essa URL é pública por natureza: pode mandar no chat.
+
+## Etapa futura: verificação de e-mail (código de 6 dígitos, prazo de 30 dias)
+
+**Hoje:** a conta funciona como num aplicativo comum. Criou a conta, já pode entrar e usar. Nada de e-mail.
+
+**Quando o envio de e-mail estiver resolvido** (SendGrid ou outro serviço):
+
+1. A verificação é feita por um **código numérico de 6 dígitos** (ex.: `482913`), enviado por e-mail. Não usa link.
+   - Campos novos na tabela `user`: `verify_code_hash` (text, guarda só o hash do código), `verify_code_expires` (timestamp, ex.: 15 minutos) e `verify_attempts` (integer).
+   - `POST /auth/verify/send` (logado): gera o código de 6 dígitos, salva o hash e a validade e envia o e-mail.
+   - `POST /auth/verify` (logado, input `code`): confere o código. Se estiver certo: `email_verified = true`, `disabled = false`. Limite de tentativas para evitar chute.
+2. Contas novas: pedem a verificação logo depois de criadas.
+3. Contas que já existem: rodar uma vez `verify_deadline` = agora + 30 dias, e o site mostra "Confirme seu e-mail até DD/MM".
+4. Uma **Background Task** diária no Xano marca `disabled = true` em quem passou do prazo sem verificar.
+5. Conta desativada não entra (`auth/login` devolve erro com aviso), mas é reativada assim que a pessoa digita o código. Nada é apagado.
 
 ## Próxima etapa: builds da comunidade
 
