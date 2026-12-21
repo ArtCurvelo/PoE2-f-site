@@ -486,6 +486,7 @@ nav.toc a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px
 .lvrange{flex:1 1 220px;accent-color:var(--gold);height:30px}
 .phasebig{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(232,195,124,.16),rgba(229,72,79,.1));border:1px solid rgba(232,195,124,.35)}
 .phasebig b{font-size:20px;color:var(--gold)}
+@media(max-width:480px){.phasebig{flex-wrap:wrap}.phasebig a{margin-left:0}}
 .phasebig a{margin-left:auto;white-space:nowrap;font-size:14px;font-weight:700;padding:8px 12px;border-radius:10px;background:var(--gold);color:#1d1408;border:0;text-decoration:none}
 .nextbar{position:relative;height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:6px 0 4px}
 .nextbar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .6s cubic-bezier(.3,1,.4,1)}
@@ -987,7 +988,7 @@ body:not([data-view="build"]) #notice{display:none}
 nav.topbar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:6px 12px;position:sticky;top:0;z-index:40}
 .brand{flex:none;font-family:Cinzel,serif;font-weight:700;font-size:17px;color:var(--ink)!important;text-decoration:none;padding:8px 6px!important;letter-spacing:.02em}
 .brand:hover{background:none!important}
-.sidebtn{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font-size:20px;cursor:pointer;display:none}
+.sidebtn{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font-size:20px;cursor:pointer;display:inline-grid;place-items:center}
 .games{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.games::-webkit-scrollbar{display:none}
 nav.topbar a.game{flex:none;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mute);font-size:13.5px;font-weight:600;white-space:nowrap}
 nav.topbar a.game.on{border-color:var(--gold);color:var(--ink);background:rgba(232,195,124,.10)}
@@ -997,7 +998,7 @@ nav.topbar a.game::after{display:none}
 .gemb.poe2{background:linear-gradient(135deg,#d8a454,#7a3b1c)}.gemb.poe1{background:linear-gradient(135deg,#a98a5a,#3d2e1f)}.gemb.d4{background:linear-gradient(135deg,#c2322b,#3a0b0b)}.gemb.d3{background:linear-gradient(135deg,#d0662a,#4a1708)}.gemb.d2{background:linear-gradient(135deg,#8e8e8e,#2c2c2c)}
 h1 .gemb{width:44px;height:44px;font-size:16px;vertical-align:middle;margin-right:6px}
 nav.topbar .modes{flex:none;padding:0;gap:8px}
-.shell{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+.shell{display:block}
 .content{min-width:0}
 .side{position:sticky;top:var(--navh,56px);height:calc(100vh - var(--navh,56px));overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line);background:rgba(12,10,16,.6);padding:12px 10px 24px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
 .sidehd{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;border-bottom:1px solid var(--line)}.sidehd b{font-size:15px}
@@ -1017,12 +1018,18 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 .sidepref{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sidepref .seg{margin:0 6px}.sidepref .begsw{margin:0 8px}
 .sideov{position:fixed;inset:0;z-index:44;background:rgba(5,4,8,.6)}.sideov[hidden]{display:none}
 .empty-meta{margin-top:16px;padding:18px;border:1px dashed var(--line);border-radius:14px}.empty-meta[hidden]{display:none}
-@media(max-width:1099px){
- .shell{display:block}.sidebtn{display:inline-grid;place-items:center}.sidex{display:inline-grid;place-items:center}
- .side{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(300px,86vw);z-index:45;background:var(--p1);transform:translateX(-102%);transition:transform .22s ease;visibility:hidden;box-shadow:8px 0 40px rgba(0,0,0,.5)}
- .side.open{transform:none;visibility:visible}
- body.sidelock{overflow:hidden}
-}
+.sidex{display:inline-grid;place-items:center}
+.side{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(300px,86vw);z-index:45;background:var(--p1);transform:translateX(-102%);transition:transform .22s ease;visibility:hidden;box-shadow:8px 0 40px rgba(0,0,0,.5)}
+.side.open{transform:none;visibility:visible}
+body.sidelock{overflow:hidden}
+.subnav{position:sticky;top:var(--toph,56px);z-index:39;background:rgba(12,10,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.subnav[hidden]{display:none}
+.subnav .scroll{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+.subnav .scroll::-webkit-scrollbar{display:none}
+.subnav a{flex:none;white-space:nowrap;color:var(--mute);text-decoration:none;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.subnav a[hidden]{display:none}
+.subnav a:hover{color:var(--ink);border-color:#5a4a44}
+.subnav a.on{color:#1a1206;background:var(--gold);border-color:var(--gold)}
 @media(max-width:700px){nav.topbar{flex-wrap:wrap;padding:6px 8px;gap:6px}.brand{font-size:15px}.games{order:3;flex-basis:100%}nav.topbar .modes{margin-left:auto}nav.topbar a.game .gname{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 .side details.sidegrp{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:6px 0 0;margin:0;box-shadow:none}
@@ -1032,14 +1039,15 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 </head>
 <body>
 <nav class="toc topbar" aria-label="Principal"><button type="button" class="sidebtn" id="sideopen" aria-controls="side" aria-expanded="false" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button><a class="brand" href="#/">Estudo de Builds</a><div class="games" aria-label="Jogos"><a class="game" href="#/" data-game="poe2" aria-current="true"><span class="gemb poe2" aria-hidden="true">P2</span><span class="gname">Path of Exile 2</span></a><a class="game soon" href="#/jogo/poe1" data-game="poe1"><span class="gemb poe1" aria-hidden="true">P1</span><span class="gname">Path of Exile</span><em>em breve</em></a><a class="game soon" href="#/jogo/d4" data-game="d4"><span class="gemb d4" aria-hidden="true">D4</span><span class="gname">Diablo IV</span><em>em breve</em></a><a class="game soon" href="#/jogo/d3" data-game="d3"><span class="gemb d3" aria-hidden="true">D3</span><span class="gname">Diablo III</span><em>em breve</em></a><a class="game soon" href="#/jogo/d2" data-game="d2"><span class="gemb d2" aria-hidden="true">D2</span><span class="gname">Diablo II</span><em>em breve</em></a></div><div class="modes"><button type="button" class="gsbtn" id="gsopen" aria-label="Buscar no guia (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>/</kbd></button><button type="button" class="acbtn" id="acopen" aria-haspopup="dialog">Entrar</button></div></nav>
+<nav class="subnav" id="subnav" aria-label="Nesta página" hidden><div class="scroll">
+  <a href="#gb-comecar" data-v="gb">Comece aqui</a><a href="#gb-eu" data-v="gb">Meu personagem</a><a href="#gb-visao" data-v="gb">Visão geral</a><a href="#gb-fases" data-v="gb">Fases</a><a href="#gb-jogar" data-v="gb">Como jogar</a><a href="#gb-skills" data-v="gb">Skills</a><a href="#gb-itens" data-v="gb">Itens</a><a href="#gb-qa" data-v="gb">Q&amp;A</a><a href="#gb-links" data-v="gb">Links</a><a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#controles" data-v="ini">Controles</a><a href="#console" data-v="build">Controle (layout)</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
+ </div></nav>
 <div class="sideov" id="sideov" hidden></div>
 <div class="shell">
 <aside class="side" id="side" aria-label="Menu do jogo">
  <div class="sidehd"><span class="gemb poe2" aria-hidden="true">P2</span><b>Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
  <div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a></div>
- <div class="scroll"><p class="sidet">Nesta página</p>
-  <a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#controles" data-v="ini">Controles</a><a href="#console" data-v="build">Controle (layout)</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
- </div>
+
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
  <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div>
 </aside>
@@ -2078,6 +2086,15 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
   </div>
 </section>
 <section class="band hub" id="gbuild" data-view="gb"><div class="wrap" id="gbw"></div></section>
+<section class="band alt" id="gb-comecar" data-view="gb"><div class="wrap" id="gb-comecar-w"></div></section>
+<section class="band " id="gb-eu" data-view="gb"><div class="wrap" id="gb-eu-w"></div></section>
+<section class="band alt" id="gb-visao" data-view="gb"><div class="wrap" id="gb-visao-w"></div></section>
+<section class="band " id="gb-fases" data-view="gb"><div class="wrap" id="gb-fases-w"></div></section>
+<section class="band alt" id="gb-jogar" data-view="gb"><div class="wrap" id="gb-jogar-w"></div></section>
+<section class="band " id="gb-skills" data-view="gb"><div class="wrap" id="gb-skills-w"></div></section>
+<section class="band alt" id="gb-itens" data-view="gb"><div class="wrap" id="gb-itens-w"></div></section>
+<section class="band " id="gb-qa" data-view="gb"><div class="wrap" id="gb-qa-w"></div></section>
+<section class="band alt" id="gb-links" data-view="gb"><div class="wrap" id="gb-links-w"></div></section>
 <section class="band hub" id="itemp" data-view="itemp"><div class="wrap" id="itpg"></div></section>
 <section class="band hub mhead" id="mh-efeitos" data-view="m-efeitos">
   <div class="wrap">
@@ -3071,7 +3088,7 @@ let fT=0;document.addEventListener('input',e=>{const i=e.target.closest&&e.targe
  window.__fsheet={open:()=>open};
 })();
 
-const setNavH=()=>document.documentElement.style.setProperty('--navh',($('nav.toc')?.offsetHeight||56)+'px');setNavH();addEventListener('resize',setNavH);
+const setNavH=window.__setNavH=()=>{const t=$('nav.toc')?.offsetHeight||56,sn=$('#subnav'),h=sn&&!sn.hidden?sn.offsetHeight:0,d=document.documentElement.style;d.setProperty('--toph',t+'px');d.setProperty('--navh',(t+h)+'px');d.scrollPaddingTop=(t+h+12)+'px'};setNavH();addEventListener('resize',setNavH);
 $$('.fpanel .gl.chips').forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);requestAnimationFrame(f)});
 /* spirit por fase */
 const SPX={'early-endgame':40,'endgame':55,'late-endgame':55};
@@ -3539,7 +3556,7 @@ var MANS=[
  V.forEach(v=>IDX.push({g:'Fases da build',n:v.tab+' · '+v.main,d:v.intro,sym:'⚔',go:()=>{const a=document.createElement('a');a.dataset.go=v.id;a.href='#'+v.id;document.body.append(a);a.click();a.remove();$('#variantes').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  CAMPD.forEach(c=>IDX.push({g:'Campanha',n:c.n,d:(c.a<7?'Act '+c.a:'Endgame')+' · '+c.ar+' · '+c.r,sym:'⚑',go:()=>{setWk(c.a);$('#quests').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  Object.entries(GG).forEach(([k,v])=>IDX.push({g:'Glossário',n:k.replace(/\b\w/g,m=>m.toUpperCase()),d:v[0]+' · '+v[1],sym:'≡',ic:null,go:()=>{const q=$('#gq');q.value=k;q.dispatchEvent(new Event('input'));$('#glossario').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
- $$('#side .scroll a').forEach(a=>IDX.push({g:'Seções',n:a.textContent,d:'Ir para a seção',sym:'§',go:()=>{location.hash=a.getAttribute('href')}}));
+ $$('#subnav .scroll a').forEach(a=>IDX.push({g:'Seções',n:a.textContent,d:'Ir para a seção',sym:'§',go:()=>{location.hash=a.getAttribute('href')}}));
  [['Início','#/','Builds, Área do Iniciante e Manuais','⌂','inicio home pagina inicial'],['Cyclone Duelist','#/build/cyclone-duelist','Página da build: fases, árvore, skills, itens','⚔','build duelist cyclone charged slash'],['ED Contagion Infernalist','#/build/edc-infernalist','Build de Witch Infernalist: Essence Drain, Contagion, Demon Form','⚔','build witch infernalist essence drain contagion demon form soulrend soul extraction bruxa caos chaos'],['Área do Iniciante','#/iniciante','Conceitos, controles e glossário com quiz','🎓','iniciante comecar novato basico conceitos controle'],['Manuais','#/manuais','Todos os manuais, com busca','📚','manual manuais guia sistema']].forEach(([n,h,d,sym,kw])=>IDX.push({g:'Páginas',n,d,sym,kw,go:()=>{location.hash=h}}));
  MANS.filter(m=>!m.soon).forEach(m=>IDX.push({g:'Manuais',n:'Manual: '+m.t,d:m.d,sym:m.sym,kw:m.kw,go:()=>{location.hash='#/m/'+m.id}}));
  IDX.forEach(x=>{x.k=norm(x.n);x.kd=norm(x.d);x.kw=norm(x.kw||'')});
@@ -4148,7 +4165,7 @@ var gq=0;function queueGlide(){if(gq)return;gq=requestAnimationFrame(()=>{gq=0;$
 new MutationObserver(ms=>{if(ms.some(m=>m.type==='attributes'))queueGlide()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed','hidden']});
 addEventListener('resize',queueGlide);document.fonts&&document.fonts.ready.then(queueGlide);queueGlide();setTimeout(queueGlide,400);
 /* scrollspy */
-const navA=$$('#side .scroll a');const secs=navA.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+const navA=$$('#subnav .scroll a');const secs=navA.map(a=>$(a.getAttribute('href'))).filter(Boolean);
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=navA.find(a=>a.classList.contains('on'));const sc=on&&on.parentElement;if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2,behavior:RM?'auto':'smooth'})}})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>spy.observe(s));
 /* reveal */
@@ -4172,9 +4189,9 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   $('#itpg .fsteps').addEventListener('change',e=>{const c=e.target.closest('[data-fs]');if(!c)return;const i=+c.dataset.fs;let L=fdone[f.id]||[];L=c.checked?[...new Set([...L,i])]:L.filter(x=>x!==i);fdone[f.id]=L;store.set('cd-farm',fdone);c.closest('li').classList.toggle('done',c.checked);$('#fsp').textContent=`${L.length} de ${f.steps.length} passos feitos`})};MANS.forEach(m=>{if(m.v)TT[m.v]='Manual: '+m.t});
  const views=$$('[data-view]');let cur=null;
  const showView=(v,top)=>{if(v!==cur){cur=v;views.forEach(el=>el.classList.toggle('voff',el.dataset.view!==v));document.body.dataset.view=v;
-   $$('#side a[data-v]').forEach(a=>a.hidden=!a.dataset.v.split(' ').includes(v));
+   $$('#subnav a[data-v]').forEach(a=>a.hidden=!a.dataset.v.split(' ').includes(v));
    $$('#side a[data-r]').forEach(a=>{const on=a.dataset.r===v||(a.dataset.r==='man'&&/^m-/.test(v))||(a.dataset.r==='builds'&&(v==='build'||v==='itemp'||v==='gb'));a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-   $('#side .scroll').hidden=!$$('#side a[data-v]').some(a=>!a.hidden);$$('#sideman a').forEach(a=>{const on=a.dataset.mv===v;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+   $('#subnav').hidden=!$$('#subnav a[data-v]').some(a=>!a.hidden);if(window.__setNavH)__setNavH();$$('#sideman a').forEach(a=>{const on=a.dataset.mv===v;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
    document.title=(TT[v]||'Estudo')+' · Estudo de Builds';drawHubs();queueGlide();dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
   if(top)scrollTo(0,0)};
  const RO={};Object.entries(R).forEach(([k,v])=>{if(!RO[v])RO[v]='#'+k});
@@ -4184,7 +4201,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/build/')&&R[p]==='gb'&&window.__drawGB)window.__drawGB(p.slice(7));if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
   const id=h.slice(1);if(V.some(x=>x.id===id)){showView('build');requestAnimationFrame(()=>$('#variantes').scrollIntoView());return}
   const el=document.getElementById(id);if(!el){showView('home',true);return}
-  const w=el.closest('[data-view]');showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
+  const w=el.closest('[data-view]');if(w&&w.dataset.view==='gb'&&window.__drawGB)__drawGB(store.get('cd-gb-last','edc-infernalist'));showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
  addEventListener('hashchange',route);
  // cartões
  const mcard=m=>m.soon?`<div class="mcard soon" aria-disabled="true"><span class="mi" aria-hidden="true">${m.sym}</span><b>${esc(m.t)}</b><small>${esc(m.d)}</small><em>em breve</em></div>`:`<a class="mcard" href="#/m/${m.id}"><span class="mi" aria-hidden="true">${m.sym}</span><b>${esc(m.t)}</b><small>${esc(m.d)}</small><em>Abrir →</em></a>`;
@@ -4205,31 +4222,40 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   const gload=id=>GBC[id]||(GBC[id]=fetch('builds/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));
   const sload=()=>SKX||(SKX=Promise.all([fetch('skills-data.json').then(r=>r.json()),fetch('supports-data.json').then(r=>r.json()),fetch('passives-data.json').then(r=>r.json()).catch(()=>null)]).then(([sk,sp,pa])=>{const m={};sk.forEach(x=>m[x.n]={x:x.x,p:x.p,k:'sk'});sp.forEach(x=>{const o={x:x.x,p:x.p,k:'sp'};m[x.n]=m[x.n]||o;(x.lv||[]).forEach(l=>m[l[0]]=m[l[0]]||o)});return {m,pa}}).catch(()=>({m:{},pa:null})));
   const gic=(b,n,s)=>{const i=b.icons[n];if(i==null)return '';const c=b.icCols;return `<i class="gi" aria-hidden="true" style="width:${s}px;height:${s}px;background-image:url(builds/${b.id==='edc-infernalist'?'edc':b.id}-gear.webp);background-size:${c*s}px auto;background-position:-${(i%c)*s}px -${Math.floor(i/c)*s}px"></i>`};
-  const kic=(K,n,s)=>{const o=K.m[n];if(!o||o.x==null)return '';const z=s/44;return `<span class="skic${o.k==='sp'?' spic':''}" aria-hidden="true" style="width:${s}px;height:${s}px;border-radius:8px;background-size:${1056*z}px auto;background-position:-${(o.x%24)*s}px -${Math.floor(o.x/24)*s}px"></span>`};
+  const kic=(K,n,s)=>{const o=K.m[n];if(!o||o.x==null)return '';return `<span class="skic${o.k==='sp'?' spic':''}" aria-hidden="true" style="width:${s}px;height:${s}px;border-radius:8px;background-size:${1056*s/44}px auto;background-position:-${(o.x%24)*s}px -${Math.floor(o.x/24)*s}px"></span>`};
   const gn=(b,K,n,s)=>kic(K,n,s)||gic(b,n,s);
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  const sets=f=>({sk:new Set(f.gems.map(g=>g[0])),sup:new Set(f.gems.flatMap(g=>g[1])),it:new Set(f.gear.map(g=>g[1])),as:new Set(f.asc)});
+  const difBox=(b,K,f,i)=>{if(!i)return '';const p=b.fases[i-1],A=sets(p),B=sets(f);
+   const G=[['sk','Skills'],['sup','Supports'],['it','Itens'],['as','Ascendancy']].map(([k,l])=>[l,[...B[k]].filter(x=>!A[k].has(x)),[...A[k]].filter(x=>!B[k].has(x))]).filter(g=>g[1].length||g[2].length);
+   const P=G.reduce((t,g)=>t+g[1].length,0),M=G.reduce((t,g)=>t+g[2].length,0);let n=0;
+   const chip=(x,c)=>`<span class="dchip ${c}" style="animation-delay:${Math.min(n++,40)*28}ms"><i class="s">${c==='p'?'+':'−'}</i>${gn(b,K,x,20)}${esc(x)}</span>`;
+   return `<details class="dif"><summary>O que muda em relação a ${esc(p.tab)} <span class="sum"><b class="p">+${P}</b> entram · <b class="m">−${M}</b> saem</span></summary><div class="difg">${G.map(g=>`<div><h5>${esc(g[0])}</h5><div class="dchips">${g[1].map(x=>chip(x,'p')).join('')}${g[2].map(x=>chip(x,'m')).join('')}</div></div>`).join('')||'<p class="dnone">Nada muda nos itens e gems.</p>'}</div></details>`};
   const panel=(b,K,f,i)=>{
    const gear=f.gear.map(g=>`<div class="it${g[2]?' u':''}"><div class="ih"><span class="iimg">${gic(b,g[1],52)}</span><div><div class="slot">${esc(g[0])}</div><div class="nm">${esc(g[1])}</div></div></div>${g[3].length?`<ul>${li(g[3])}</ul>`:''}${g[4].length?`<div class="st">Sockets: ${g[4].map(esc).join(', ')}</div>`:''}</div>`).join('');
    const gems=f.gems.map(g=>{const o=K.m[g[0]];return `<div class="gem"><div class="h"><span class="gh">${gn(b,K,g[0],40)}<b>${esc(g[0])}</b></span><small>${[g[3]==='set1'?'Weapon Set 1':g[3]==='set2'?'Weapon Set 2':'',g[2]?'Nv '+g[2]:''].filter(Boolean).join(' · ')}</small></div>${o&&o.p?`<p class="meta" style="margin:4px 0 6px">${esc(o.p)}</p>`:''}${g[1].length?`<ol>${g[1].map(s=>{const q=K.m[s];return `<li title="${q&&q.p?esc(q.p):''}">${gn(b,K,s,24)}<span>${esc(s)}</span></li>`}).join('')}</ol>`:'<div class="none">Sem supports</div>'}</div>`}).join('');
    const chips=a=>`<div class="prio">${a.map(x=>`<span>${gn(b,K,x,22)}${esc(x)}</span>`).join('<i>›</i>')}</div>`;
    const ascP=n=>{const A=K.pa&&K.pa.asc.find(a=>a.n===b.ascN);const x=A&&A.nodes.find(z=>z.n===n);return x?x.p:''};
-   const t=f.tree;
+   const t=f.tree,bg=(b.beg||{})[f.id];
    return `<div class="vp" role="tabpanel" id="gp-${f.id}" aria-labelledby="gt-${f.id}" ${i?'hidden':''}>
   <div class="vhead"><h3 style="margin:0">${esc(f.tab)} · ${esc(f.main)}</h3><span class="meta">${esc(f.lv)}</span></div>
   <p>${esc(f.intro)}</p>
-  <div class="beg"><span class="bt">O que fazer nesta fase</span><ul>${li(f.faz)}</ul></div>
-  <div class="combo-line"><b>Rotação em chefes</b><span>${f.rot.map(esc).join(' → ')}</span></div>
-  ${f.warn?`<div class="callout r"><p><b>Atenção:</b> ${esc(f.warn)}</p></div>`:''}
+  ${bg?`<div class="beg"><span class="bt">Em palavras simples</span><p>${esc(bg.s)}</p><b>O que fazer nesta fase</b><ul>${li(f.faz)}</ul><p><b>Quando avançar:</b> ${esc(bg.n)}</p></div>`:`<div class="beg"><span class="bt">O que fazer nesta fase</span><ul>${li(f.faz)}</ul></div>`}
+  ${difBox(b,K,f,i)}
+  <div class="combo-line"><b>Chefes</b><span>${f.rot.map(esc).join(' → ')}</span><a href="#gb-jogar" style="font-size:13px;margin-left:auto">Como jogar →</a></div>
+  ${f.warn?`<div class="callout"><p><b>Atenção:</b> ${esc(f.warn)}</p></div>`:''}
   <div class="sub gl red" role="tablist">${['Equipamento','Skill Gems','Passive Tree'].map((s,j)=>`<button role="tab" aria-selected="${j===0}" data-gsub="${j}">${s}</button>`).join('')}</div>
   <div class="pane" data-gpane="0">
+   <div class="beg"><span class="bt">Como ler esta aba</span><p>Itens em dourado são <b>uniques</b>: você precisa daquele item exato. Os outros são exemplos de <b>rares</b>: qualquer rare com os stats da lista de prioridade serve.</p></div>
    <ul>${li(f.gearNote)}</ul>
    <h3>Prioridade de stats nos itens</h3><ol>${li(f.prio)}</ol>
    ${f.scale?`<h3>Como escalar o dano</h3><ol>${li(f.scale)}</ol>`:''}
-   ${f.regex?`<h3>Regex para o vendor</h3><p class="meta">Cole na busca do vendor: destaca itens com Life, Movement Speed e level de Spell Skills.</p><div class="rx"><code>${esc(f.regex)}</code> <button type="button" class="btn sm" data-gbcp="${esc(f.regex)}">Copiar</button></div>`:''}
-   <h3>Itens de referência</h3><p class="meta">Itens que o autor montou como exemplo. O que importa são os stats; itens em dourado são uniques.</p>
+   ${f.regex?`<h3>Regex para o vendor</h3><p class="meta">Cole na busca do vendor: destaca itens com Life, Movement Speed e level de Spell Skills. <a href="#/m/vendor">Como usar regex →</a></p><div class="rx"><code>${esc(f.regex)}</code> <button type="button" class="btn sm" data-gbcp="${esc(f.regex)}">Copiar</button></div>`:''}
+   <h3>Itens de referência</h3><p class="meta">Itens que o autor montou como exemplo. O que importa são os stats.</p>
    <div class="eq">${gear}</div>
   </div>
   <div class="pane" data-gpane="1" hidden>
+   <div class="beg"><span class="bt">Como ler esta aba</span><p>Cada bloco é uma skill. A lista numerada são os supports que vão nela, do mais para o menos importante. Passe o mouse num support para ver o que ele faz. Se faltar atributo (Str, Dex, Int), pegue nós de atributo na árvore.</p></div>
    <div class="req"><span class="s">Str ${f.req[0]}</span><span class="d">Dex ${f.req[1]}</span><span class="i">Int ${f.req[2]}</span></div>
    <div class="gems">${gems}</div>
    ${f.fonte.length?`<h3>Onde conseguir as gems</h3><ol class="order">${f.fonte.map(g=>`<li>${gn(b,K,g[0],22)}${esc(g[0])} <small>→ ${esc(g[1])}</small></li>`).join('')}</ol>`:''}
@@ -4239,12 +4265,13 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    ${f.gemNote.length?`<ul>${li(f.gemNote)}</ul>`:''}
   </div>
   <div class="pane" data-gpane="2" hidden>
+   <div class="beg"><span class="bt">Como ler esta aba</span><p>Cada level dá 1 ponto na árvore. Siga a ordem dos notables e preencha o caminho até eles. Pontos vermelhos e azuis só valem com o Weapon Set correspondente. A bola no centro é a ascendancy: os pontos dela vêm dos Trials.</p></div>
    <div class="pts"><div><b>${t.m.length}</b><small>pontos na árvore principal</small></div>${t.s1.length?`<div class="rd"><b>${t.s1.length}</b><small>pontos do Weapon Set 1 (vermelho)</small></div>`:''}${t.s3.length?`<div class="bl"><b>${t.s3.length}</b><small>pontos do Weapon Set 2 (azul)</small></div>`:''}<div><b>${t.a.length}</b><small>pontos de ascendancy</small></div></div>
    <p>${esc(f.treeNote)}</p>
    <div class="treebox" data-kind="main"><canvas aria-label="Passive tree da fase ${esc(f.tab)}"></canvas><div class="tmsg">Carregando a árvore…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar caminho</button><button data-z="fit">Build</button><button data-z="all">Árvore toda</button></div></div>
-   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span></div>
+   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal e ascendancy</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span></div>
    <p class="meta">Arraste para mover; use a roda do mouse, a pinça ou os botões para dar zoom. Toque num nó para ver o efeito. "Animar caminho" mostra a ordem a partir do início da Witch.</p>
-   <h3>Notables e keystones (ordem do autor)</h3><div class="nodes">${f.nt.map(n=>`<button class="nchip" data-gnn="${esc(n)}" title="Ver na árvore"><i class="nic"></i>${esc(n)}</button>`).join('')}</div>
+   <h3>Notables e keystones (ordem do autor)</h3><p class="meta">Clique num notable para ir até ele na árvore.</p><div class="nodes">${f.nt.map(n=>`<button class="nchip" data-gnn="${esc(n)}" title="Ver na árvore"><i class="nic"></i>${esc(n)}</button>`).join('')}</div>
    <h3>Ascendancy: ${esc(b.ascN)}</h3>
    ${f.asc.length?`<div class="two"><div class="asc" style="align-content:start">${f.asc.map((a,j)=>`<div><span>${j+1}</span><div><button class="alink" data-gnn="${esc(a)}" data-asc="1"><i class="nic"></i>${esc(a)}</button>${ascP(a)?`<small>${esc(ascP(a))}</small>`:''}</div></div>`).join('')}</div><div><div class="treebox small" data-kind="asc"><canvas aria-label="Ascendancy ${esc(b.ascN)}"></canvas><div class="tmsg">Carregando…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar</button><button data-z="fit">Ajustar</button></div></div></div></div>`:'<p class="meta">Ainda sem pontos de ascendancy nesta fase: o primeiro Trial é no Act 2.</p>'}
    <p class="meta" style="margin-top:12px">Posições dos nós: dados da árvore 1.0 do Path of Building Community.</p>
@@ -4254,29 +4281,64 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
     bx.forEach(x=>{x.dataset.done=1;x.querySelector('.tmsg')?.remove();
      if(x.dataset.kind==='asc'){const M=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));makeView(x,M,b.ascEdges,{a:f.tree.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a})}
      else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:b.cls.toUpperCase(),autoplay:1,ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})})}).catch(()=>{})};
-  let GB=null;
-  window.__drawGB=id=>{const w=$('#gbw');if(GB===id&&w.dataset.ok)return;GB=id;w.dataset.ok='';w.innerHTML='<p class="meta">Carregando a build…</p>';
-   Promise.all([gload(id),sload()]).then(([b,K])=>{if(GB!==id)return;TT.gb=b.t;document.title=b.t+' · Estudo de Builds';w.dataset.ok=1;
-    const sk=store.get('cd-gb-'+b.id,b.fases[0].id);
+  let GB=null,GBB=null,GBK=null;
+  const W=id=>$('#'+id+'-w');
+  const phOf=(b,lv)=>(b.phLv.filter(p=>lv>=p[0]).pop()||b.phLv[0])[1];
+  const drawEu=b=>{const k='cd-gb-lv-'+b.id;let lv=Math.min(100,Math.max(1,+store.get(k,1)||1));const ph=phOf(b,lv),f=b.fases.find(x=>x.id===ph),i=b.phLv.findIndex(p=>p[1]===ph),nx=b.phLv[i+1];
+   W('gb-eu').innerHTML=`<h2>Meu personagem</h2><p>Diga em que level está o seu personagem desta build e o site mostra a fase certa. Fica salvo neste navegador (ou na sua conta, se estiver conectado).</p>
+   <div class="me"><div class="card"><h4 style="margin:0 0 10px">Seu level</h4><div class="lvbox"><div class="lvnum"><button type="button" data-gblv="-1" aria-label="Diminuir level">−</button><input id="gblvi" type="number" inputmode="numeric" min="1" max="100" value="${lv}" aria-label="Level do personagem"><button type="button" data-gblv="1" aria-label="Aumentar level">+</button></div><input class="lvrange" id="gblvr" type="range" min="1" max="100" value="${lv}" aria-label="Level do personagem (barra)"></div>
+   <div class="phasebig"><div><small class="meta">Sua fase</small><br><b>${esc(f.tab)}</b> <span class="meta">${esc(f.main)}</span></div><a href="#gb-fases" data-gbgo="${f.id}">Abrir a fase →</a></div>
+   <p class="meta">${nx?`Próxima fase (${esc(b.fases.find(x=>x.id===nx[1]).tab)}) por volta do level ${nx[0]}.`:'Você está na última fase da build.'} As faixas de level são aproximadas: o guia divide por ato.</p></div>
+   <div class="card"><h4 style="margin:0 0 10px">O que fazer agora</h4><ul>${li(f.faz)}</ul><p><b>Rotação em chefes:</b> ${f.rot.map(esc).join(' → ')}</p></div></div>`;
+   const set=v=>{store.set(k,Math.min(100,Math.max(1,v|0)));drawEu(b)};
+   $('#gblvi').onchange=e=>set(+e.target.value);$('#gblvr').oninput=e=>{$('#gblvi').value=e.target.value};$('#gblvr').onchange=e=>set(+e.target.value);
+   W('gb-eu').querySelectorAll('[data-gblv]').forEach(x=>x.onclick=()=>set(lv+(+x.dataset.gblv)))};
+  const go=(b,fid)=>{const f=b.fases.find(x=>x.id===fid)||b.fases[0];$$('#gtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.gtab===f.id));$$('#gpanels .vp').forEach(p=>p.hidden=p.id!=='gp-'+f.id);store.set('cd-gb-'+b.id,f.id);if(!$('#gp-'+f.id+' [data-gpane="2"]').hidden)tree(b,f)};
+  window.__drawGB=id=>{store.set('cd-gb-last',id);const w=$('#gbw');if(GB===id&&w.dataset.ok)return;GB=id;w.dataset.ok='';w.innerHTML='<p class="meta">Carregando a build…</p>';$$('[data-view="gb"] [id$="-w"]').forEach(x=>x.innerHTML='');
+   Promise.all([gload(id),sload()]).then(([b,K])=>{if(GB!==id)return;GBB=b;GBK=K;TT.gb=b.t;document.title=b.t+' · Estudo de Builds';w.dataset.ok=1;
+    const sk=store.get('cd-gb-'+b.id,b.fases[0].id),C=b.comecar,dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
     w.innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/builds">Builds</a><span aria-hidden="true">›</span><b>${esc(b.t)}</b></nav>
     <div class="tags"><span class="tag r">PoE 2 · ${esc(b.ver)}</span><span class="tag">${esc(b.cls)}</span><span class="tag">${esc(b.ascN)}</span><span class="tag">${esc(b.tag)}</span></div>
     <h1 class="hh">${esc(b.t)}</h1>
-    ${b.resumo.map(p=>`<p class="lede">${esc(p)}</p>`).join('')}
-    <p class="meta">Guia original de <b>${esc(b.author)}</b> no Mobalytics, traduzido e explicado em português. Site de fã, sem fins lucrativos. <a href="${esc(b.src)}" target="_blank" rel="noopener">Ver o guia original ↗</a></p>
+    <p class="lede">${esc(b.resumo[0])}</p>
+    <p class="meta">Guia original de <b>${esc(b.author)}</b> no Mobalytics, traduzido e explicado em português. Site de fã, sem fins lucrativos. <a href="${esc(b.src)}" target="_blank" rel="noopener">Ver o guia original ↗</a></p>`;
+    W('gb-comecar').innerHTML=`<h2>Comece aqui</h2>
+    <div class="road">${C.passos.map(p=>`<div class="card"><p style="margin:0">${esc(p)}</p></div>`).join('')}</div>
+    <h3>A build em 3 passos</h3><div class="concept">${C.tres.map((t,i)=>`<div class="card"><h4>${i+1}. ${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>
+    <div class="two"><div class="card"><h4>Boa para</h4><ul>${li(C.pra)}</ul></div><div class="card"><h4>Talvez não seja para você se</h4><ul>${li(C.nao)}</ul></div></div>
+    <p><b>Dificuldade:</b> <span aria-label="${b.dif[0]} de 5" style="color:var(--gold)">${dots(b.dif[0])}</span> ${esc(b.dif[1])}. ${esc(b.dif[2])}</p>`;
+    drawEu(b);
+    W('gb-visao').innerHTML=`<h2>Visão geral</h2>${b.resumo.slice(1).map(p=>`<p>${esc(p)}</p>`).join('')}
     <div class="two"><div class="card"><h4>Pontos fortes</h4><ul>${li(b.fortes)}</ul></div><div class="card"><h4>Fique de olho</h4><ul>${li(b.atencao)}</ul></div></div>
-    <details class="card"><summary><b>Termos usados nesta build</b></summary><dl class="gbgl">${b.gl.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')}</dl></details>
-    <h2>Fases da build</h2><p class="meta">Escolha a fase em que você está. A escolha fica salva neste navegador.</p>
+    <h3>As mecânicas da build</h3><p class="meta">Entenda estas peças e o resto do guia fica fácil.</p>
+    <div class="concept">${b.mec.map(m=>`<div class="card"><h4>${gn(b,K,m[0],28)} ${esc(m[0])}</h4><small class="meta">${esc(m[1])}</small><p>${esc(m[2])}</p></div>`).join('')}</div>
+    <details class="card"><summary><b>Termos usados nesta build</b></summary><dl class="gbgl">${b.gl.map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')}</dl></details>`;
+    W('gb-fases').innerHTML=`<h2>Fases da build</h2><p class="meta">Escolha a fase em que você está. A escolha fica salva neste navegador.</p>
     <div class="tabs" role="tablist" id="gtabs">${b.fases.map(f=>`<button role="tab" id="gt-${f.id}" aria-selected="${f.id===sk}" data-gtab="${f.id}">${esc(f.tab)}</button>`).join('')}</div>
     <div id="gpanels">${b.fases.map((f,i)=>panel(b,K,f,i)).join('')}</div>`;
-    const go=fid=>{const f=b.fases.find(x=>x.id===fid)||b.fases[0];$$('#gtabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.gtab===f.id));$$('#gpanels .vp').forEach(p=>p.hidden=p.id!=='gp-'+f.id);store.set('cd-gb-'+b.id,f.id);if(!$('#gp-'+f.id+' [data-gpane="2"]').hidden)tree(b,f)};
-    go(sk);
-    w.onclick=e=>{const t=e.target.closest('[data-gtab]');if(t){go(t.dataset.gtab);return}
-     const s=e.target.closest('[data-gsub]');if(s){const p=s.closest('.vp');p.querySelectorAll('[data-gsub]').forEach(x=>x.setAttribute('aria-selected',x===s));p.querySelectorAll('[data-gpane]').forEach(x=>x.hidden=x.dataset.gpane!==s.dataset.gsub);if(s.dataset.gsub==='2')tree(b,b.fases.find(f=>'gp-'+f.id===p.id));return}
-     const c=e.target.closest('[data-gbcp]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gbcp).then(()=>{c.textContent='Copiado!';setTimeout(()=>c.textContent='Copiar',1500)},()=>{});return}
-     const n=e.target.closest('[data-gnn]');if(n){const p=n.closest('.vp'),f=b.fases.find(x=>'gp-'+x.id===p.id);tree(b,f);
-      loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const hit=ids.map(i=>M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
-       setTimeout(()=>{if(hit&&box._fly){box.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>box._fly(hit[0]),RM?0:350)}},80)})}};
-   }).catch(()=>{w.innerHTML='<div class="callout r"><p>Não deu para carregar a build. Confira a conexão e recarregue a página.</p></div>'})};
+    const J=b.jogar;
+    W('gb-jogar').innerHTML=`<h2>Como jogar</h2>
+    <div class="two"><div class="card"><h4>Limpando mapas</h4><ul>${li(J.clear)}</ul></div><div class="card"><h4>Rotação em chefes (endgame)</h4><ol>${li(J.boss)}</ol></div></div>
+    <div class="card"><h4>Sobreviver</h4><ul>${li(J.def)}</ul></div>
+    <h3>Sugestão de botões no controle</h3><p class="meta">Sugestão nossa, não do autor. No PC, use a mesma ideia com o mouse e as teclas Q, W, E, R, T. Veja também <a href="#/iniciante">Controles</a> na Área do Iniciante.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Botão (PS / Xbox)</th><th>Skill</th></tr></thead><tbody>${J.pad.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td></tr>`).join('')}</tbody></table></div>`;
+    W('gb-skills').innerHTML=`<h2>Skills da build</h2><p class="meta">Todas as skills que aparecem em alguma fase, com o papel de cada uma e onde conseguir.</p>
+    <div class="gems">${b.skillsAll.map(s=>{const o=K.m[s[0]],ph=b.fases.filter(f=>f.gems.some(g=>g[0]===s[0])).map(f=>f.tab);return `<div class="gem"><div class="h"><span class="gh">${gn(b,K,s[0],40)}<b>${esc(s[0])}</b></span></div><p style="margin:6px 0"><b>${esc(s[1])}.</b> ${o&&o.p?esc(o.p):''}</p><div class="get2"><b>Como conseguir:</b> ${esc(s[2])}.</div>${ph.length?`<p class="meta" style="margin:6px 0 0">Usada em: ${ph.map(esc).join(', ')}</p>`:''}</div>`}).join('')}</div>`;
+    W('gb-itens').innerHTML=`<h2>Itens únicos da build</h2><p class="meta">Os uniques que aparecem nas fases finais. Compre no trade ou procure nos drops; nenhum é obrigatório para jogar a campanha.</p>
+    <div class="eq">${b.uniques.map(u=>{const g=b.fases.flatMap(f=>f.gear).find(x=>x[1]===u[0]||x[1].startsWith(u[0]));return `<div class="it u"><div class="ih"><span class="iimg">${gic(b,g?g[1]:u[0],52)}</span><div><div class="slot">${esc(u[1])} · a partir de ${esc(u[3])}</div><div class="nm">${esc(u[0])}</div></div></div><p style="margin:6px 0">${esc(u[2])}</p>${g&&g[3].length?`<ul>${li(g[3])}</ul>`:''}</div>`}).join('')}</div>
+    <p class="meta">Para comprar e vender, veja o <a href="#/m/trade">manual de Trade</a>.</p>`;
+    W('gb-qa').innerHTML=`<h2>Perguntas frequentes</h2>${b.qa.map(q=>`<details class="card"><summary><b>${esc(q[0])}</b></summary><p>${esc(q[1])}</p></details>`).join('')}`;
+    W('gb-links').innerHTML=`<h2>Links</h2><ul>${b.links.map(l=>`<li><a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a></li>`).join('')}</ul><p class="meta">Todo o crédito pela build é de ${esc(b.author)}. Esta página é uma tradução e explicação para estudo.</p>`;
+    go(b,sk);queueGlide&&queueGlide();
+   }).catch(()=>{w.innerHTML='<div class="callout"><p>Não deu para carregar a build. Confira a conexão e recarregue a página.</p></div>'})};
+  document.addEventListener('click',e=>{const b=GBB;if(!b||!e.target.closest('[data-view="gb"]'))return;
+   const gg=e.target.closest('[data-gbgo]');if(gg){go(b,gg.dataset.gbgo);return}
+   const t=e.target.closest('[data-gtab]');if(t){go(b,t.dataset.gtab);return}
+   const s=e.target.closest('[data-gsub]');if(s){const p=s.closest('.vp');p.querySelectorAll('[data-gsub]').forEach(x=>x.setAttribute('aria-selected',x===s));p.querySelectorAll('[data-gpane]').forEach(x=>x.hidden=x.dataset.gpane!==s.dataset.gsub);if(s.dataset.gsub==='2')tree(b,b.fases.find(f=>'gp-'+f.id===p.id));return}
+   const c=e.target.closest('[data-gbcp]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gbcp).then(()=>{c.textContent='Copiado!';setTimeout(()=>c.textContent='Copiar',1500)},()=>{});return}
+   const n=e.target.closest('[data-gnn]');if(n){const p=n.closest('.vp'),f=b.fases.find(x=>'gp-'+x.id===p.id);tree(b,f);
+    loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const hit=ids.map(i=>M&&M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
+     setTimeout(()=>{if(hit&&box._fly){box.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>box._fly(hit[0]),RM?0:350)}},80)})}});
  }
  {const r=$('#homeb');let d=null,moved=0;
   r.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;d={x:e.clientX,s:r.scrollLeft};moved=0});
@@ -4286,7 +4348,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*300,behavior:RM?'auto':'smooth'});e.preventDefault()}});
 }
  // ---------- menu lateral, jogos e meta builds
- {const side=$('#side'),ov=$('#sideov'),ob=$('#sideopen'),mq=matchMedia('(min-width:1100px)');
+ {const side=$('#side'),ov=$('#sideov'),ob=$('#sideopen'),mq=matchMedia('(min-width:999999px)');
   const setSide=on=>{side.classList.toggle('open',on);ov.hidden=!on;ob.setAttribute('aria-expanded',String(on));document.body.classList.toggle('sidelock',on&&!mq.matches);if(on&&!mq.matches)$('#sidex').focus()};
   ob.addEventListener('click',()=>setSide(!side.classList.contains('open')));$('#sidex').addEventListener('click',()=>{setSide(false);ob.focus()});ov.addEventListener('click',()=>setSide(false));
   addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')&&!mq.matches){setSide(false);ob.focus()}});
