@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261221161323';window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261221162257';window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}</style>
 <title>Grimório · builds e manuais em português</title>
 <meta name="claude:search" content="Material de estudo pessoal, sem fins lucrativos, em português sobre uma build de Path of Exile 2: Cyclone e Charged Slash com Duelist Master at Arms, do leveling ao endgame. Traz abas por fase com equipamento, skill gems, supports e passive tree desenhada com zoom, combo animado, ícones de gems e itens, checklist de quest rewards e um glossário com explicações dos termos do jogo. Visual escuro de jogo de fantasia, como um guia de build ou wiki de ARPG.">
@@ -4540,7 +4540,7 @@ document.getElementById('fanok').onclick=close;document.getElementById('fanx').o
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});let acc=false;try{acc=localStorage.getItem('cd-has-acc')==='1'||!!JSON.parse(localStorage.getItem('poe2-xauth')||'null')}catch(e){}if(!acc)__fanOpen()})();</script>
 <script>/* =================== contas (Supabase) =================== */
 /* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave "anon/publishable" é pública por natureza: pode ficar no site. */
-window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1a2-b3c4-d5e6.n7.xano.io/api:AbCdEfGh */
+window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base: URL do grupo de API do Xano, ex.: https://x1a2-b3c4-d5e6.n7.xano.io/api:AbCdEfGh */
 (()=>{const C=window.POE2_XANO,ON=!!C.base,$=s=>document.querySelector(s),m=$('#acm');
  const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
  const SKIP=new Set(['cd-last','cd-fan-ok']);
@@ -4569,12 +4569,12 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
  const status=t=>{const e=$('#acsync');if(e)e.textContent=t};
  const push=async()=>{if(!ses||busy)return;busy=true;clearTimeout(tmr);try{const j=await api('/progress/me',{method:'POST',auth:1,body:{data:snap()}});const at=(j&&j.updated_at)||Date.now();
    sync={uid:ses.user.id,at,dirty:false};LS.set('poe2-sync',sync);status('Progresso salvo na conta às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'.')}
-  catch(e){status('Não consegui salvar agora. Tento de novo na próxima mudança.')}finally{busy=false}};
+  catch(e){status(e&&e.st===404?'Conta ativa. Por enquanto o progresso fica salvo neste aparelho.':'Não consegui salvar agora. Tento de novo na próxima mudança.')}finally{busy=false}};
  const apply=d=>{LS.set('poe2-touched',null);keys().forEach(k=>localStorage.removeItem(k));Object.entries(d||{}).forEach(([k,v])=>{if(/^cd-/.test(k)&&!SKIP.has(k))LS.set(k,v)})};
  const reloadOnce=()=>{try{if(sessionStorage.getItem('poe2-rl')==='1'){sessionStorage.removeItem('poe2-rl');return}sessionStorage.setItem('poe2-rl','1')}catch(e){}location.reload()};
  let remote=null;
  const pull=async(fromLogin)=>{if(!ses)return;status('Conferindo o progresso da conta…');let r;
-  try{r=await api('/progress/me',{auth:1})}catch(e){status('Não consegui ler a conta agora. Seu progresso continua salvo neste aparelho.');return}
+  try{r=await api('/progress/me',{auth:1})}catch(e){status(e&&e.st===404?'Conta ativa. Por enquanto o progresso fica salvo neste aparelho.':'Não consegui ler a conta agora. Seu progresso continua salvo neste aparelho.');return}
   if(r&&!r.data)r=null;remote=r;const same=sync.uid===ses.user.id;
   if(!r){await push();return}
   if(same&&!sync.dirty){if(r.updated_at!==sync.at){apply(r.data);sync={uid:ses.user.id,at:r.updated_at,dirty:false};LS.set('poe2-sync',sync);reloadOnce()}else status('Tudo em dia com a conta.');return}
@@ -4601,7 +4601,7 @@ window.POE2_XANO={base:''};/* base: URL do grupo de API do Xano, ex.: https://x1
   if(pw.length<8){say('A senha precisa ter pelo menos 8 caracteres.','bad');$('#acp').focus();return}
   if(mode==='up'&&pw!==$('#acp2').value){say('As duas senhas não são iguais.','bad');$('#acp2').focus();return}
   const go=$('#acgo');go.disabled=true;say('Aguarde…');
-  try{const j=await api(mode==='up'?'/auth/signup':'/auth/login',{method:'POST',body:{email:em,password:pw}});if(!j||!j.authToken)throw{st:500,j};
+  try{const j=await api(mode==='up'?'/auth/signup':'/auth/login',{method:'POST',body:mode==='up'?{name:em.split('@')[0],email:em,password:pw}:{email:em,password:pw}});if(!j||!j.authToken)throw{st:500,j};
    await keep(j.authToken);$('#acp').value='';$('#acp2').value='';ui();say('');if(mode==='up')status('Conta criada! Seu progresso será salvo na conta.');await pull(true)}
   catch(x){say(errMsg(x.j,x.st),'bad')}finally{go.disabled=false}});
  $('#acnow').addEventListener('click',()=>{if($('#acpick').hidden)push()});
