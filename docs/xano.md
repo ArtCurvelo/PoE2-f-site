@@ -1,6 +1,7 @@
 # Ligando as contas e o painel de ADM no Xano
 
 > **Status (21/12/2026):** já está tudo criado no workspace "Grimório" (tabelas `user`, `progress`, `build_request` e os endpoints abaixo, no API Group "Authentication"). O site já usa a URL base desse grupo. Este arquivo fica como referência.
+> **Grimório Planner (21/12/2026):** tabela `user_build` (id 922864) e os endpoints `GET/POST planner/builds` e `PUT/DELETE planner/builds/{user_build_id}` (só o dono vê, edita e apaga; até 50 builds por conta). Scripts em `docs/xano-scripts/ub*.xs`.
 > Detalhes: o campo de papel ficou como `Role` (R maiúsculo); o login dura 30 dias; `progress/me` (POST) substitui o progresso inteiro.
 
 O site já tem o código pronto. Falta criar o "back-end" no Xano e colar uma URL no site.
