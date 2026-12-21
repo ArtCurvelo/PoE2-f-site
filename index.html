@@ -979,10 +979,68 @@ body:not([data-view="build"]) #notice{display:none}
 .acbtn{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--p2);color:var(--ink);cursor:pointer;white-space:nowrap}.acbtn.on{border-color:var(--gold);color:var(--gold)}
 #acm{overflow-y:auto;align-items:start}.acb{max-width:420px;margin:auto 0}.acb [hidden]{display:none!important}.acb form{display:grid;gap:12px}.actab{display:flex;gap:6px;margin-bottom:12px}.actab button{flex:1;font:inherit;font-weight:600;min-height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}.actab button[aria-selected="true"]{background:var(--p2);color:var(--ink);border-color:var(--gold)}
 .acb .reqact{margin:10px 0}.acb .reqact .btn{width:auto;flex:1}.acb .meta.bad{color:#ef8a8a}.acb .meta.good{color:#8fd19e}
+/* ===== barra de jogos + menu lateral ===== */
+nav.topbar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:6px 12px;position:sticky;top:0;z-index:40}
+.brand{flex:none;font-family:Cinzel,serif;font-weight:700;font-size:17px;color:var(--ink)!important;text-decoration:none;padding:8px 6px!important;letter-spacing:.02em}
+.brand:hover{background:none!important}
+.sidebtn{flex:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--p2);color:var(--ink);font-size:20px;cursor:pointer;display:none}
+.games{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}.games::-webkit-scrollbar{display:none}
+nav.topbar a.game{flex:none;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--mute);font-size:13.5px;font-weight:600;white-space:nowrap}
+nav.topbar a.game.on{border-color:var(--gold);color:var(--ink);background:rgba(232,195,124,.10)}
+nav.topbar a.game.soon{opacity:.62}nav.topbar a.game.soon.on{opacity:1}nav.topbar a.game em{font-style:normal;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;background:var(--p3);color:var(--mute)}
+nav.topbar a.game::after{display:none}
+.gemb{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;font:800 12px/1 Inter,sans-serif;letter-spacing:.02em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.gemb.poe2{background:linear-gradient(135deg,#d8a454,#7a3b1c)}.gemb.poe1{background:linear-gradient(135deg,#a98a5a,#3d2e1f)}.gemb.d4{background:linear-gradient(135deg,#c2322b,#3a0b0b)}.gemb.d3{background:linear-gradient(135deg,#d0662a,#4a1708)}.gemb.d2{background:linear-gradient(135deg,#8e8e8e,#2c2c2c)}
+h1 .gemb{width:44px;height:44px;font-size:16px;vertical-align:middle;margin-right:6px}
+nav.topbar .modes{flex:none;padding:0;gap:8px}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start}
+.content{min-width:0}
+.side{position:sticky;top:var(--navh,56px);height:calc(100vh - var(--navh,56px));overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line);background:rgba(12,10,16,.6);padding:12px 10px 24px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
+.sidehd{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;border-bottom:1px solid var(--line)}.sidehd b{font-size:15px}
+.sidex{display:none;margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
+.side .navr,.side .scroll,#sideman{display:flex;flex-direction:column;gap:2px}
+.side .scroll[hidden]{display:none}
+.side a{display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-size:14px;padding:9px 10px;border-radius:8px;position:relative}
+.side a[hidden]{display:none}
+.side a:hover{color:var(--ink);background:var(--p2)}
+.side .nb{font-weight:600;color:var(--ink);font-size:14.5px}.side .nb span{width:20px;text-align:center;color:var(--gold)}
+.side a.cur{background:rgba(232,195,124,.14);color:#ffe9b5}
+.side .scroll a.on{color:var(--ink);background:var(--p3)}.side .scroll a.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--gold)}
+.side .scroll a{font-size:13.5px;padding:7px 10px 7px 14px}
+.sidet{margin:4px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sidegrp{border-top:1px solid var(--line);padding-top:6px}.sidegrp summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 10px;list-style:none}.sidegrp summary::-webkit-details-marker{display:none}.sidegrp summary::after{content:' ▾'}
+#sideman a{font-size:13.5px;padding:7px 10px}#sideman a span{width:20px;text-align:center}
+.sidepref{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sidepref .seg{margin:0 6px}.sidepref .begsw{margin:0 8px}
+.sideov{position:fixed;inset:0;z-index:44;background:rgba(5,4,8,.6)}.sideov[hidden]{display:none}
+.empty-meta{margin-top:16px;padding:18px;border:1px dashed var(--line);border-radius:14px}.empty-meta[hidden]{display:none}
+@media(max-width:1099px){
+ .shell{display:block}.sidebtn{display:inline-grid;place-items:center}.sidex{display:inline-grid;place-items:center}
+ .side{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(300px,86vw);z-index:45;background:var(--p1);transform:translateX(-102%);transition:transform .22s ease;visibility:hidden;box-shadow:8px 0 40px rgba(0,0,0,.5)}
+ .side.open{transform:none;visibility:visible}
+ body.sidelock{overflow:hidden}
+}
+@media(max-width:700px){nav.topbar{flex-wrap:wrap;padding:6px 8px;gap:6px}.brand{font-size:15px}.games{order:3;flex-basis:100%}nav.topbar .modes{margin-left:auto}nav.topbar a.game .gname{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+.side details.sidegrp{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:6px 0 0;margin:0;box-shadow:none}
+@media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<nav class="toc topbar" aria-label="Principal"><button type="button" class="sidebtn" id="sideopen" aria-controls="side" aria-expanded="false" aria-label="Abrir menu"><span aria-hidden="true">☰</span></button><a class="brand" href="#/">Estudo de Builds</a><div class="games" aria-label="Jogos"><a class="game" href="#/" data-game="poe2" aria-current="true"><span class="gemb poe2" aria-hidden="true">P2</span><span class="gname">Path of Exile 2</span></a><a class="game soon" href="#/jogo/poe1" data-game="poe1"><span class="gemb poe1" aria-hidden="true">P1</span><span class="gname">Path of Exile</span><em>em breve</em></a><a class="game soon" href="#/jogo/d4" data-game="d4"><span class="gemb d4" aria-hidden="true">D4</span><span class="gname">Diablo IV</span><em>em breve</em></a><a class="game soon" href="#/jogo/d3" data-game="d3"><span class="gemb d3" aria-hidden="true">D3</span><span class="gname">Diablo III</span><em>em breve</em></a><a class="game soon" href="#/jogo/d2" data-game="d2"><span class="gemb d2" aria-hidden="true">D2</span><span class="gname">Diablo II</span><em>em breve</em></a></div><div class="modes"><button type="button" class="gsbtn" id="gsopen" aria-label="Buscar no guia (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>/</kbd></button><button type="button" class="acbtn" id="acopen" aria-haspopup="dialog">Entrar</button></div></nav>
+<div class="sideov" id="sideov" hidden></div>
+<div class="shell">
+<aside class="side" id="side" aria-label="Menu do jogo">
+ <div class="sidehd"><span class="gemb poe2" aria-hidden="true">P2</span><b>Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
+ <div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a></div>
+ <div class="scroll"><p class="sidet">Nesta página</p>
+  <a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#console" data-v="ini">Console</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
+ </div>
+ <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
+ <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div>
+</aside>
+<div class="content">
+
 
 <div class="notice" role="note" id="notice">
   <span>Fan site sem fins lucrativos. Build baseada no guia de Ronarray.</span>
@@ -1040,13 +1098,22 @@ body:not([data-view="build"]) #notice{display:none}
   </div>
 </header>
 
-<nav class="toc" aria-label="Seções"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds">Builds</a><a href="#/iniciante" class="nb" data-r="ini">Iniciante</a><a href="#/manuais" class="nb" data-r="man">Manuais</a></div>  <div class="modes"><button type="button" class="gsbtn" id="gsopen" aria-label="Buscar no guia (atalho: /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar</span><kbd>/</kbd></button><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label><button type="button" class="acbtn" id="acopen" aria-haspopup="dialog">Entrar</button></div>
-<div class="scroll">
-  <a href="#comecar" data-v="build">Comece aqui</a><a href="#eu" data-v="build">Meu personagem</a><a href="#visao" data-v="build">Visão geral</a><a href="#variantes" data-v="build">Variantes</a><a href="#jogar" data-v="build">Como jogar</a><a href="#skills" data-v="build">Skills</a><a href="#itens" data-v="build">Itens</a><a href="#qa" data-v="build">Q&amp;A</a><a href="#ferramentas" data-v="build">PoB e links</a><a href="#changelog" data-v="build">Changelog</a><a href="#conceitos" data-v="ini">Conceitos</a><a href="#console" data-v="ini">Console</a><a href="#glossario" data-v="ini">Glossário e quiz</a><a href="#spirit" data-v="m-spirit">Spirit</a><a href="#passo" data-v="m-campanha">Passo a passo</a><a href="#quests" data-v="m-campanha">Recompensas por ato</a><a href="#vendor" data-v="m-vendor">Como funcionam</a><a href="#vregex" data-v="m-vendor">Busca com regex</a><a href="#vgold" data-v="m-vendor">Gold e respec</a><a href="#loot" data-v="m-loot">Loot filter</a><a href="#lfnivel" data-v="m-loot">Por nível</a><a href="#qrw" data-v="m-quests">Recompensas</a><a href="#cfsim" data-v="m-currency">Simulador</a><a href="#cflist" data-v="m-currency">Cada orb</a><a href="#rescalc" data-v="m-res">Calculadora</a><a href="#eg" data-v="m-endgame">Endgame</a><a href="#skdb" data-v="m-skills">Buscar skill</a><a href="#sktags" data-v="m-skills">Tags</a><a href="#spdb" data-v="m-supports">Buscar support</a><a href="#pabase" data-v="m-passivas">Como funciona</a><a href="#paasc" data-v="m-passivas">Ascendancies</a><a href="#paks" data-v="m-passivas">Keystones</a><a href="#pant" data-v="m-passivas">Notables</a><a href="#sphow" data-v="m-supports">Como escolher</a><a href="#ptcalc" data-v="m-pontos">Pontos e livros</a><a href="#bossg" data-v="m-chefes">Chefes</a><a href="#fxdb" data-v="m-efeitos">Efeitos</a><a href="#trbuy" data-v="m-trade">Comprar</a><a href="#trsell" data-v="m-trade">Vender</a><a href="#trex" data-v="m-trade">Currency Exchange</a>
-</div>
-</nav>
+
 
 <main>
+<section class="band hub" id="meta" data-view="meta">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>Meta builds</b></nav>
+    <h1 class="hh">Meta builds</h1>
+    <p class="lede">As builds mais fortes e mais jogadas da liga atual, traduzidas e explicadas passo a passo.</p>
+    <div class="callout"><p><b>O que é “meta”?</b> São as builds que a maioria dos jogadores fortes está usando agora, porque estão matando rápido e com segurança. O meta muda a cada liga e a cada patch de balanceamento.</p></div>
+    <div class="bgrid" id="metag"></div>
+    <div class="empty-meta" id="metae"><p><b>Ainda não há meta builds traduzidas.</b> A primeira build do site, a Cyclone Duelist, é uma <i>league starter</i>: feita para começar a liga do zero, com pouco equipamento.</p><p><a class="btn" href="#/builds">Ver todas as builds</a> <a class="btn" href="#pedido">Pedir uma build do meta</a></p></div>
+  </div>
+</section>
+<section class="band hub" id="jogo" data-view="jogo">
+  <div class="wrap" id="jogow"></div>
+</section>
 <section class="band hub" id="builds" data-view="builds">
   <div class="wrap">
     <nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>Builds</b></nav>
@@ -2134,6 +2201,7 @@ body:not([data-view="build"]) #notice{display:none}
     <p><a href="https://mobalytics.gg/poe-2/builds/cyclone-duelist-build-leveling-starter">Abrir o guia original</a> · <button type="button" class="linkb" onclick="__fanOpen()">Sobre este site</button></p>
   </div>
 </footer>
+</div></div>
 
 <div id="tip" role="tooltip"></div>
 
@@ -3412,7 +3480,7 @@ var MANS=[
  V.forEach(v=>IDX.push({g:'Fases da build',n:v.tab+' · '+v.main,d:v.intro,sym:'⚔',go:()=>{const a=document.createElement('a');a.dataset.go=v.id;a.href='#'+v.id;document.body.append(a);a.click();a.remove();$('#variantes').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  CAMPD.forEach(c=>IDX.push({g:'Campanha',n:c.n,d:(c.a<7?'Act '+c.a:'Endgame')+' · '+c.ar+' · '+c.r,sym:'⚑',go:()=>{setWk(c.a);$('#quests').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
  Object.entries(G).forEach(([k,v])=>IDX.push({g:'Glossário',n:k.replace(/\b\w/g,m=>m.toUpperCase()),d:v[0]+' · '+v[1],sym:'≡',ic:GM.idx[gnorm(k)]!=null?k:null,go:()=>{const q=$('#gq');q.value=k;q.dispatchEvent(new Event('input'));$('#glossario').scrollIntoView({behavior:RM?'auto':'smooth'})}}));
- $$('nav.toc .scroll a').forEach(a=>IDX.push({g:'Seções',n:a.textContent,d:'Ir para a seção',sym:'§',go:()=>{location.hash=a.getAttribute('href')}}));
+ $$('#side .scroll a').forEach(a=>IDX.push({g:'Seções',n:a.textContent,d:'Ir para a seção',sym:'§',go:()=>{location.hash=a.getAttribute('href')}}));
  [['Início','#/','Builds, Área do Iniciante e Manuais','⌂','inicio home pagina inicial'],['Cyclone Duelist','#/build/cyclone-duelist','Página da build: fases, árvore, skills, itens','⚔','build duelist cyclone charged slash'],['Área do Iniciante','#/iniciante','Conceitos, controles e glossário com quiz','🎓','iniciante comecar novato basico conceitos controle'],['Manuais','#/manuais','Todos os manuais, com busca','📚','manual manuais guia sistema']].forEach(([n,h,d,sym,kw])=>IDX.push({g:'Páginas',n,d,sym,kw,go:()=>{location.hash=h}}));
  MANS.filter(m=>!m.soon).forEach(m=>IDX.push({g:'Manuais',n:'Manual: '+m.t,d:m.d,sym:m.sym,kw:m.kw,go:()=>{location.hash='#/m/'+m.id}}));
  IDX.forEach(x=>{x.k=norm(x.n);x.kd=norm(x.d);x.kw=norm(x.kw||'')});
@@ -4021,7 +4089,7 @@ var gq=0;function queueGlide(){if(gq)return;gq=requestAnimationFrame(()=>{gq=0;$
 new MutationObserver(ms=>{if(ms.some(m=>m.type==='attributes'))queueGlide()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['aria-selected','aria-pressed','hidden']});
 addEventListener('resize',queueGlide);document.fonts&&document.fonts.ready.then(queueGlide);queueGlide();setTimeout(queueGlide,400);
 /* scrollspy */
-const navA=$$('nav.toc a[href^="#"]:not([href^="#/"])');const secs=navA.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+const navA=$$('#side .scroll a');const secs=navA.map(a=>$(a.getAttribute('href'))).filter(Boolean);
 const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=navA.find(a=>a.classList.contains('on'));const sc=on&&on.parentElement;if(sc&&sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2,behavior:RM?'auto':'smooth'})}})},{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>spy.observe(s));
 /* reveal */
@@ -4029,8 +4097,8 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
  $$('section.band h2, section.band .card, section.band .concept, .road, .srcs, .camp-h').forEach(el=>{if(el.closest('.vp'))return;el.classList.add('rv');io.observe(el)})}
 /* =================== rotas: Início, build, Iniciante, Manuais =================== */
 {
- const R={'/':'home','/builds':'builds','/build/cyclone-duelist':'build','/iniciante':'ini','/manuais':'man'};MANS.forEach(m=>{if(m.v&&!m.soon)R['/m/'+m.id]=m.v});
- const TT={home:'Início',builds:'Builds',build:'Cyclone Duelist',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
+ const R={'/':'home','/builds':'builds','/meta':'meta','/build/cyclone-duelist':'build','/iniciante':'ini','/manuais':'man'};MANS.forEach(m=>{if(m.v&&!m.soon)R['/m/'+m.id]=m.v});
+ const TT={home:'Início',builds:'Builds',meta:'Meta builds',jogo:'Jogo',build:'Cyclone Duelist',ini:'Área do Iniciante',man:'Manuais'};FARM.forEach(f=>R['/item/'+f.id]='itemp');TT.itemp='Item';
  const fdone=store.get('cd-farm',{});
  const drawFarm=id=>{const f=FARM.find(x=>x.id===id);if(!f)return;TT.itemp=f.n;const d=fdone[f.id]||[];
   $('#itpg').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><a href="#/build/cyclone-duelist">Cyclone Duelist</a><span aria-hidden="true">›</span><a href="#itens">Itens</a><span aria-hidden="true">›</span><b>${esc(f.n)}</b></nav>
@@ -4045,16 +4113,16 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   $('#itpg .fsteps').addEventListener('change',e=>{const c=e.target.closest('[data-fs]');if(!c)return;const i=+c.dataset.fs;let L=fdone[f.id]||[];L=c.checked?[...new Set([...L,i])]:L.filter(x=>x!==i);fdone[f.id]=L;store.set('cd-farm',fdone);c.closest('li').classList.toggle('done',c.checked);$('#fsp').textContent=`${L.length} de ${f.steps.length} passos feitos`})};MANS.forEach(m=>{if(m.v)TT[m.v]='Manual: '+m.t});
  const views=$$('[data-view]');let cur=null;
  const showView=(v,top)=>{if(v!==cur){cur=v;views.forEach(el=>el.classList.toggle('voff',el.dataset.view!==v));document.body.dataset.view=v;
-   $$('nav.toc a[data-v]').forEach(a=>a.hidden=!a.dataset.v.split(' ').includes(v));
-   $$('nav.toc a[data-r]').forEach(a=>{const on=a.dataset.r===v||(a.dataset.r==='man'&&/^m-/.test(v))||(a.dataset.r==='builds'&&(v==='build'||v==='itemp'));a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-   $('nav.toc .scroll').hidden=!$$('nav.toc a[data-v]').some(a=>!a.hidden);
-   document.title=(TT[v]||'Estudo')+' · Estudo PoE2';drawHubs();queueGlide();dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
+   $$('#side a[data-v]').forEach(a=>a.hidden=!a.dataset.v.split(' ').includes(v));
+   $$('#side a[data-r]').forEach(a=>{const on=a.dataset.r===v||(a.dataset.r==='man'&&/^m-/.test(v))||(a.dataset.r==='builds'&&(v==='build'||v==='itemp'));a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+   $('#side .scroll').hidden=!$$('#side a[data-v]').some(a=>!a.hidden);$$('#sideman a').forEach(a=>{const on=a.dataset.mv===v;a.classList.toggle('cur',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+   document.title=(TT[v]||'Estudo')+' · Estudo de Builds';drawHubs();queueGlide();dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
   if(top)scrollTo(0,0)};
  const RO={};Object.entries(R).forEach(([k,v])=>{if(!RO[v])RO[v]='#'+k});
  window.__showFor=el=>{const w=el&&el.closest&&el.closest('[data-view]');if(w&&w.classList.contains('voff')){const v=w.dataset.view;showView(v);if(RO[v])history.pushState(null,'',(el.id?'#'+el.id:RO[v]))}};
  const _siv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(...a){__showFor(this);return _siv.apply(this,a)};
  const route=()=>{const h=decodeURIComponent(location.hash||'');
-  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
+  if(!h||h==='#'||h.startsWith('#/')){const p=(h.slice(1)||'/').replace(/(.)\/$/,'$1');if(window.__drawJogo)window.__drawJogo(p.startsWith('/jogo/')?p.slice(6):'');if(p.startsWith('/jogo/')){showView('jogo',true);return}if(p.startsWith('/item/')){drawFarm(p.slice(6));if(R[p])document.title=TT.itemp+' · Estudo PoE2'}showView(R[p]||'home',true);return}
   const id=h.slice(1);if(V.some(x=>x.id===id)){showView('build');requestAnimationFrame(()=>$('#variantes').scrollIntoView());return}
   const el=document.getElementById(id);if(!el){showView('home',true);return}
   const w=el.closest('[data-view]');showView(w?w.dataset.view:'build');requestAnimationFrame(()=>el.scrollIntoView())};
@@ -4073,6 +4141,20 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   if(cur==='ini')$('#inim').innerHTML=MANS.filter(m=>m.ini).map(mcard).join('');
   if(cur==='man')drawMan()};
  const BLDS=[{id:'cyclone-duelist',cls:'Duelist',asc:'Master at Arms'}],BCLS=['Duelist','Warrior','Monk','Mercenary','Ranger','Huntress','Witch','Sorceress','Druid','Shadow'];let bF='all';
+ // ---------- menu lateral, jogos e meta builds
+ {const side=$('#side'),ov=$('#sideov'),ob=$('#sideopen'),mq=matchMedia('(min-width:1100px)');
+  const setSide=on=>{side.classList.toggle('open',on);ov.hidden=!on;ob.setAttribute('aria-expanded',String(on));document.body.classList.toggle('sidelock',on&&!mq.matches);if(on&&!mq.matches)$('#sidex').focus()};
+  ob.addEventListener('click',()=>setSide(!side.classList.contains('open')));$('#sidex').addEventListener('click',()=>{setSide(false);ob.focus()});ov.addEventListener('click',()=>setSide(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')&&!mq.matches){setSide(false);ob.focus()}});
+  side.addEventListener('click',e=>{if(e.target.closest('a[href]')&&!mq.matches)setSide(false)});
+  addEventListener('hashchange',()=>{if(!mq.matches)setSide(false)});
+  $('#sideman').innerHTML=MANS.filter(m=>!m.soon).map(m=>`<a href="#/m/${m.id}" data-mv="${m.v}"><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</a>`).join('');
+  const GAMES={poe1:['P1','Path of Exile','O primeiro Path of Exile, com Atlas, ligas e árvore de passivas gigante.'],d4:['D4','Diablo IV','Temporadas, Paragon Board e equipamentos com Aspects.'],d3:['D3','Diablo III','Sets de classe, Greater Rifts e Paragon.'],d2:['D2','Diablo II','Diablo II: Resurrected, com runewords, ladder e builds clássicas.']};
+  window.__drawJogo=g=>{const x=GAMES[g];$$('.topbar .game').forEach(a=>{const on=a.dataset.game===g||(!x&&a.dataset.game==='poe2');a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+   if(!x){$('#jogow').innerHTML='';return}
+   $('#jogow').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>${esc(x[1])}</b></nav><h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(x[1])}</h1><p class="lede">${esc(x[2])}</p><div class="callout"><p><b>Em breve.</b> Este jogo ainda não tem builds nem manuais traduzidos aqui. Por enquanto, o site cobre o <a href="#/">Path of Exile 2</a>.</p></div><p>Quer uma build de ${esc(x[1])} traduzida? Mande o link no pedido de build e diga qual é o jogo.</p><p><a class="btn" href="#pedido">Pedir uma build</a></p>`};
+  const metaB=BLDS.filter(b=>b.meta);$('#metae').hidden=metaB.length>0;
+ }
  document.addEventListener('click',e=>{const b=e.target.closest('[data-bldf]');if(b){bF=b.dataset.bldf;drawHubs()}});
  const nz=x=>(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const drawMan=()=>{const q=nz($('#manq').value.trim()),tk=q.split(/\s+/).filter(t=>t.length>1);
