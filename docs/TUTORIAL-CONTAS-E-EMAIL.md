@@ -142,7 +142,7 @@ Se isso estiver errado, o link do e-mail de confirmação leva para o lugar erra
 3. **Reset password** (ou **Reset Password**):
    - **Subject**: `Trocar a senha no Nome do Site`
    - **Body**: cole o conteúdo de **`docs/email-senha.html`**.
-4. Nos dois textos, troque "Estudo PoE2" pelo nome oficial.
+4. Os dois textos já usam o nome do site, Grimório. Se um dia mudar o nome, troque nos dois.
 5. **Não mexa** em `{{ .ConfirmationURL }}`: é ele que vira o link do botão.
 6. **Save** em cada um.
 

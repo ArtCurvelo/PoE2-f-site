@@ -1,4 +1,4 @@
--- Estudo PoE2: tabelas das contas e dos pedidos de build.
+-- Grimório: tabelas das contas e dos pedidos de build.
 -- Cole tudo no Supabase em SQL Editor → New query → Run. Pode rodar de novo sem problema.
 
 -- 1) Progresso de cada conta (uma linha por pessoa)
