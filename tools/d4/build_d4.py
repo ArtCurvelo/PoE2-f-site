@@ -22,7 +22,7 @@ for bid,b in B.items():
     else: cand=[p for p in P if re.search('Leveling',p['name'])] 
     pr=(cand or P)[0]
     bar=[];seen=set()
-    for x in pr['bar']:
+    for x in (b.get('bar') or pr['bar']):
         n=sname(x)
         if not n or n in seen: continue
         seen.add(n);bar.append({'n':n,'p':b['skills'].get(n,'')})

@@ -96,7 +96,7 @@ B['d4-shield-charge-paladin'] = dict(slug='shield-charge-paladin-guide', cls='Pa
  fortes=['Rápida', 'Muito boa em tudo', 'Estilo parecido com o Whirlwind'],
  atencao=['Depende muito de itens', 'Problemas de hitbox (às vezes não acerta)', 'Usa vários botões'],
  dif='Médio',
- comecar=['Chegue ao level 70 e libere o Torment 1.', 'Não existe guia de leveling específico do Paladino no Maxroll ainda: suba com qualquer skill forte e faça o respec no 70.'],
+ comecar=['Chegue ao level 70 e libere o Torment 1.', 'Para chegar ao 70, use a build de leveling de Blessed Hammer (link acima) e faça o respec para Shield Charge no 70.'],
  jogar=['Shield Charge é o seu dano principal: posicione-se para acertar o máximo de inimigos e ativar "Hit Count As Blocking".', 'Use Clash pelo menos uma vez a cada 6 segundos para manter o buff Crusader\'s March (chance de Retribution, Thorns e bloqueio).', 'Fortress deixa você imune por 3 segundos e dá um grande bônus de dano.', 'Condemn junta inimigos e aplica Vulnerable e Weaken.', 'Aegis aumenta defesa, Thorns e chance de Retribution.', 'Defiance Aura recupera vida e gera Resolve.'],
  skills={'Shield Charge':'Skill principal: investida com escudo.','Fortress':'Imunidade por 3 s e bônus de dano.','Defiance Aura':'Aura de cura e Resolve.','Fanaticism Aura':'Aura de velocidade de ataque.','Holy Light Aura':'Aura de suporte.','Aegis':'Defesa, Thorns e chance de Retribution.'},
  uni={'Mantle of the Grey':'Único central da build (veja os detalhes no guia).','Herald of Zakarum':'Escudo único que aumenta o dano com bloqueio.','Fists of Fate':'Luva com dano variável muito alto.','Tibault\'s Will':'Calça com dano e recurso.','Razorplate':'Peitoral que aumenta muito os Thorns.'},
@@ -218,3 +218,20 @@ B['d4-crushing-hand-spiritborn-leveling'] = dict(slug='crushing-hand-spiritborn-
  asp={'Aspect of Interdiction':'Aspect útil.','Aspect of Redirected Force':'Crítico e dano.','Conceited Aspect':'Dano com Barrier.','Aspect of Adaptability':'Aspect útil.','Aspect of Disobedience':'Armadura ao causar dano.'},
  runas='Ritual: Poc, Cir, Moni · Invocation: Que, Kry, Tzic',
  dicas=['Melhore a arma antes de tudo.'])
+
+B['d4-blessed-hammer-paladin-leveling'] = dict(slug='blessed-hammer-paladin-leveling-guide', cls='Paladin', tipo='leveling', par='d4-shield-charge-paladin',
+ tp='Blessed Hammer (leveling) · Paladino', t='Blessed Hammer Paladin Leveling', sk='Blessed Hammer',
+ bar=['Advance','Blessed Hammer','Fanaticism Aura','Defiance Aura','Condemn','Falling Star'],
+ d='O clássico "Hammerdin": martelos que giram em volta de você do 1 ao 70. Guia de AoinoMiku (Maxroll).',
+ resumo='Build de leveling do Paladino inspirada no famoso "Hammerdin" do Diablo 2. Com Disciple\'s Halo, o Blessed Hammer não só gira em espiral: ele acompanha o personagem, e você vira um redemoinho de martelos. É muito rápida, mantém o recurso com facilidade e passa sem dor para a build de endgame. Nesta season, tanto o Maxroll quanto o d4builds recomendam ela para subir o Paladino (não existe leveling de Blessed Shield atualizado).',
+ fortes=['Muito rápida', 'Recurso fácil de manter', 'Transição fácil para o endgame'],
+ atencao=['Precisa acertar o tempo dos cooldowns', 'Luta de perto', 'Precisa estar sempre lutando para manter a forma de Arbiter'],
+ dif='Fácil',
+ fases=[['Começo','Advance e Blessed Hammer','Advance é o ataque básico: gera recurso, dá mobilidade e acúmulos de Resolve (defesa). Blessed Hammer é a skill principal: use sem parar. Com Disciple\'s Halo, os martelos giram em volta de você e a skill vira uma skill de Disciple.'],['Auras','Fanaticism e Defiance','Fanaticism Aura dá velocidade de ataque e chance de crítico. Defiance Aura dá Unstoppable, vida máxima, cura, armadura e resistências. As auras têm efeito passivo o tempo todo e um efeito ativo.'],['Disciple','Falling Star e Condemn','Essas duas skills não são usadas pelo dano: servem para ativar o Disciple Oath e manter a forma Arbiter of Justice ativa o máximo possível. Tempere Arbiter Duration nos itens.'],['Oath','Arbiter of Justice','A forma Arbiter dá velocidade de movimento, aplica Vulnerable e +50% de dano nas skills de Disciple. Os Wing Strikes dela também dão muito dano durante o leveling.'],['Até o 70','Pontos finais','Os pontos extras vão para o Blessed Hammer e para as skills de suporte. No 70, siga para a build de endgame do Paladino.']],
+ jogar=['Use Advance para chegar nos grupos e gerar recurso.', 'Spam de Blessed Hammer: os martelos giram em volta de você.', 'Use Falling Star e Condemn no cooldown para ficar na forma Arbiter of Justice.', 'Ative as auras e mantenha a Defiance para se curar.'],
+ skills={'Advance':'Ataque básico com avanço: recurso, mobilidade e Resolve.','Blessed Hammer':'Skill principal: martelos que giram em volta de você.','Fanaticism Aura':'Velocidade de ataque e chance de crítico.','Defiance Aura':'Unstoppable, vida, cura, armadura e resistências.','Condemn':'Skill de Disciple: mantém a forma Arbiter.','Falling Star':'Skill de Disciple: salto que mantém a forma Arbiter.'},
+ uni={'Herald\'s Morningstar':'Arma única útil para o Paladino.','Herald of Zakarum':'Escudo único que aumenta o dano com bloqueio.','Argent Veil':'Único que conjura skills automaticamente.','Tibault\'s Will':'Calça com dano e recurso.'},
+ asp={'Aspect of the Arbiter\'s Zephyr':'Aspect para a forma Arbiter.','Aspect of the Disciple':'Bônus para as skills de Disciple.','Aspect of Ascension':'Aspect de Paladino.','Aspect of Holy Punishment':'Aspect de dano sagrado.','Bulwark\'s Aspect':'Aspect de defesa.'},
+ runas='Ritual: Igni, Tam, Poc · Invocation: Qua, Ceh',
+ dicas=['Melhore a arma antes de tudo: o dano dela é a base de quase todo o seu dano.'])
+B['d4-shield-charge-paladin']['par']='d4-blessed-hammer-paladin-leveling'

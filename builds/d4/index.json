@@ -102,7 +102,7 @@
 "src": "https://maxroll.gg/d4/build-guides/shield-charge-paladin-guide",
 "upd": "2026-12-11",
 "ico": "icons/d4c/paladin.webp",
-"par": ""
+"par": "d4-blessed-hammer-paladin-leveling"
 },
 {
 "id": "d4-flurry-rogue",
@@ -223,5 +223,20 @@
 "upd": "2026-12-01",
 "ico": "icons/d4c/spiritborn.webp",
 "par": "d4-crushing-hand-spiritborn"
+},
+{
+"id": "d4-blessed-hammer-paladin-leveling",
+"game": "d4",
+"t": "Blessed Hammer Paladin Leveling",
+"tp": "Blessed Hammer (leveling) · Paladino",
+"cls": "Paladin",
+"tipo": "leveling",
+"sk": "Blessed Hammer",
+"d": "O clássico \"Hammerdin\": martelos que giram em volta de você do 1 ao 70. Guia de AoinoMiku (Maxroll).",
+"author": "AoinoMiku",
+"src": "https://maxroll.gg/d4/build-guides/blessed-hammer-paladin-leveling-guide",
+"upd": "2026-11-29",
+"ico": "icons/d4c/paladin.webp",
+"par": "d4-shield-charge-paladin"
 }
 ]
