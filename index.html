@@ -1012,7 +1012,7 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 .side{position:sticky;top:var(--navh,56px);height:calc(100vh - var(--navh,56px));overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line);background:rgba(12,10,16,.6);padding:12px 10px 24px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin}
 .sidehd{display:flex;align-items:center;gap:10px;padding:4px 6px 10px;border-bottom:1px solid var(--line)}.sidehd b{font-size:15px}
 .sidex{display:none;margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
-.side .navr,.side .scroll,#sideman{display:flex;flex-direction:column;gap:2px}
+.side .navr,.side .scroll,#sideman,.sidemanl{display:flex;flex-direction:column;gap:2px}
 .side .scroll[hidden]{display:none}
 .side a{display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-size:14px;padding:9px 10px;border-radius:8px;position:relative}
 .side a[hidden]{display:none}
@@ -1023,7 +1023,7 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 .side .scroll a{font-size:13.5px;padding:7px 10px 7px 14px}
 #sideo .sidet{margin-top:14px}.sidet{margin:4px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .sidegrp{border-top:1px solid var(--line);padding-top:6px}.sidegrp summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 10px;list-style:none}.sidegrp summary::-webkit-details-marker{display:none}.sidegrp summary::after{content:' ▾'}
-#sideman a{font-size:13.5px;padding:7px 10px}#sideman a span{width:20px;text-align:center}
+#sideman a,.sidemanl a{font-size:13.5px;padding:7px 10px}#sideman a span{width:20px;text-align:center}
 .sidepref{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sidepref .seg{margin:0 6px}.sidepref .begsw{margin:0 8px}
 .sideov{position:fixed;inset:0;z-index:44;background:rgba(5,4,8,.6)}.sideov[hidden]{display:none}
 .empty-meta{margin-top:16px;padding:18px;border:1px dashed var(--line);border-radius:14px}.empty-meta[hidden]{display:none}
@@ -1060,8 +1060,10 @@ body.sidelock{overflow:hidden}
  <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a><a href="#/pedido/poe2" class="nb" data-r="pedido"><span aria-hidden="true">✉</span> Pedir uma build</a></div>
 
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
- <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label><label class="begsw"><input type="checkbox" id="ptsw">Nomes em português</label><p class="meta" style="margin:2px 0 0;font-size:12px">Skills, supports e itens com o nome do jogo em português e o inglês entre parênteses.</p></div></div>
+</div>
  <div id="sideo" hidden></div>
+ <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label><label class="begsw"><input type="checkbox" id="ptsw">Nomes em português</label><p class="meta" style="margin:2px 0 0;font-size:12px">Skills, supports e itens com o nome do jogo em português e o inglês entre parênteses.</p></div>
+
 </aside>
 <div class="content">
 
@@ -4410,44 +4412,59 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const vis=document.body.dataset.view==='jogo'||links.length;$$('#subnav a[data-v]').forEach(a=>{if(a.dataset.v!=='jogo')a.hidden=true});$('#subnav').hidden=!links.length;if(window.__setNavH)__setNavH();
    if(links.length){const L=$$('#subnav a[data-v="jogo"]');gmSpy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=L.find(a=>a.classList.contains('on'));if(on)sc.scrollTo({left:on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2,behavior:RM?'auto':'smooth'})}}),{rootMargin:'-45% 0px -50% 0px'});links.forEach(([h])=>{const el=$(h);if(el)gmSpy.observe(el)})}};
   setTimeout(()=>GMC.forEach(g=>gmLoad(g).then(D=>window.__gsAdd&&__gsAdd(D.mans.map(m=>({g:'Manuais',n:D.nome+': '+m.t,d:m.d,sym:m.sym,kw:g+' '+D.nome+' '+m.secs.map(x=>x[0]).join(' '),go:()=>{location.hash='#/jogo/'+g+'/'+m.id}})))).catch(()=>{})),1500);
-  const gmDraw=(g,mid)=>{const w=$('#jogow'),x=GAMES[g];w.innerHTML='<p class="meta">Carregando os manuais…</p>';
-   gmLoad(g).then(D=>{if(!location.hash.startsWith('#/jogo/'+g))return;
-    const crumb=a=>`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span>${a}</nav>`;
-    const card=m=>`<a class="mcard" href="#/jogo/${g}/${m.id}"><span class="mi" aria-hidden="true">${m.sym}</span><b>${esc(m.t)}</b><small>${esc(m.d)}</small><em>Abrir →</em></a>`;
-    const m=mid&&D.mans.find(z=>z.id===mid);
-    if(!m){document.title=D.nome+' · Estudo de Builds';
-     const ini=D.mans.find(z=>z.ini);
-     w.innerHTML=crumb(`<b>${esc(D.nome)}</b>`)+`<h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(D.nome)}</h1><p class="lede">${esc(D.intro)}</p><p class="meta">${esc(D.atual)}</p>
-     ${ini?`<a class="hcard ini" href="#/jogo/${g}/${ini.id}" style="display:flex;margin:16px 0"><span class="hi" aria-hidden="true">${ini.sym}</span><b>Nunca jogou? ${esc(ini.t)}</b><small>${esc(ini.d)}</small><em>Abrir →</em></a>`:''}
-     <h2 id="gm-mans">Manuais</h2><div class="mgrid">${D.mans.filter(z=>!z.ini).map(card).join('')}</div>
-     <h2 id="gm-builds">Builds</h2><p>Ainda não tem build de ${esc(D.nome)} traduzida aqui. Quer uma? <a href="#/pedido/${g}">Peça uma build</a> e diga qual é o jogo.</p>
-     <h3>Fontes</h3><ul>${D.fontes.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} ↗</a></li>`).join('')}</ul>
-     <p class="meta">Site de fã, sem fins lucrativos. ${esc(D.nome)} é marca da ${g.startsWith('poe')?'Grinding Gear Games':'Blizzard Entertainment'}.</p>`;
-     gmSub([]);scrollTo(0,0);return}
+  const SUBP={builds:'Builds',meta:'Meta builds',iniciante:'Área do Iniciante',manuais:'Manuais'};
+  const gmData=g=>(GMC.has(g)?gmLoad(g):Promise.reject()).catch(()=>({game:g,nome:GAMES[g][1],intro:GAMES[g][2],atual:'Os manuais deste jogo ainda estão sendo escritos.',fontes:[],mans:[],stub:1}));
+  const gmDraw=(g,mid)=>{const w=$('#jogow'),x=GAMES[g];w.innerHTML='<p class="meta">Carregando…</p>';
+   gmData(g).then(D=>{if(!location.hash.startsWith('#/jogo/'+g))return;sideGame(g,mid,D);
+    const H='#/jogo/'+g,crumb=a=>`<nav class="crumb" aria-label="Você está em"><a href="${H}">Início</a><span aria-hidden="true">›</span>${a}</nav>`;
+    const card=m=>`<a class="mcard" href="${H}/${m.id}"><span class="mi" aria-hidden="true">${m.sym}</span><b>${esc(m.t)}</b><small>${esc(m.d)}</small><em>Abrir →</em></a>`;
+    const ini=D.mans.find(z=>z.ini),glo=D.mans.find(z=>z.id==='glossario');
+    const foot=`<p class="meta" style="margin-top:18px">Projeto pessoal, sem fins lucrativos, para estudo. Site de fã. ${esc(D.nome)} é marca da ${g.startsWith('poe')?'Grinding Gear Games':'Blizzard Entertainment'}.</p>`;
+    const fontes=D.fontes.length?`<h3>Fontes</h3><ul>${D.fontes.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} ↗</a></li>`).join('')}</ul>`:'';
+    const noB=`<div class="empty-meta"><p><b>Ainda não há builds de ${esc(D.nome)} traduzidas.</b> Quer uma? Mande o link do guia e ela entra no site traduzida e explicada passo a passo.</p><p><a class="btn" href="#/pedido/${g}">Pedir uma build</a></p></div>`;
+    const noM=`<div class="empty-meta"><p><b>Os manuais de ${esc(D.nome)} estão em produção.</b> Enquanto isso, você pode pedir uma build deste jogo.</p></div>`;
+    const done=links=>{gmSub(links);scrollTo(0,0)};
+    if(!mid){document.title=D.nome+' · Estudo de Builds';
+     w.innerHTML=`<div class="hubhero"><span class="tag r">${esc(D.nome)} · estudo em português</span><h1>Estudo ${esc(D.nome)}</h1><p class="lede">${esc(D.intro)}</p><p class="meta">${esc(D.atual)}</p>
+      <button type="button" class="hubsearch" data-gsq=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar nos manuais e no site</span><kbd>/</kbd></button></div>
+      <div class="brh" id="gm-builds"><h2>Builds recentes</h2><a href="${H}/builds">Ver todas as builds →</a></div>${noB}
+      <h2>Por onde começar</h2><div class="hgrid"><a class="hcard ini" href="${H}/iniciante"><span class="hi" aria-hidden="true">🎓</span><b>Área do Iniciante</b><small>${ini?esc(ini.d):'Em produção.'}</small><em>Abrir →</em></a><a class="hcard man" href="${H}/manuais"><span class="hi" aria-hidden="true">📚</span><b>Manuais</b><small>${D.mans.length?D.mans.length+' manuais, cada sistema explicado do zero.':'Em produção.'}</small><em>Ver manuais →</em></a></div>
+      <h2 id="gm-mans">Manuais</h2>${D.mans.length?`<div class="mgrid">${D.mans.map(card).join('')}</div>`:noM}${foot}`;
+     return done([])}
+    if(mid==='builds'||mid==='meta'){document.title=SUBP[mid]+' · '+D.nome+' · Estudo de Builds';
+     w.innerHTML=crumb(`<b>${SUBP[mid]}</b>`)+`<h1 class="hh">${SUBP[mid]}</h1><p class="lede">${mid==='meta'?`As builds mais fortes e mais jogadas de ${esc(D.nome)} no momento, traduzidas e explicadas passo a passo.`:`Todas as builds de ${esc(D.nome)} traduzidas no site.`}</p>${noB}${foot}`;return done([])}
+    if(mid==='iniciante'){document.title='Área do Iniciante · '+D.nome+' · Estudo de Builds';
+     const rec=D.mans.filter(z=>!z.ini&&z.id!=='glossario').slice(0,4);
+     w.innerHTML=crumb('<b>Área do Iniciante</b>')+`<h1 class="hh">Área do Iniciante</h1><p class="lede">Tudo o que os guias de ${esc(D.nome)} dão como óbvio. Leia na ordem e depois escolha uma build.</p>
+      ${D.mans.length?`<div class="hgrid three">${ini?`<a class="hcard" href="${H}/${ini.id}"><span class="hi" aria-hidden="true">🧩</span><b>1. ${esc(ini.t)}</b><small>${esc(ini.d)}</small><em>Ler →</em></a>`:''}<a class="hcard" href="${H}/manuais"><span class="hi" aria-hidden="true">📚</span><b>2. Manuais</b><small>Cada sistema do jogo explicado do zero.</small><em>Ver →</em></a>${glo?`<a class="hcard" href="${H}/${glo.id}"><span class="hi" aria-hidden="true">📖</span><b>3. ${esc(glo.t)}</b><small>${esc(glo.d)}</small><em>Abrir →</em></a>`:''}</div>
+      <h3>Manuais recomendados para quem está começando</h3><div class="mgrid">${rec.map(card).join('')}</div>`:noM}${foot}`;return done([])}
+    if(mid==='manuais'){document.title='Manuais · '+D.nome+' · Estudo de Builds';
+     w.innerHTML=crumb('<b>Manuais</b>')+`<h1 class="hh">Manuais</h1><p class="lede">Cada manual explica um sistema de ${esc(D.nome)} do zero. Busque por palavra-chave, em português ou inglês.</p>
+      ${D.mans.length?`<div class="mansearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gmq" type="search" placeholder="Ex.: itens, endgame, filtro" autocomplete="off" aria-label="Buscar manuais"></div><div class="mgrid" id="gml">${D.mans.map(card).join('')}</div>`:noM}${foot}`;
+     const q=$('#gmq');if(q)q.oninput=()=>{const n=z=>(z||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),t=n(q.value).split(/\s+/).filter(Boolean);const L=D.mans.filter(m=>{const h=n(m.t+' '+m.d+' '+m.secs.map(s=>s[0]+' '+s[1].replace(/<[^>]+>/g,' ')).join(' '));return t.every(k=>h.includes(k))});$('#gml').innerHTML=L.map(card).join('')||`<div class="fempty">Nenhum manual com “${esc(q.value)}”.</div>`};
+     return done([])}
+    const m=D.mans.find(z=>z.id===mid);if(!m){location.hash=H;return}
     document.title=m.t+' · '+D.nome+' · Estudo de Builds';
     const i=D.mans.indexOf(m),pv=D.mans[i-1],nx=D.mans[i+1];
-    w.innerHTML=crumb(`<a href="#/jogo/${g}">${esc(D.nome)}</a><span aria-hidden="true">›</span><b>${esc(m.t)}</b>`)+`<h1 class="hh"><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</h1><p class="lede">${esc(m.d)}</p><p class="meta">${esc(D.atual)}</p>
+    w.innerHTML=crumb(`<a href="${H}/manuais">Manuais</a><span aria-hidden="true">›</span><b>${esc(m.t)}</b>`)+`<h1 class="hh"><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</h1><p class="lede">${esc(m.d)}</p><p class="meta">${esc(D.atual)}</p>
     ${m.secs.map((s,k)=>`<section class="gmsec" id="gm-${m.id}-${k}"><h2>${esc(s[0])}</h2>${s[1]}</section>`).join('')}
-    <nav class="gmnav">${pv?`<a class="btn" href="#/jogo/${g}/${pv.id}">‹ ${esc(pv.t)}</a>`:'<span></span>'}<a href="#/jogo/${g}">Todos os manuais</a>${nx?`<a class="btn" href="#/jogo/${g}/${nx.id}">${esc(nx.t)} ›</a>`:'<span></span>'}</nav>
-    <h3>Fontes</h3><ul>${D.fontes.map(f=>`<li><a href="${esc(f[1])}" target="_blank" rel="noopener">${esc(f[0])} ↗</a></li>`).join('')}</ul>`;
+    <nav class="gmnav">${pv?`<a class="btn" href="${H}/${pv.id}">‹ ${esc(pv.t)}</a>`:'<span></span>'}<a href="${H}/manuais">Todos os manuais</a>${nx?`<a class="btn" href="${H}/${nx.id}">${esc(nx.t)} ›</a>`:'<span></span>'}</nav>${fontes}`;
     $$('#jogow .d4ck').forEach(c=>{const k='cd-gmck-'+g+'-'+c.dataset.ck,on=new Set(store.get(k,[]));c.querySelectorAll('[data-cki]').forEach(b=>{b.checked=on.has(+b.dataset.cki);b.closest('label').classList.toggle('done',b.checked)});
      c.addEventListener('change',e=>{const b=e.target.closest('[data-cki]');if(!b)return;b.checked?on.add(+b.dataset.cki):on.delete(+b.dataset.cki);store.set(k,[...on]);b.closest('label').classList.toggle('done',b.checked)})});
-    gmSub(m.secs.map((s,k)=>['#gm-'+m.id+'-'+k,s[0]]));scrollTo(0,0);
-   }).catch(()=>{w.innerHTML='<div class="callout"><p>Não deu para carregar os manuais. Confira a conexão e recarregue.</p></div>'})};
+    done(m.secs.map((s,k)=>['#gm-'+m.id+'-'+k,s[0]]));
+   })};
   const sideGame=(g,mid,D)=>{const x=GAMES[g],o=$('#sideo');$('#sidep2').hidden=!!x;o.hidden=!x;
    const e0=$('#sideg0');e0.className='gemb '+(x?g:'poe2');e0.textContent=x?x[0]:'P2';$('#sideg1').textContent=x?x[1]:'Path of Exile 2';$('#side').setAttribute('aria-label','Menu de '+(x?x[1]:'Path of Exile 2'));
    if(!x){o.innerHTML='';return}
-   const cur=(h,on)=>on?' cur" aria-current="page':'';
-   const top=`<div class="navr"><a href="#/jogo/${g}" class="nb home${cur(0,!mid)}"><span aria-hidden="true">⌂</span> Início de ${esc(x[1])}</a>${D?`<a href="#/jogo/${g}" class="nb" data-gsc="gm-builds"><span aria-hidden="true">⚔</span> Builds</a>`:''}<a href="#/pedido/${g}" class="nb"><span aria-hidden="true">✉</span> Pedir uma build</a></div>`;
-   const mans=D?`<p class="sidet">Manuais de ${esc(x[1])}</p><div class="navr">${D.mans.map(m=>`<a href="#/jogo/${g}/${m.id}" class="nb${cur(0,m.id===mid)}"><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</a>`).join('')}</div>`:`<p class="sidet">Manuais</p><p class="meta" style="padding:0 10px">Os manuais de ${esc(x[1])} ainda estão sendo escritos.</p>`;
-   o.innerHTML=top+mans+`<p class="meta" style="padding:12px 10px 0">Site de fã, sem fins lucrativos.</p>`};
+   const H='#/jogo/'+g,ism=!!(D&&D.mans.some(m=>m.id===mid));
+   const nb=(h,ic,t,on)=>`<a href="${h}" class="nb${h===H?' home':''}${on?' cur" aria-current="page':''}"><span aria-hidden="true">${ic}</span> ${t}</a>`;
+   o.innerHTML=`<div class="navr">${nb(H,'⌂','Início',!mid)}${nb(H+'/builds','⚔','Builds',mid==='builds')}${nb(H+'/meta','★','Meta builds',mid==='meta')}${nb(H+'/iniciante','✿','Iniciante',mid==='iniciante')}${nb(H+'/manuais','📚','Manuais',mid==='manuais'||ism)}${nb('#/pedido/'+g,'✉','Pedir uma build',0)}</div>
+   <details class="sidegrp"${ism?' open':''}><summary>Todos os manuais</summary><div class="sidemanl">${D&&D.mans.length?D.mans.map(m=>`<a href="${H}/${m.id}"${m.id===mid?' class="cur" aria-current="page"':''}><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</a>`).join(''):'<p class="meta" style="padding:4px 10px">Em produção.</p>'}</div></details>`};
   window.__sideGame=sideGame;
-  document.addEventListener('click',e=>{const a=e.target.closest('[data-gsc]');if(!a)return;const t=document.getElementById(a.dataset.gsc);if(t&&location.hash==='#/jogo/'+a.getAttribute('href').split('/')[2]){e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})}});
   addEventListener('hashchange',()=>{if(!/^#\/(jogo|pedido)/.test(location.hash))sideGame('poe2')});
-  window.__drawJogo=arg=>{const [g,mid]=(arg||'').split('/'),x=GAMES[g];sideGame(g,mid);if(x&&GMC.has(g))gmLoad(g).then(D=>{if(location.hash.startsWith('#/jogo/'+g))sideGame(g,mid,D)}).catch(()=>{});$$('.topbar .game').forEach(a=>{const on=a.dataset.game===g||(!x&&a.dataset.game==='poe2');a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  window.__drawJogo=arg=>{const [g,mid]=(arg||'').split('/'),x=GAMES[g];$$('.topbar .game').forEach(a=>{const on=a.dataset.game===g||(!x&&a.dataset.game==='poe2');a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
    if(!x){$('#jogow').innerHTML='';gmSub([]);return}
-   if(GMC.has(g)){gmDraw(g,mid);return}gmSub([]);
-   $('#jogow').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>${esc(x[1])}</b></nav><h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(x[1])}</h1><p class="lede">${esc(x[2])}</p><div class="callout"><p><b>Em breve.</b> Este jogo ainda não tem builds nem manuais traduzidos aqui. Por enquanto, o site cobre o <a href="#/">Path of Exile 2</a>.</p></div><p>Quer uma build de ${esc(x[1])} traduzida? Mande o link no pedido de build e diga qual é o jogo.</p><p><a class="btn" href="#/pedido/${g}">Pedir uma build</a></p>`};
+   sideGame(g,mid);gmDraw(g,mid)};
   const metaB=BLDS.filter(b=>b.meta);$('#metae').hidden=metaB.length>0;
  }
  document.addEventListener('click',e=>{const b=e.target.closest('[data-bldf]');if(b){bF=b.dataset.bldf;drawHubs()}});
