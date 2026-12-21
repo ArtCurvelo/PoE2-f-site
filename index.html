@@ -1012,7 +1012,7 @@ nav.topbar .modes{flex:none;padding:0;gap:8px}
 .side a.cur{background:rgba(232,195,124,.14);color:#ffe9b5}
 .side .scroll a.on{color:var(--ink);background:var(--p3)}.side .scroll a.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--gold)}
 .side .scroll a{font-size:13.5px;padding:7px 10px 7px 14px}
-.sidet{margin:4px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#sideo .sidet{margin-top:14px}.sidet{margin:4px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .sidegrp{border-top:1px solid var(--line);padding-top:6px}.sidegrp summary{cursor:pointer;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding:8px 10px;list-style:none}.sidegrp summary::-webkit-details-marker{display:none}.sidegrp summary::after{content:' ▾'}
 #sideman a{font-size:13.5px;padding:7px 10px}#sideman a span{width:20px;text-align:center}
 .sidepref{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sidepref .seg{margin:0 6px}.sidepref .begsw{margin:0 8px}
@@ -1047,11 +1047,12 @@ body.sidelock{overflow:hidden}
 <div class="sideov" id="sideov" hidden></div>
 <div class="shell">
 <aside class="side" id="side" aria-label="Menu do jogo">
- <div class="sidehd"><span class="gemb poe2" aria-hidden="true">P2</span><b>Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
- <div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a></div>
+ <div class="sidehd"><span class="gemb poe2" aria-hidden="true" id="sideg0">P2</span><b id="sideg1">Path of Exile 2</b><button type="button" class="sidex" id="sidex" aria-label="Fechar menu">✕</button></div>
+ <div id="sidep2"><div class="navr"><a href="#/" class="nb home" data-r="home"><span aria-hidden="true">⌂</span> Início</a><a href="#/builds" class="nb" data-r="builds"><span aria-hidden="true">⚔</span> Builds</a><a href="#/meta" class="nb" data-r="meta"><span aria-hidden="true">★</span> Meta builds</a><a href="#/iniciante" class="nb" data-r="ini"><span aria-hidden="true">✿</span> Iniciante</a><a href="#/manuais" class="nb" data-r="man"><span aria-hidden="true">📚</span> Manuais</a></div>
 
  <details class="sidegrp" id="sidemanw"><summary>Todos os manuais</summary><div id="sideman"></div></details>
- <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div>
+ <div class="sidepref"><p class="sidet">Preferências</p><div class="seg gl" role="group" aria-label="Plataforma dos botões"><button data-plat="pc">PC</button><button data-plat="ps">PlayStation</button><button data-plat="xb">Xbox</button></div><label class="begsw"><input type="checkbox" id="begsw">Modo iniciante</label></div></div>
+ <div id="sideo" hidden></div>
 </aside>
 <div class="content">
 
@@ -4393,7 +4394,17 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
      c.addEventListener('change',e=>{const b=e.target.closest('[data-cki]');if(!b)return;b.checked?on.add(+b.dataset.cki):on.delete(+b.dataset.cki);store.set(k,[...on]);b.closest('label').classList.toggle('done',b.checked)})});
     gmSub(m.secs.map((s,k)=>['#gm-'+m.id+'-'+k,s[0]]));scrollTo(0,0);
    }).catch(()=>{w.innerHTML='<div class="callout"><p>Não deu para carregar os manuais. Confira a conexão e recarregue.</p></div>'})};
-  window.__drawJogo=arg=>{const [g,mid]=(arg||'').split('/'),x=GAMES[g];$$('.topbar .game').forEach(a=>{const on=a.dataset.game===g||(!x&&a.dataset.game==='poe2');a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
+  const sideGame=(g,mid,D)=>{const x=GAMES[g],o=$('#sideo');$('#sidep2').hidden=!!x;o.hidden=!x;
+   const e0=$('#sideg0');e0.className='gemb '+(x?g:'poe2');e0.textContent=x?x[0]:'P2';$('#sideg1').textContent=x?x[1]:'Path of Exile 2';$('#side').setAttribute('aria-label','Menu de '+(x?x[1]:'Path of Exile 2'));
+   if(!x){o.innerHTML='';return}
+   const cur=(h,on)=>on?' cur" aria-current="page':'';
+   const top=`<div class="navr"><a href="#/jogo/${g}" class="nb home${cur(0,!mid)}"><span aria-hidden="true">⌂</span> Início de ${esc(x[1])}</a>${D?`<a href="#/jogo/${g}" class="nb" data-gsc="gm-builds"><span aria-hidden="true">⚔</span> Builds</a>`:''}<a href="#pedido" class="nb"><span aria-hidden="true">✉</span> Pedir uma build</a></div>`;
+   const mans=D?`<p class="sidet">Manuais de ${esc(x[1])}</p><div class="navr">${D.mans.map(m=>`<a href="#/jogo/${g}/${m.id}" class="nb${cur(0,m.id===mid)}"><span aria-hidden="true">${m.sym}</span> ${esc(m.t)}</a>`).join('')}</div>`:`<p class="sidet">Manuais</p><p class="meta" style="padding:0 10px">Os manuais de ${esc(x[1])} ainda estão sendo escritos.</p>`;
+   o.innerHTML=top+mans+`<p class="meta" style="padding:12px 10px 0">Site de fã, sem fins lucrativos.</p>`};
+  window.__sideGame=sideGame;
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-gsc]');if(!a)return;const t=document.getElementById(a.dataset.gsc);if(t&&location.hash==='#/jogo/'+a.getAttribute('href').split('/')[2]){e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'})}});
+  addEventListener('hashchange',()=>{if(!location.hash.startsWith('#/jogo/'))sideGame('poe2')});
+  window.__drawJogo=arg=>{const [g,mid]=(arg||'').split('/'),x=GAMES[g];sideGame(g,mid);if(x&&GMC.has(g))gmLoad(g).then(D=>{if(location.hash.startsWith('#/jogo/'+g))sideGame(g,mid,D)}).catch(()=>{});$$('.topbar .game').forEach(a=>{const on=a.dataset.game===g||(!x&&a.dataset.game==='poe2');a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});
    if(!x){$('#jogow').innerHTML='';gmSub([]);return}
    if(GMC.has(g)){gmDraw(g,mid);return}gmSub([]);
    $('#jogow').innerHTML=`<nav class="crumb" aria-label="Você está em"><a href="#/">Início</a><span aria-hidden="true">›</span><b>${esc(x[1])}</b></nav><h1 class="hh"><span class="gemb ${g}" aria-hidden="true">${x[0]}</span> ${esc(x[1])}</h1><p class="lede">${esc(x[2])}</p><div class="callout"><p><b>Em breve.</b> Este jogo ainda não tem builds nem manuais traduzidos aqui. Por enquanto, o site cobre o <a href="#/">Path of Exile 2</a>.</p></div><p>Quer uma build de ${esc(x[1])} traduzida? Mande o link no pedido de build e diga qual é o jogo.</p><p><a class="btn" href="#pedido">Pedir uma build</a></p>`};
