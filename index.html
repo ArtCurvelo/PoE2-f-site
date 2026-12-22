@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222141919';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222144415';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -210,7 +210,7 @@ ol.order small{color:var(--mute)}
 .pts div{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .pts b{display:block;font-size:26px;font-family:Cinzel,Georgia,serif}
 .pts small{color:var(--mute);font-size:13px}
-.pts .rd{border-color:var(--red)}.pts .bl{border-color:var(--blue)}
+.pts .rd{border-color:var(--red)}.pts .bl{border-color:var(--blue)}.pts .pu{border-color:#c48cff}
 .nodes{display:flex;flex-wrap:wrap;gap:6px;counter-reset:n}
 .nodes span,.nodes button{counter-increment:n;background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
 .nodes span::before{content:counter(n) ". ";color:var(--mute)}
@@ -1239,7 +1239,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222141919"></script>
+<script src="gear.js?v=20261222144415"></script>
 </head>
 <body>
 <div class="grimbg" aria-hidden="true"><i class="sg sg1"></i><i class="sg sg2"></i><i class="em" style="left:6%;--dx:40px;animation-duration:19s;animation-delay:-3s;width:3px;height:3px"></i><i class="em" style="left:14%;--dx:-30px;animation-duration:23s;animation-delay:-11s;width:4px;height:4px"></i><i class="em" style="left:23%;--dx:25px;animation-duration:17s;animation-delay:-6s;width:2px;height:2px"></i><i class="em" style="left:31%;--dx:-45px;animation-duration:26s;animation-delay:-15s;width:3px;height:3px"></i><i class="em" style="left:42%;--dx:30px;animation-duration:21s;animation-delay:-2s;width:4px;height:4px"></i><i class="em" style="left:51%;--dx:-20px;animation-duration:18s;animation-delay:-9s;width:2px;height:2px"></i><i class="em" style="left:60%;--dx:45px;animation-duration:24s;animation-delay:-13s;width:3px;height:3px"></i><i class="em" style="left:68%;--dx:-35px;animation-duration:20s;animation-delay:-5s;width:4px;height:4px"></i><i class="em" style="left:77%;--dx:20px;animation-duration:27s;animation-delay:-17s;width:3px;height:3px"></i><i class="em" style="left:85%;--dx:-25px;animation-duration:22s;animation-delay:-8s;width:2px;height:2px"></i><i class="em" style="left:93%;--dx:35px;animation-duration:19s;animation-delay:-12s;width:3px;height:3px"></i><i class="em" style="left:37%;--dx:-15px;animation-duration:29s;animation-delay:-20s;width:2px;height:2px"></i></div>
@@ -3539,7 +3539,7 @@ function fillChips(){
  $$('[data-nn]').forEach(b=>{if(b.dataset.ic)return;const v=b.closest('.vp').id.slice(2),s=TD.sel[v];const ids=b.dataset.asc?s.a:[...s.m,...s.s1,...s.s3];const M=b.dataset.asc?TD.A:TD.N;
   let n=ids.map(i=>M.get(i)).find(n=>n&&n[4]&&n[4][0]===b.dataset.nn);if(!n&&!b.dataset.asc&&NN_ALIAS[b.dataset.nn])n=M.get(NN_ALIAS[b.dataset.nn]);if(!n)return;b.dataset.id=n[0];if(n[4]&&n[4][0]!==b.dataset.nn)b.title='Na árvore 1.0 este nó se chama “'+n[4][0]+'” (nome do guia: '+b.dataset.nn+')';b.dataset.ic=1;const i=b.querySelector('.nic');if(i)i.style.cssText=iconCss(n[5],26)});
 }
-const COL={m:'#e9cf8f',s1:'#e0414a',s3:'#8cc4ff',a:'#e9cf8f',nw:'#7fd18b',off:'#3a2f2d',bg:'#0d0a0a'};
+const COL={m:'#e9cf8f',s1:'#e0414a',s3:'#8cc4ff',w3:'#c48cff',a:'#e9cf8f',nw:'#7fd18b',off:'#3a2f2d',bg:'#0d0a0a'};
 const SZ={main:[[44,'s'],[66,'n'],[92,'k'],[60,'j'],[40,'s'],[0,'st']],asc:[[46,'m'],[74,'M'],[74,'M'],[60,'j'],[46,'m'],[0,'am']]};
 const FR={s:76,n:108,k:146,j:104,m:80,M:116,st:300,am:130};
 const TYP=['Passiva pequena (small)','Notável (notable)','Pedra angular (keystone)','Encaixe de joia (jewel socket)','Atributo','Início'];
@@ -3555,8 +3555,8 @@ function makeView(box,nodes,edges,layers,opt){
    nodes=new Map(nodes);L.forEach(n=>nodes.set(n[0],[n[0],(n[1]-cx)*AK,(n[2]-cy)*AK,n[3],n[4],n[5],1]));
    edges=edges.concat(A.edges.filter(e=>comp.has(e[0])&&comp.has(e[1])).map(e=>e.length===5?[e[0],e[1],(e[2]-cx)*AK,(e[3]-cy)*AK,e[4]*AK]:e));
    const as=(A.sel||[]).filter(i=>comp.has(i));layers={...layers,a:as.length?[st[0],...as]:[]}}}
- const lay=new Map();for(const k of ['m','s1','s3','a'])(layers[k]||[]).forEach(id=>{if(!lay.has(id))lay.set(id,k)});
- const show={m:1,a:1,s1:1,s3:1};
+ const lay=new Map();for(const k of ['m','s1','s3','w3','a'])(layers[k]||[]).forEach(id=>{if(!lay.has(id))lay.set(id,k)});
+ const show={m:1,a:1,s1:1,s3:1,w3:1};
  const prev=opt.prev?new Set(opt.prev):null;let cmp=false;
  let W=0,H=0,dpr=1,sc=.05,tx=0,ty=0,raf=0,tw=null,pulse=new Map();
  let reveal=null; // Map id->time quando animando
@@ -3628,7 +3628,7 @@ function makeView(box,nodes,edges,layers,opt){
  });
  const up=e=>{pts.delete(e.pointerId);last=null;if(e.type==='pointerup'&&moved<6&&!pts.size){if(opt.onTap){const n=near(e);if(n&&opt.onTap(n[0])!==false)kick()}hover(e,1)}};
  const near=e=>{let best=null,bd=18*18;for(const n of nodes.values()){const dx=n[1]*sc+tx-e.offsetX,dy=n[2]*sc+ty-e.offsetY,d=dx*dx+dy*dy;if(d<bd){bd=d;best=n}}return best};
- box._lays=o=>{lay.clear();for(const k of ['m','s1','s3','a'])(o[k]||[]).forEach(id=>{if(!lay.has(id))lay.set(id,k)});kick()};box._lay=(k,ids)=>{for(const [i,v] of [...lay])if(v===k)lay.delete(i);ids.forEach(i=>{if(!lay.has(i))lay.set(i,k)});kick()};
+ box._lays=o=>{lay.clear();for(const k of ['m','s1','s3','w3','a'])(o[k]||[]).forEach(id=>{if(!lay.has(id))lay.set(id,k)});kick()};box._lay=(k,ids)=>{for(const [i,v] of [...lay])if(v===k)lay.delete(i);ids.forEach(i=>{if(!lay.has(i))lay.set(i,k)});kick()};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('pointerleave',()=>{if(!pts.size)tipOff()});
  cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
@@ -3639,7 +3639,7 @@ function makeView(box,nodes,edges,layers,opt){
   if(!best||(!best[4]&&!lay.has(best[0]))){tipOff();cv.style.cursor='grab';return}
   cv.style.cursor='pointer';
   const k=lay.get(best[0]);const PTT=window.__PTTREE,pt=PTT&&localStorage.getItem('cd-ptn')!=='0'&&PTT[best[0]];const en=best[4]?best[4][0]:'';const nm=pt&&pt[0]?pt[0]:(en||TYP[best[3]]);const st=pt&&pt[1].length?pt[1]:(best[4]?best[4][1]:[]);
-  const where=k?{m:'Alocado: árvore principal',a:'Alocado: ascendancy',s1:'Alocado: Weapon Set 1 (vermelho)',s3:'Alocado: '+(opt.s3n||'Weapon Set 3')+' (azul)'}[k]:'Não alocado';
+  const where=k?{m:'Alocado: árvore principal',a:'Alocado: ascendancy',s1:'Alocado: Weapon Set 1 (vermelho)',s3:'Alocado: '+(opt.s3n||'Weapon Set 3')+' (azul)',w3:'Alocado: Weapon Set 3 (roxo)'}[k]:'Não alocado';
   const chg=cmp&&prev?(k&&!prev.has(best[0])?' · novo nesta fase':(!k&&prev.has(best[0])?' · removido nesta fase':'')):'';
   ttip.innerHTML=`<div class="th">${best[5]>=0?`<i class="nic" style="${iconCss(best[5],40)}"></i>`:''}<div><b>${esc(nm)}</b>${pt&&pt[0]&&en&&en!==pt[0]?`<small style="opacity:.75">${esc(en)}</small>`:''}<small>${esc(TYP[best[3]])} · ${esc(where+chg)}</small></div></div>${st.length?`<ul>${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}`;
   ttip.hidden=false;
@@ -4534,12 +4534,12 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
   </div>
   <div class="pane" data-gpane="2" hidden>
    <div class="beg"><span class="bt">Como ler esta aba</span><p>Cada level dá 1 ponto na árvore. Siga a ordem dos notables e preencha o caminho até eles. Pontos vermelhos e azuis só valem com o Weapon Set correspondente. A bola no centro é a ascendancy: os pontos dela vêm dos Trials.</p></div>
-   <div class="pts"><div><b>${t.m.length}</b><small>pontos na árvore principal</small></div>${t.s1.length?`<div class="rd"><b>${t.s1.length}</b><small>pontos do Weapon Set 1 (vermelho)</small></div>`:''}${t.s3.length?`<div class="bl"><b>${t.s3.length}</b><small>pontos do Weapon Set 2 (azul)</small></div>`:''}<div><b>${t.a.length}</b><small>pontos de ascendancy</small></div>${f.attr?`<div><b>${f.attr}</b><small>nós de atributo</small></div>`:''}</div>
+   <div class="pts"><div><b>${t.m.length}</b><small>pontos na árvore principal</small></div>${t.s1.length?`<div class="rd"><b>${t.s1.length}</b><small>pontos do Weapon Set 1 (vermelho)</small></div>`:''}${t.s3.length?`<div class="bl"><b>${t.s3.length}</b><small>pontos do Weapon Set 2 (azul)</small></div>`:''}${(t.w3||[]).length?`<div class="pu"><b>${t.w3.length}</b><small>pontos do Weapon Set 3 (roxo)</small></div>`:''}<div><b>${t.a.length}</b><small>pontos de ascendancy</small></div>${f.attr?`<div><b>${f.attr}</b><small>nós de atributo</small></div>`:''}</div>
    <p>${esc(f.treeNote)}</p>
    <div class="treebox" data-kind="main"><canvas aria-label="Passive tree da fase ${esc(f.tab)}"></canvas><div class="tmsg">Carregando a árvore…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar caminho</button><button data-z="fit">Build</button><button data-z="all">Árvore toda</button></div></div>
-   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal e ascendancy</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span>${i>0?`<label><input type="checkbox" data-cmp checked><i style="background:#7fd18b"></i>Mudanças vs ${esc(b.fases[i-1].tab)} <small>(verde = novo, vermelho = saiu)</small></label><span class="cmpstat"></span>`:''}</div>
-   <p class="meta">Arraste para mover; use a roda do mouse, a pinça ou os botões para dar zoom. Toque num nó para ver o efeito. "Animar caminho" mostra a ordem a partir do início da Witch.</p>
-   ${t.s1.length||t.s3.length?`<h3>Pontos vermelhos e azuis</h3><p><b style="color:#e0414a">Vermelho</b> = Weapon Set 1: nós de dano Chaos, que valem para todas as skills de dano. <b style="color:#8cc4ff">Azul</b> = Weapon Set 2: nós de curse, que valem quando você usa Despair (o jogo troca para o Set 2 sozinho ao usar a skill).</p>`:''}
+   <div class="tleg"><span><i style="background:#e9cf8f"></i>Árvore principal e ascendancy</span>${t.s1.length?`<label><input type="checkbox" data-l="s1" checked><i style="background:#e0414a"></i>Weapon Set 1</label>`:''}${t.s3.length?`<label><input type="checkbox" data-l="s3" checked><i style="background:#8cc4ff"></i>Weapon Set 2</label>`:''}${(t.w3||[]).length?`<label><input type="checkbox" data-l="w3" checked><i style="background:#c48cff"></i>Weapon Set 3</label>`:''}<span><i style="background:#2a2120;border:1px solid #5c4a46"></i>Não alocado</span>${i>0?`<label><input type="checkbox" data-cmp checked><i style="background:#7fd18b"></i>Mudanças vs ${esc(b.fases[i-1].tab)} <small>(verde = novo, vermelho = saiu)</small></label><span class="cmpstat"></span>`:''}</div>
+   <p class="meta">Arraste para mover; use a roda do mouse, a pinça ou os botões para dar zoom. Toque num nó para ver o efeito. "Animar caminho" mostra a ordem a partir do início da classe.</p>
+   ${t.s1.length||t.s3.length?`<h3>Weapon Set Points: as cores da árvore</h3><p>No PoE 2, os <b>Weapon Set Points</b> (pontos de conjunto de armas) são passivos que só valem enquanto aquele conjunto de armas está em uso. <b style="color:#e0414a">Vermelho</b> = só no Weapon Set 1. <b style="color:#8cc4ff">Azul</b> = só no Weapon Set 2.${(t.w3||[]).length?` <b style="color:#c48cff">Roxo</b> = só no Weapon Set 3, que existe graças ao nó de ascendancy Manifold Master.`:''} O jogo troca de conjunto sozinho quando você usa uma skill presa a ele. Dourado = vale sempre.</p>`:''}
    <h3>Notables e keystones (ordem do autor)</h3><p class="meta">Clique num notable para ir até ele na árvore.</p><div class="nodes">${f.nt.map(n=>`<button class="nchip" data-gnn="${esc(n)}" title="Ver na árvore"><i class="nic"></i>${esc(n)}</button>`).join('')}</div>
    <h3>Ascendancy: ${esc(b.ascN)}</h3>
    ${f.asc.length?`<div class="two"><div class="asc" style="align-content:start">${f.asc.map((a,j)=>`<div><span>${j+1}</span><div><button class="alink" data-gnn="${esc(a)}" data-asc="1"><i class="nic"></i>${esc(a)}</button>${ascP(a)?`<small>${esc(ascP(a))}</small>`:''}</div></div>`).join('')}</div><div><div class="treebox small" data-kind="asc"><canvas aria-label="Ascendancy ${esc(b.ascN)}"></canvas><div class="tmsg">Carregando…</div><div class="ttip" hidden></div><div class="tctl"><button data-z="in" aria-label="Aproximar">+</button><button data-z="out" aria-label="Afastar">−</button><button data-z="play">Animar</button><button data-z="fit">Ajustar</button></div></div></div></div>`:'<p class="meta">Ainda sem pontos de ascendancy nesta fase: o primeiro Trial é no Act 2.</p>'}
@@ -4549,10 +4549,10 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    loadTree().then(d=>{const i=b.fases.indexOf(f),pv=i>0?b.fases[i-1].tree:null;
     bx.forEach(x=>{x.dataset.done=1;x.querySelector('.tmsg')?.remove();
      if(x.dataset.kind==='asc'){const M=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));makeView(x,M,b.ascEdges,{a:f.tree.a},{lw:5,lblAt:0,fitAll:1,allLabels:1,pad:1.9,sz:SZ.asc,flyScale:.7,prev:pv&&pv.a})}
-     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:({Warrior:'MARAUDER',Sorceress:'WITCH',Huntress:'RANGER',Mercenary:'DUELIST',Monk:'SHADOW',Shadow:'SHADOW',Druid:'TEMPLAR',Templar:'TEMPLAR'}[b.cls]||b.cls.toUpperCase()),autoplay:1,s3n:'Weapon Set 2',ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3]})});
+     else makeView(x,d.N,d.edges,{m:f.tree.m,s1:f.tree.s1,s3:f.tree.s3,w3:f.tree.w3||[]},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:({Warrior:'MARAUDER',Sorceress:'WITCH',Huntress:'RANGER',Mercenary:'DUELIST',Monk:'SHADOW',Shadow:'SHADOW',Druid:'TEMPLAR',Templar:'TEMPLAR'}[b.cls]||b.cls.toUpperCase()),autoplay:1,s3n:'Weapon Set 2',ascIn:{nodes:b.ascNodes,edges:b.ascEdges,sel:f.tree.a,name:b.ascN},prev:pv&&[...pv.m,...pv.s1,...pv.s3,...(pv.w3||[])]})});
     const AM=GBX[b.id]||(GBX[b.id]=new Map(b.ascNodes.map(n=>[n[0],n])));
-    p.querySelectorAll('[data-gnn]').forEach(c=>{if(c.dataset.ic)return;const M=c.dataset.asc?AM:d.N,ids=c.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const n=ids.map(z=>M.get(z)).find(z=>z&&z[4]&&z[4][0]===c.dataset.gnn);if(!n)return;c.dataset.ic=1;const ic=c.querySelector('.nic');if(ic&&n[5]>=0)ic.style.cssText=iconCss(n[5],26)});
-    const cs=p.querySelector('.cmpstat');if(cs&&pv){const A=new Set([...pv.m,...pv.s1,...pv.s3]),B=new Set([...f.tree.m,...f.tree.s1,...f.tree.s3]);let ad=0,rm=0;B.forEach(z=>{if(!A.has(z))ad++});A.forEach(z=>{if(!B.has(z))rm++});cs.textContent=`+${ad} novos, −${rm} removidos em relação a ${b.fases[i-1].tab}`}
+    p.querySelectorAll('[data-gnn]').forEach(c=>{if(c.dataset.ic)return;const M=c.dataset.asc?AM:d.N,ids=c.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3,...(f.tree.w3||[])];const n=ids.map(z=>M.get(z)).find(z=>z&&z[4]&&z[4][0]===c.dataset.gnn);if(!n)return;c.dataset.ic=1;const ic=c.querySelector('.nic');if(ic&&n[5]>=0)ic.style.cssText=iconCss(n[5],26)});
+    const cs=p.querySelector('.cmpstat');if(cs&&pv){const A=new Set([...pv.m,...pv.s1,...pv.s3,...(pv.w3||[])]),B=new Set([...f.tree.m,...f.tree.s1,...f.tree.s3,...(f.tree.w3||[])]);let ad=0,rm=0;B.forEach(z=>{if(!A.has(z))ad++});A.forEach(z=>{if(!B.has(z))rm++});cs.textContent=`+${ad} novos, −${rm} removidos em relação a ${b.fases[i-1].tab}`}
    }).catch(()=>{})};
   let GB=null,GBB=null,GBK=null;
   const W=id=>$('#'+id+'-w');
@@ -4619,7 +4619,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const sk=e.target.closest('[data-gbsk]');if(sk){e.preventDefault();const t=document.querySelector(`[data-gbskc="${CSS.escape(sk.dataset.gbsk)}"]`);if(t){t.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)}return}
    const c=e.target.closest('[data-gbcp]');if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gbcp).then(()=>{c.textContent='Copiado!';setTimeout(()=>c.textContent='Copiar',1500)},()=>{});return}
    const n=e.target.closest('[data-gnn]');if(n){const p=n.closest('.vp'),f=b.fases.find(x=>'gp-'+x.id===p.id);tree(b,f);
-    loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3];const hit=ids.map(i=>M&&M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
+    loadTree().then(d=>{const box=p.querySelector(n.dataset.asc?'.treebox[data-kind="asc"]':'.treebox[data-kind="main"]');if(!box)return;const M=n.dataset.asc?GBX[b.id]:d.N;const ids=n.dataset.asc?f.tree.a:[...f.tree.m,...f.tree.s1,...f.tree.s3,...(f.tree.w3||[])];const hit=ids.map(i=>M&&M.get(i)).find(x=>x&&x[4]&&x[4][0]===n.dataset.gnn);
      setTimeout(()=>{if(hit&&box._fly){box.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>box._fly(hit[0]),RM?0:350)}},80)})}});
  }
  // ---------- menu lateral, jogos e meta builds
@@ -4953,6 +4953,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222141919" defer></script>
+<script src="planner.js?v=20261222144415" defer></script>
 </body>
 </html>
