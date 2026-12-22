@@ -115,7 +115,7 @@ const icoN=(x)=>x&&x.ico?`<img class="gbni" src="${esc(x.ico)}" alt="" width="40
 
 /* ---------- PoE2: equipamento completo do guia (todas as fases e sets) ---------- */
 const poeEq=(id,o={})=>`<div class="gdeq${o.pos!=null?' inph':''}" data-poeeq="${esc(id)}"${o.pos!=null?` data-pos="${o.pos}"`:''}><p class="meta">Carregando o equipamento…</p></div>`;
-const drawEq=async el=>{let d;try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
+const drawEq=async el=>{let d=(window.__EQ||{})[el.dataset.poeeq];if(!d)try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
  const A=d.atlas,sp=o=>{if(o&&typeof o==='object'){if(A&&o.si!=null&&o.r)o.sp={f:A.f,c:A.c,r:A.r,i:o.si};Object.values(o).forEach(sp)}};sp(d.fases);
  const GA=d.gatlas;d.fases.forEach(f=>(f.gems||[]).forEach(st=>st.g.forEach(g=>[g.s,...g.sup].forEach(o=>{if(GA&&o.si!=null)o.sp={f:GA.f,c:GA.c,r:GA.r,i:o.si}}))));
  const sets=d.fases.map(f=>({t:f.t,gems:f.gems,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
