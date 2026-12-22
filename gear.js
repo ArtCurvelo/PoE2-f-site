@@ -14,13 +14,15 @@ const LAY={
 const LBL={w1:'Arma',w2:'Mão secundária',w3:'Arma',w4:'Arma',hm:'Elmo',bd:'Armadura',ch:'Peitoral',gl:'Luvas',bo:'Botas',bt:'Cinto',am:'Amuleto',r1:'Anel',r2:'Anel',pa:'Calças'};
 
 let UID=0;const STORE={};
+/* ícone: imagem própria (ico) ou pedaço do sprite (sp = {f,c,r,i}) */
+const pic=(it,px)=>it.sp?`<span class="gdsp" aria-hidden="true" style="${px?`width:${px}px;height:${px}px;`:''}background-image:url(${esc(it.sp.f)});background-size:${it.sp.c*100}% ${it.sp.r*100}%;background-position:${(it.sp.i%it.sp.c)/(it.sp.c-1)*100}% ${Math.floor(it.sp.i/it.sp.c)/Math.max(1,it.sp.r-1)*100}%"></span>`:it.ico?`<img src="${esc(it.ico)}" alt=""${px?` width="${px}" height="${px}"`:''} loading="lazy">`:'';
 const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:${p[1]} / span ${p[3]}`;
  if(!it)return `<div class="gdc empty" style="${st}" aria-hidden="true"><small>${LBL[k]||''}</small></div>`;
- return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${it.ico?`<img src="${esc(it.ico)}" alt="" loading="lazy">`:`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}</button>`};
-const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${it.ico?`<img src="${esc(it.ico)}" alt="" loading="lazy">`:`<span class="gdn">${esc(it.n)}</span>`}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
+ return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}</button>`};
+const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
 
 const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';
- return `<div class="gdt r-${esc(it.r||'rare')}">${it.ico?`<img src="${esc(it.ico)}" alt="" width="64" height="64">`:''}<div><b class="gdtn">${esc(it.n)}</b>${it.en?` <small class="gden2">(${esc(it.en)})</small>`:''}${it.corr?' <small class="gdcor">Corrompido</small>':''}<small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small>${it.socks&&it.socks.length?`<small>Encaixes: ${it.socks.map(esc).join(', ')}</small>`:''}<small hidden></small>
+ return `<div class="gdt r-${esc(it.r||'rare')}">${pic(it,64)}<div><b class="gdtn">${esc(it.n)}</b>${it.en?` <small class="gden2">(${esc(it.en)})</small>`:''}${it.corr?' <small class="gdcor">Corrompido</small>':''}<small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small>${it.socks&&it.socks.length?`<small>Encaixes: ${it.socks.map(esc).join(', ')}</small>`:''}<small hidden></small>
   ${it.p?`<p>${esc(it.p)}</p>`:''}
   ${it.asp?`<p><b>Aspect:</b> ${esc(it.asp)}</p>${it.aspd?`<details><summary>Texto do aspect no jogo (inglês)</summary><p class="gden">${esc(it.aspd)}</p></details>`:''}`:''}
   ${it.set?`<p><b>Set:</b> ${esc(it.set)}</p>${it.setb&&it.setb.length?`<details><summary>Bônus do set (inglês)</summary>${it.setb.map(x=>`<p class="gden"><b>${x.q} peças:</b> ${esc(x.t)}</p>`).join('')}</details>`:''}`:''}
@@ -90,6 +92,7 @@ const icoN=(x)=>x&&x.ico?`<img class="gbni" src="${esc(x.ico)}" alt="" width="40
 /* ---------- PoE2: equipamento completo do guia (todas as fases e sets) ---------- */
 const poeEq=id=>`<div class="gdeq" data-poeeq="${esc(id)}"><p class="meta">Carregando o equipamento…</p></div>`;
 const drawEq=async el=>{let d;try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
+ const A=d.atlas,sp=o=>{if(o&&typeof o==='object'){if(A&&o.si!=null&&o.n)o.sp={f:A.f,c:A.c,r:A.r,i:o.si};Object.values(o).forEach(sp)}};sp(d.fases);
  const sets=d.fases.map(f=>({t:f.t,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
  const nV=sets.reduce((t,s)=>t+s.vars.length,0);
  el.innerHTML=`<p class="meta">${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento'})}`};
