@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222154728';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222155520';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -1239,7 +1239,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222154728"></script>
+<script src="gear.js?v=20261222155520"></script>
 <style id="fx2">
 /* ===== fundo dinâmico v2 + destaque ===== */
 :root{--gacc:#e5484f;--gacc2:#7d1b24}
@@ -1268,7 +1268,8 @@ body.sidelock{overflow:hidden}
 .topbar{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .topbar .game.on,.topbar .game[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 6px 20px rgba(232,195,124,.22)}
 /* ===== conta: página inteira ===== */
-#acm.fanm{place-items:start stretch;padding:0;background:radial-gradient(900px 600px at 85% 0%,color-mix(in srgb,var(--gacc2) 70%,transparent),transparent 65%),#0b0809;backdrop-filter:none;overflow-y:auto}
+#acm.fanm{place-items:start stretch;padding:0;background:radial-gradient(900px 600px at 85% 0%,color-mix(in srgb,var(--gacc2) 70%,transparent),transparent 65%),#0b0809;backdrop-filter:none;overflow-y:auto;overscroll-behavior:contain}
+html.aclock,html.aclock body{overflow:hidden}
 #acm .acb{max-width:1180px;width:100%;margin:0 auto;padding:16px max(4vw,16px) 48px;border:0;border-radius:0;background:transparent;box-shadow:none}
 #acm .acbar{display:flex;align-items:center;gap:12px;min-height:56px;margin-bottom:14px;border-bottom:1px solid rgba(232,195,124,.16)}
 #acm #acx{position:static;width:auto;height:44px;padding:0 14px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:rgba(30,23,25,.8)}
@@ -4974,8 +4975,8 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
   $('#acpwh').textContent=x==='up'?'(mínimo 8 caracteres)':'';$('#acmeter').hidden=$('#acmh').hidden=x!=='up';meter();$('#acgo').textContent=x==='up'?'Criar conta':x==='forgot'?'Pedir ajuda com a senha':'Entrar';$('#acforgot').textContent=x==='forgot'?'Voltar para entrar':'Esqueci minha senha';say('')};
  const adm=()=>{document.querySelectorAll('.admlink').forEach(a=>a.hidden=!(ses&&ses.user.admin))};
  const ui=()=>{setTimeout(()=>dispatchEvent(new Event('poe2-acc')),0);btn.innerHTML=ses?'Conta':'Entrar<span class="acor"> ou criar conta</span>';btn.classList.toggle('on',!!ses);$('#acoff').hidden=ON;$('#acout').hidden=!ON||!!ses;$('#acin').hidden=!ses;if(ses){$('#acwho').textContent=ses.user.email;$('#acav').textContent=(ses.user.email[0]||'?').toUpperCase();dash()}$('#act').textContent=ses?'Sua conta':ON?'Entrar ou criar conta':'Contas';adm()};
- const open=()=>{ui();$('#acnew').hidden=true;m.hidden=false;(ses?$('#acnow'):ON?$('#ace'):$('#acx')).focus()};const close=()=>{m.hidden=true;btn.focus()};
- btn.addEventListener('click',open);$('#acx').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
+ const open=()=>{ui();$('#acnew').hidden=true;m.hidden=false;document.documentElement.classList.add('aclock');m.scrollTop=0;(ses?$('#acnow'):ON?$('#ace'):$('#acx')).focus()};const close=()=>{m.hidden=true;document.documentElement.classList.remove('aclock');btn.focus()};
+ btn.addEventListener('click',open);$('#acx').addEventListener('click',close);m.addEventListener('click',e=>{const l=e.target.closest('a[href^="#"]');if(l){m.hidden=true;document.documentElement.classList.remove('aclock')}});m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
  document.querySelectorAll('[data-acm]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.acm)));
  $('#acforgot').addEventListener('click',()=>setMode(mode==='forgot'?'in':'forgot'));
  $('#acf').addEventListener('submit',async e=>{e.preventDefault();const em=$('#ace').value.trim(),pw=$('#acp').value;
@@ -5112,6 +5113,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222154728" defer></script>
+<script src="planner.js?v=20261222155520" defer></script>
 </body>
 </html>
