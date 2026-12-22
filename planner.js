@@ -92,7 +92,8 @@ const skFind=(D,n)=>{if(!D._m){D._m=new Map();D.it.forEach(r=>{const k=r[0].toLo
 
 /* ---------- estado ---------- */
 let L=null,cur=null,dirty=false,fase='',busy=false,msg='',err=false,slotOn=null;
-const blankF=lv=>({lv,gear:{},gems:[],sk:[],pas:[],nodes:[],tree:'',notes:''});
+const blankF=lv=>({lv,gear:{},gems:[],sk:[],pas:[],nodes:[],tree:'',notes:'',st:{},pg:[],mc:{m:'',r:'',n:{}},wp:{}});
+const ranks=o=>{const r={};if(o&&typeof o==='object')for(const [k,v] of Object.entries(o)){const i=+k,n=+v;if(Number.isInteger(i)&&i>=0&&i<2000&&n>0)r[i]=Math.min(20,Math.round(n))}return r};
 const FA=b=>{const g=b.game,v=G[g].vars&&b.data&&Array.isArray(b.data.vars)?b.data.vars:[];return [...G[g].fases,...v.map(x=>[x.k,x.n,'Endgame',1])]};
 const blank=g=>({v:2,notas:'',fases:Object.fromEntries(G[g].fases.map(([k,,lv])=>[k,blankF(lv)]))});
 const OLDSLOT={helm:'hm',body:'bd',gloves:'gl',boots:'bo',amulet:'am',ring1:'r1',ring2:'r2',belt:'bt',flask:'f1',charm:'c1',jewel:'j1'};
@@ -101,13 +102,17 @@ const normF=(f,lv)=>{const t=blankF(lv);if(!f||typeof f!=='object')return t;if(f
  t.gems=Array.isArray(f.gems)?f.gems.slice(0,MAXG).map(g=>({s:String(g.s||''),sup:Array.isArray(g.sup)?g.sup.map(String).slice(0,6):String(g.sup||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6)})):[];
  t.sk=Array.isArray(f.sk)?f.sk.slice(0,40).map(s=>({s:String(s.s||''),ru:String(s.ru||''),p:+s.p||0})):[];
  t.pas=Array.isArray(f.pas)?f.pas.map(String).slice(0,5):[];t.nodes=Array.isArray(f.nodes)?f.nodes.map(Number).filter(Number.isFinite).slice(0,400):[];
- t.tree=String(f.tree||'');t.notes=String(f.notes||'');return t};
+ t.tree=String(f.tree||'');t.notes=String(f.notes||'');
+ t.st=ranks(f.st);t.pg=Array.isArray(f.pg)?f.pg.slice(0,10).filter(b=>b&&b.b).map(b=>({b:String(b.b),r:((+b.r||0)%4+4)%4,g:String(b.g||''),gl:Math.max(0,Math.min(100,+b.gl||0)),n:Array.isArray(b.n)?[...new Set(b.n.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<900))]:[]})):[];
+ const mc=f.mc&&typeof f.mc==='object'?f.mc:{};t.mc={m:String(mc.m||''),r:String(mc.r||''),n:ranks(mc.n)};
+ t.wp={};if(f.wp&&typeof f.wp==='object')for(const [k,v] of Object.entries(f.wp))if(/^Warplans_\w+$/.test(k)){const r=ranks(v);if(Object.keys(r).length)t.wp[k]=r}
+ return t};
 const norm=b=>{const g=G[b&&b.game]?b.game:'poe2',d=b&&b.data&&typeof b.data==='object'?b.data:{},o=blank(g);o.notas=String(d.notas||'');
  const df=Object.assign({},d.fases||{});if(g==='d4'&&!df.end&&(df.pit||df.t14))df.end=df.pit||df.t14;if(g==='d4'&&!df.lv&&df.camp)df.lv=df.camp;
  G[g].fases.forEach(([k,,lv])=>{o.fases[k]=normF(df[k],lv)});
  if(G[g].vars){o.vars=(Array.isArray(d.vars)?d.vars:[]).filter(v=>v&&/^v\d+$/.test(v.k)).slice(0,G[g].vars).map(v=>({k:v.k,n:String(v.n||'Variante').slice(0,40)}));o.vars.forEach(v=>{o.fases[v.k]=normF(df[v.k],'Endgame')})}
  return {id:b.id||null,title:String(b.title||''),cls:String(b.cls||''),asc:String(b.asc||''),game:g,updated_at:b.updated_at||0,data:o}};
-const filled=f=>Object.keys(f.gear).length||f.gems.some(g=>g.s||g.sup.length)||f.sk.some(s=>s.s)||f.pas.some(Boolean)||f.nodes.length||f.tree||f.notes;
+const filled=f=>Object.keys(f.gear).length||Object.keys(f.st||{}).length||(f.pg||[]).length||(f.mc&&f.mc.m)||Object.keys(f.wp||{}).length||f.gems.some(g=>g.s||g.sup.length)||f.sk.some(s=>s.s)||f.pas.some(Boolean)||f.nodes.length||f.tree||f.notes;
 const when=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
 const errTxt=x=>{const m=x&&x.j&&(x.j.message||'');if(x&&x.st===401)return'Sua sessão expirou. Entre de novo.';if(x&&!x.st)return'Sem conexão. Confira a internet e tente de novo.';if(/Limite|nome/i.test(m))return m.replace(/^Param:\s*-\s*/,'');return'Não deu certo agora (erro '+(x&&x.st)+'). Tente de novo em instantes.'};
 const say=(t,bad)=>{msg=t;err=!!bad;const e=$('plmsg');if(e){e.textContent=t;e.className='plmsg'+(bad?' bad':'')}};
@@ -276,10 +281,12 @@ const drawGame=()=>{const w=W();w.innerHTML=`<p><a href="#/planner">← Minhas b
 const faseHtml=()=>{const g=cur.game,f=F(),A=FA(cur),ix=A.findIndex(x=>x[0]===fase),S=G[g].sec;
  return `<div class="plfase" role="tabpanel" id="plpanel" aria-labelledby="pltab-${fase}">
  ${A[ix]&&A[ix][3]?`<div class="plrow plvar"><label class="plf"><span>Nome da variante</span><input id="plvn" value="${esc(A[ix][1])}" maxlength="40"></label><button type="button" class="btn sm ghost" id="plvdel">Apagar variante</button></div>`:''}<div class="plrow"><label class="plf"><span>${g==='d4'&&ix>0?'Paragon / foco':'Levels desta fase'}</span><input id="pllv" value="${esc(f.lv)}" maxlength="20"></label>${ix>0?`<button type="button" class="btn sm" id="plcopy">Copiar tudo de ${esc(A[ix-1][1])}</button>`:''}</div>
- <h3>Equipamento</h3><p class="meta">Toque num espaço para escolher o item. A lista mostra só o que cabe ali, com o nome em português e em inglês.</p>
- <div id="pldollw"></div>
+ ${g==='d4'?`<div class="plsub" role="tablist" aria-label="Partes da build">${SUB4.map(([k,t])=>`<button type="button" role="tab" data-s4="${k}" aria-selected="${k===sub4}">${t}</button>`).join('')}</div>`:''}
+ <div${g==='d4'&&sub4!=='eq'?' hidden':''}><h3>Equipamento</h3><p class="meta">Toque num espaço para escolher o item. A lista mostra só o que cabe ali, com o nome em português e em inglês.</p>
+ <div id="pldollw"></div></div>
  ${S.includes('gems')?`<h3>Gemas</h3><p class="meta">${esc(G[g].gemTxt)}</p><div id="plgemsw">${gemsHtml()}</div>`:''}
- ${S.includes('skills')?`<h3>Skills</h3><p class="meta">${esc(G[g].skTxt)}${cur.cls?'':' Escolha a classe acima para ver as skills dela.'}</p><div id="plskw">${skillsHtml()}</div>`:''}
+ ${g==='d4'?d4Html():''}
+ ${S.includes('skills')&&!(g==='d4'&&sub4!=='sk')?`<h3>Skills</h3><p class="meta">${esc(G[g].skTxt)}${cur.cls?'':' Escolha a classe acima para ver as skills dela.'}</p><div id="plskw">${skillsHtml()}</div>`:''}
  ${S.includes('tree')?`<h3>Árvore de passivas</h3><div id="pltreew">${treeHtml()}</div>`:''}
  <h3>Notas da fase</h3><label class="plf"><span>Como jogar, chefes, dicas</span><textarea id="plnotes" rows="3" maxlength="3000">${esc(f.notes)}</textarea></label></div>`};
 
@@ -310,7 +317,7 @@ const bindEd=()=>{const b=cur;
  $('plsave').onclick=save;if($('pldel'))$('pldel').onclick=del;bindFase()};
 
 const tabMark=()=>{const t=document.getElementById('pltab-'+fase);if(t&&cur){t.classList.toggle('has',!!filled(F()));t.querySelector('small').textContent=F().lv||''}};
-const bindFase=()=>{const f=F();drawDoll();
+const bindFase=()=>{const f=F();if(cur.game==='d4'&&sub4!=='eq'){const d=$('pldollw');if(d)d.innerHTML=''}else drawDoll();bind4();
  const vn=$('plvn');if(vn)vn.oninput=()=>{const v=cur.data.vars.find(x=>x.k===fase);if(!v)return;v.n=vn.value.slice(0,40)||'Variante';const t=document.querySelector(`#pltab-${fase} b`);if(t)t.textContent=v.n;mark()};
  const vd=$('plvdel');if(vd)vd.onclick=()=>{if(filled(f)&&!confirm('Apagar esta variante e tudo o que tem nela?'))return;cur.data.vars=cur.data.vars.filter(x=>x.k!==fase);delete cur.data.fases[fase];fase='end';slotOn=null;mark();drawEd()};
  $('pllv').oninput=e=>{f.lv=e.target.value;mark()};
@@ -356,6 +363,83 @@ const draw=async s=>{sub=s||'';const a=acc();if(!W())return;await clsLoad;pickCl
 window.__drawPlanner=draw;
 /* para testes e para o painel: monta o editor sem conta */
 let rzT=0,rzU=0;addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!cur||!$('pldollw'))return;const u=unit(G[cur.game].doll.c);if(u!==rzU){rzU=u;drawDoll()}},150)});
+/* ---------- D4: árvore de skills, Paragon, mercenários e War Plan ---------- */
+const SUB4=[['eq','Equipamento'],['sk','Skills e árvore'],['pg','Paragon'],['mc','Mercenários'],['wp','War Plan']];let sub4='eq';
+let P4=null;const d4p=()=>getJ('items/d4-plan.json').then(D=>{P4=D;return D});
+const p4i=(i,px,extra='')=>{if(!P4||i==null||i<0)return '';const c=P4.ic,sc=px/c.t;return `<span class="pli p4i ${extra}" aria-hidden="true" style="width:${px}px;height:${px}px;background-image:url(${c.sh});background-size:${c.cols*px}px auto;background-position:-${(i%c.cols)*px}px -${Math.floor(i/c.cols)*px}px"></span>`};
+const TKEY={Paladin:'Paladin_NEW'};
+const sumR=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const d4Html=()=>{const f=F();if(sub4==='eq'||sub4==='sk'&&false)return '';
+ if(sub4==='sk')return `<h3>Árvore de skills</h3><p class="meta">Toque num nó para ver o que ele faz e marcar pontos. Arraste para andar pela árvore.</p><div id="plst4" class="pl4t">${cur.cls?'<p class="meta">Carregando a árvore…</p>':'<p class="meta">Escolha a classe acima.</p>'}</div>`;
+ if(sub4==='pg')return `<h3>Paragon</h3><p class="meta">Adicione os tabuleiros (boards) na ordem da build, marque os nós e escolha o glyph de cada um.</p><div id="plpg4">${cur.cls?'<p class="meta">Carregando…</p>':'<p class="meta">Escolha a classe acima.</p>'}</div>`;
+ if(sub4==='mc')return `<h3>Mercenários</h3><p class="meta">Escolha o mercenário contratado, o de reforço e as skills do contratado.</p><div id="plmc4"><p class="meta">Carregando…</p></div>`;
+ if(sub4==='wp')return `<h3>War Plan</h3><p class="meta">Escolha um plano e marque os pontos de cada árvore.</p><div id="plwp4"><p class="meta">Carregando…</p></div>`;return ''};
+/* árvore genérica (classe, mercenário, War Plan) */
+const d4Tree=(host,key,al,onCh)=>{const T=P4&&P4.tr[key];if(!T){host.innerHTML='<p class="meta">Árvore não encontrada.</p>';return}
+ const [N,C]=T,R=P4.rw,xs=N.map(n=>n[0]),ys=N.map(n=>n[1]),x0=Math.min(...xs),y0=Math.min(...ys),W=Math.max(...xs)-x0||1,H=Math.max(...ys)-y0||1;
+ const RN=N.map((n,i)=>[n,i]).filter(([n])=>n[2]>=0);let dmin=1e9;for(const [a] of RN)for(const [b] of RN)if(a!==b){const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<dmin)dmin=d}
+ const fit=Math.min((host.clientWidth-20)/(W+600),9),base=Math.max(fit,Math.min(0.2,38/dmin));let z=host._z!=null?host._z:(N.length>40?base:fit),sel=host._sel;
+ const sz=n=>{if(n[2]<0)return 12;const t=R[n[2]][0];return t===0?42:t===2?32:26};
+ const draw=()=>{const pad=40,X=n=>(n[0]-x0)*z+pad,Y=n=>(n[1]-y0)*z+pad,w=W*z+2*pad,h=H*z+2*pad,pts=sumR(al);
+  const sc=host.querySelector('.pl4sc'),sl=sc?sc.scrollLeft:null,stp=sc?sc.scrollTop:null;
+  host.innerHTML=`<div class="pl4bar"><b>${pts}</b> ponto${pts===1?'':'s'}<span></span><button type="button" class="btn sm ghost" data-z="1" aria-label="Aproximar">+</button><button type="button" class="btn sm ghost" data-z="-1" aria-label="Afastar">−</button>${pts?'<button type="button" class="btn sm ghost" data-z="0">Limpar</button>':''}</div>
+  <div class="pl4sc"><div class="pl4cv" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}" aria-hidden="true">${C.map(([a,b])=>{const A=N[a],B=N[b];if(!A||!B)return '';const on=(al[a]||A[3])&&(al[b]||B[3]);return `<line x1="${X(A)}" y1="${Y(A)}" x2="${X(B)}" y2="${Y(B)}" class="${on?'on':''}"/>`}).join('')}</svg>
+  ${N.map((n,i)=>{const r=n[2]>=0?R[n[2]]:null,s=sz(n),v=al[i]||0;if(!r)return `<i class="pl4r${n[3]?' root':''}" style="left:${X(n)-s/2}px;top:${Y(n)-s/2}px;width:${s}px;height:${s}px"></i>`;
+   return `<button type="button" class="pl4n t${r[0]}${v?' on':''}${sel===i?' sel':''}" data-n="${i}" style="left:${X(n)-s/2}px;top:${Y(n)-s/2}px;width:${s}px;height:${s}px" aria-label="${esc(r[1])}: ${v} de ${r[3]}">${p4i(r[4],s-6)}${v?`<em>${v}</em>`:''}</button>`}).join('')}</div></div>
+  <div class="pl4info" aria-live="polite">${sel!=null&&N[sel]&&N[sel][2]>=0?(()=>{const r=R[N[sel][2]],v=al[sel]||0;return `<div class="pl4ih">${p4i(r[4],44)}<div><b>${esc(r[1])}</b>${r[2]&&r[2]!==r[1]?`<small>${esc(r[2])}</small>`:''}<small>${['Skill','Melhoria','Passiva'][r[0]]||''} · ${v} de ${r[3]} ponto${r[3]===1?'':'s'}</small></div></div>
+   <div class="pl4ib"><button type="button" class="btn sm ghost" data-r="-1"${v?'':' disabled'}>−</button><button type="button" class="btn sm" data-r="1"${v<r[3]?'':' disabled'}>+</button>${r[3]>1?`<button type="button" class="btn sm ghost" data-r="9"${v<r[3]?'':' disabled'}>Máximo</button>`:''}</div>
+   <p>${esc(r[5]).replace(/\n/g,'<br>')}</p>`})():'<p class="meta">Toque num nó para ver a descrição.</p>'}</div>`;
+  const nsc=host.querySelector('.pl4sc');if(sl!=null){nsc.scrollLeft=sl;nsc.scrollTop=stp}else{const rt=N.findIndex(n=>n[3]);const c=rt>=0?N[rt]:[x0+W/2,y0+H/2];nsc.scrollLeft=Math.max(0,X(c)-nsc.clientWidth/2);nsc.scrollTop=Math.max(0,Y(c)-nsc.clientHeight/2)}};
+ host.onclick=e=>{const b=e.target.closest('[data-n],[data-r],[data-z]');if(!b)return;
+  if(b.dataset.z!=null){const k=+b.dataset.z;if(!k){if(!confirm('Tirar todos os pontos desta árvore?'))return;for(const i in al)delete al[i];onCh()}else{const sc=host.querySelector('.pl4sc'),cx=(sc.scrollLeft+sc.clientWidth/2)/z,cy=(sc.scrollTop+sc.clientHeight/2)/z;z=Math.max(fit,Math.min(0.6,z*(k>0?1.3:1/1.3)));host._z=z;draw();sc.scrollLeft=cx*z-sc.clientWidth/2;const s2=host.querySelector('.pl4sc');s2.scrollLeft=cx*z-s2.clientWidth/2;s2.scrollTop=cy*z-s2.clientHeight/2;return}draw();return}
+  if(b.dataset.n!=null){const i=+b.dataset.n;if(sel===i||!al[i]){const r=R[N[i][2]];if(!al[i]&&r){al[i]=1;onCh()}}sel=host._sel=i;draw();return}
+  if(b.dataset.r!=null&&sel!=null){const r=R[N[sel][2]],k=+b.dataset.r,v=al[sel]||0;const nv=k===9?r[3]:Math.max(0,Math.min(r[3],v+k));if(nv)al[sel]=nv;else delete al[sel];onCh();draw()}};
+ /* arrastar para andar */
+ let dr=null;host.onpointerdown=e=>{const sc=e.target.closest('.pl4sc');if(!sc||e.pointerType==='touch'||e.target.closest('button'))return;dr={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop,sc}};
+ host.onpointermove=e=>{if(!dr)return;dr.sc.scrollLeft=dr.l-(e.clientX-dr.x);dr.sc.scrollTop=dr.t-(e.clientY-dr.y)};host.onpointerup=host.onpointerleave=()=>{dr=null};
+ draw()};
+/* Paragon */
+const PGC=['#8a8378','#8a8378','#5f8ff0','#e3c74a','#f2811d'];
+const d4Para=host=>{const f=F(),B=(P4.pb[cur.cls]||[]),NT=P4.nt;let info=host._info||'';
+ const bd=k=>B.find(b=>b[0]===k);const tot=f.pg.reduce((a,b)=>a+b.n.length,0);
+ const cell=(w,r,i)=>{const x=i%w,y=Math.floor(i/w);return r===1?[w-1-y,x]:r===2?[w-1-x,w-1-y]:r===3?[y,w-1-x]:[x,y]};
+ const glN=k=>{const g=P4.gl.find(x=>x[0]===k);return g?g[1]:''};
+ host.innerHTML=`<div class="pl4bar"><b>${tot}</b> pontos de Paragon<span></span>${f.pg.length<10?`<button type="button" class="btn sm" data-pa="add">+ Tabuleiro</button>`:''}</div>
+ ${f.pg.length?'':'<p class="meta">Nenhum tabuleiro ainda. O primeiro costuma ser o inicial (Start).</p>'}
+ ${f.pg.map((p,bi)=>{const b=bd(p.b);if(!b)return '';const w=b[3],P=b[4].map((t,i)=>t<0?null:cell(w,p.r,i)).filter(Boolean),mx=Math.min(...P.map(q=>q[0])),my=Math.min(...P.map(q=>q[1])),gw=Math.max(...P.map(q=>q[0]))-mx+1,gh=Math.max(...P.map(q=>q[1]))-my+1,cs=Math.max(9,Math.min(20,Math.floor((host.clientWidth-30)/gw)));
+  return `<div class="pl4pb"><div class="pl4pbh"><b>${bi+1}. ${esc(b[1])}</b>${b[2]&&b[2]!==b[1]?`<small>${esc(b[2])}</small>`:''}<small>${p.n.length} pontos</small><span></span>
+  <button type="button" class="btn sm ghost" data-pa="glyph" data-b="${bi}">${p.g?'Glyph: '+esc(glN(p.g)):'+ Glyph'}</button>${p.g?`<label class="pl4gl">Nível <input type="number" min="0" max="100" inputmode="numeric" data-gl="${bi}" value="${p.gl||''}"></label>`:''}
+  <button type="button" class="btn sm ghost" data-pa="rot" data-b="${bi}" aria-label="Girar o tabuleiro">⟳</button>${bi?`<button type="button" class="btn sm ghost" data-pa="up" data-b="${bi}" aria-label="Subir">↑</button>`:''}<button type="button" class="plx" data-pa="del" data-b="${bi}" aria-label="Tirar o tabuleiro">×</button></div>
+  <div class="pl4grid" style="--cs:${cs}px;width:${gw*cs}px;height:${gh*cs}px">${b[4].map((t,i)=>{if(t<0)return '';const [x,y]=cell(w,p.r,i),nd=NT[t],on=p.n.includes(i);
+   return `<button type="button" class="pl4c k${nd[5]||''}${on?' on':''}" data-b="${bi}" data-c="${i}" style="left:${(x-mx)*cs}px;top:${(y-my)*cs}px;--pc:${nd[5]==='gate'?'#4fc3c3':nd[5]==='socket'?'#b67cff':nd[5]==='start'?'#fff':PGC[nd[1]]||'#888'}" aria-label="${esc(nd[2]||nd[3].split('\n')[0])}"></button>`}).join('')}</div></div>`}).join('')}
+ <div class="pl4info" aria-live="polite">${info}</div>`;
+ host.onclick=e=>{const c=e.target.closest('[data-c]');if(c){const p=f.pg[+c.dataset.b],i=+c.dataset.c,b=bd(p.b),nd=NT[b[4][i]];const k=p.n.indexOf(i);if(k>=0)p.n.splice(k,1);else p.n.push(i);
+   host._info=`<b>${esc(nd[2]||(['Nó comum','','Nó mágico','Nó raro','Nó lendário'][nd[1]]||'Nó'))}</b>${nd[4]&&nd[4]!==nd[2]?` <small>(${esc(nd[4])})</small>`:''}<p>${esc(nd[3]||'').replace(/\n/g,'<br>')}</p>${nd[5]==='socket'?'<p class="meta">Encaixe de glyph: escolha o glyph no botão do tabuleiro.</p>':''}`;mark();d4Para(host);return}
+  const a=e.target.closest('[data-pa]');if(!a)return;const bi=+a.dataset.b,t=a.dataset.pa;
+  if(t==='add'){const used=new Set(f.pg.map(p=>p.b));pick({title:'Escolher o tabuleiro',load:()=>Promise.resolve(P4),rows:()=>B.filter(b=>!used.has(b[0])),name:r=>r[1],sub:r=>r[2]&&r[2]!==r[1]?r[2]:'',rar:()=>'rare',picon:(D,r,px)=>`<span class="pli none" aria-hidden="true" style="width:${px}px;height:${px}px">▦</span>`,onPick:r=>{f.pg.push({b:r[0],r:0,g:'',gl:0,n:[]});mark();d4Para(host)}})}
+  else if(t==='del'){if(f.pg[bi].n.length&&!confirm('Tirar este tabuleiro e os pontos dele?'))return;f.pg.splice(bi,1);mark();d4Para(host)}
+  else if(t==='rot'){f.pg[bi].r=(f.pg[bi].r+1)%4;mark();d4Para(host)}
+  else if(t==='up'){const x=f.pg.splice(bi,1)[0];f.pg.splice(bi-1,0,x);mark();d4Para(host)}
+  else if(t==='glyph')pick({title:'Escolher o glyph',load:()=>Promise.resolve(P4),rows:()=>P4.gl.filter(g=>!g[3]||g[3].split(',').includes(cur.cls)),name:r=>r[1],sub:r=>[r[2]&&r[2]!==r[1]?r[2]:'',r[4]>=2?'Lendário':'Raro',(r[6]||'').split('\n')[0]].filter(Boolean).join(' · '),rar:r=>r[4]>=2?'legendary':'rare',picon:(D,r,px)=>p4i(r[5],px)||`<span class="pli none" style="width:${px}px;height:${px}px">◆</span>`,
+   chips:[['all','Todos'],['1','Raros'],['2','Lendários']],chip:(r,c)=>c==='1'?r[4]<2:r[4]>=2,onPick:r=>{f.pg[bi].g=r[0];mark();d4Para(host)}})};
+ host.oninput=e=>{const g=e.target.closest('[data-gl]');if(g){f.pg[+g.dataset.gl].gl=Math.max(0,Math.min(100,+g.value||0));mark()}}};
+const d4Merc=host=>{const f=F(),M=P4.mer,m=f.mc;
+ host.innerHTML=`<div class="plf"><span>Contratado</span><div class="plchips">${M.map(x=>`<button type="button" class="plchip${m.m===x[0]?' on':''}" data-m="${x[0]}" aria-pressed="${m.m===x[0]}">${esc(x[1])}</button>`).join('')}</div></div>
+ <div class="plf"><span>Reforço</span><div class="plchips">${M.filter(x=>x[0]!==m.m).map(x=>`<button type="button" class="plchip${m.r===x[0]?' on':''}" data-rf="${x[0]}" aria-pressed="${m.r===x[0]}">${esc(x[1])}</button>`).join('')}</div></div>
+ ${m.m?`<h4>Skills de ${esc((M.find(x=>x[0]===m.m)||[])[1]||'')}</h4><div id="plmct" class="pl4t"></div>`:''}`;
+ host.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(m.m!==b.dataset.m){m.m=b.dataset.m;m.n={};if(m.r===m.m)m.r=''}mark();d4Merc(host)});
+ host.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>{m.r=m.r===b.dataset.rf?'':b.dataset.rf;mark();d4Merc(host)});
+ const t=$('plmct');if(t)d4Tree(t,(M.find(x=>x[0]===m.m)||[])[2],m.n,mark)};
+let wp4='Warplans_General';
+const d4WP=host=>{const f=F();host.innerHTML=`<div class="plchips pl4wp">${P4.wp.map(w=>{const n=sumR(f.wp[w[0]]);return `<button type="button" class="plchip${wp4===w[0]?' on':''}" data-w="${w[0]}" aria-pressed="${wp4===w[0]}">${p4i(w[3],22)}${esc(w[1])}${n?` <b>${n}</b>`:''}</button>`}).join('')}</div><div id="plwpt" class="pl4t"></div>`;
+ host.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wp4=b.dataset.w;const t=$('plwpt');if(t){t._z=null;t._sel=null}d4WP(host)});
+ const al=f.wp[wp4]||(f.wp[wp4]={});d4Tree($('plwpt'),wp4,al,()=>{mark();if(!Object.keys(al).length)delete f.wp[wp4];const c=host.querySelector(`[data-w="${wp4}"]`);if(c){const n=sumR(f.wp[wp4]);let x=c.querySelector('b');if(n){if(!x){x=document.createElement('b');c.append(' ',x)}x.textContent=n}else if(x)x.remove()}})};
+const bind4=()=>{if(cur.game!=='d4')return;document.querySelectorAll('[data-s4]').forEach(b=>b.onclick=()=>{sub4=b.dataset.s4;slotOn=null;$('plbody').innerHTML=faseHtml();bindFase()});
+ if(sub4==='eq')return;d4p().then(()=>{if(!cur||cur.game!=='d4')return;const f=F();
+  if(sub4==='sk'&&cur.cls){const h=$('plst4');if(h)d4Tree(h,TKEY[cur.cls]||cur.cls,f.st,mark)}
+  if(sub4==='pg'&&cur.cls){const h=$('plpg4');if(h)d4Para(h)}
+  if(sub4==='mc'){const h=$('plmc4');if(h)d4Merc(h)}
+  if(sub4==='wp'){const h=$('plwp4');if(h)d4WP(h)}}).catch(()=>say('Não foi possível carregar os dados do D4.',true))};
 window.__plDemo=g=>{cur=norm({title:'Teste',game:g||'poe2'});fase=G[cur.game].fases[0][0];dirty=false;slotOn=null;drawEd()};
 addEventListener('poe2-acc',()=>{const a=acc();if(document.body.dataset.view!=='planner')return;const u=a.user&&a.user();if(!u||!L)draw(sub)});
 if(window.__plPend!=null){const p=window.__plPend;window.__plPend=null;draw(p)}
