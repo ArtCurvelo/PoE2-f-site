@@ -33,10 +33,17 @@ def get(url, f):
 
 def flat(h):
     out = []
-    for x in h:
+    def go(x):
         if isinstance(x, int): out.append(x)
         elif isinstance(x, dict):
-            for y in x.get('add', []): out.append(y)
+            if isinstance(x.get('id'), int): out.append(x['id'])
+            for y in x.get('add', []): go(y)
+            for y in x.get('remove', []):
+                y = y.get('id') if isinstance(y, dict) else y
+                while y in out: out.remove(y)
+        elif isinstance(x, list):
+            for y in x: go(y)
+    go(h)
     return list(dict.fromkeys(out))
 
 def lvl_of(name, i, n):
@@ -103,8 +110,9 @@ def run(slug, sid):
     P = x['profiles']
     keep = T.get('perfis') or [p['name'] for p in P]
     P = [p for p in P if p['name'] in keep]
-    cls, ascN = ASCN[P[0]['ascendancy']]
-    ascid = P[0]['ascendancy']
+    _q = [p['ascendancy'] for p in P if p.get('ascendancy') in ASCN]
+    ascid = _q[-1]
+    cls, ascN = ASCN[ascid]
     items = x['items']
     # nós da ascendência
     an = {int(k): v for k, v in TN.items() if k.isdigit() and v.get('ascendancyName') == ascid}
