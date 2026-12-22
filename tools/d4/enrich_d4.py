@@ -58,6 +58,9 @@ def source(name):
     return {'k':'random','t':'Drop aleatório (qualquer monstro pode dropar). Também dá para fazer no Horadric Cube.'}
 
 # ---------- itens ----------
+def best_img(g):
+    """Imagem própria da classe quando existe (a padrão às vezes é de outro item)."""
+    return next((i['male'] for i in g.get('images',[]) if i.get('male')),0) or g.get('image')
 TYPE_PT={'Helm':'Helm','ChestArmor':'Chest','Gloves':'Gloves','Legs':'Pants','Boots':'Boots','Amulet':'Amulet','Ring':'Ring','Charm':'Charm','Seal':'Seal'}
 def slot_label(it):
     t=it.get('type','');n=(E['itemTypes'].get(t) or {}).get('name',t)
@@ -65,7 +68,9 @@ def slot_label(it):
 def item_info(x):
     k=x['id'];g=G['items'].get(k,{});e=E['items'].get(k,{})
     mt=g.get('magicType',0);name=e.get('name') or x.get('name') or k
-    o={'n':name,'tipo':slot_label(g),'ico':ico(g.get('image'))}
+    # charm do Talisman feito de um único usa imagem genérica: mostra a do único original
+    gi_=G['items'].get(k[len('Talisman_Charm_Unique_'):]) if k.startswith('Talisman_Charm_Unique_') else None
+    o={'n':name,'tipo':slot_label(g),'ico':ico(best_img(gi_ or g))}
     if 'Unique' in k or mt==2:
         o['r']='unique';aff=(g.get('explicits') or [None])[0]
         vals=None
@@ -188,7 +193,7 @@ for f in sorted(glob.glob(OUT+'builds/d4/d4-*.json')):
             # único citado no guia mas fora deste perfil
             key=next((k for k,v in E['items'].items() if v.get('name')==u['n'] and 'Unique' in k),None)
             if key:
-                gg=G['items'][key];u['ico']=ico(gg.get('image'));u['tipo']=slot_label(gg);u['src']=source(u['n'])
+                gg=G['items'][key];u['ico']=ico(best_img(gg));u['tipo']=slot_label(gg);u['src']=source(u['n'])
                 aff=(gg.get('explicits') or [None])[0]
                 if aff in E['affixes']:u['pw']=fmt(E['affixes'][aff].get('desc',''))
                 u['r']='mythic' if u['n'] in BL['myth'] else 'unique'
