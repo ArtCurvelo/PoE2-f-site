@@ -18,17 +18,27 @@ let UID=0;const STORE={};
 const pic=(it,px)=>it.sp?`<span class="gdsp" aria-hidden="true" style="${px?`width:${px}px;height:${px}px;`:''}background-image:url(${esc(it.sp.f)});background-size:${it.sp.c*100}% ${it.sp.r*100}%;background-position:${(it.sp.i%it.sp.c)/(it.sp.c-1)*100}% ${Math.floor(it.sp.i/it.sp.c)/Math.max(1,it.sp.r-1)*100}%"></span>`:it.ico?`<img src="${esc(it.ico)}" alt=""${px?` width="${px}" height="${px}"`:''} loading="lazy">`:'';
 const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:${p[1]} / span ${p[3]}`;
  if(!it)return `<div class="gdc empty" style="${st}" aria-hidden="true"><small>${LBL[k]||''}</small></div>`;
- return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}</button>`};
+ return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}${it.src&&it.src.k==='boss'&&it.src.b?`<b class="gdcb" title="${esc(it.src.t)}">${esc(/Expedition|Breach|Delirium|Ritual|Abyss/.test(it.src.b)?it.src.b:'Chefe')}</b>`:''}</button>`};
 const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
 
-const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';
- return `<div class="gdt r-${esc(it.r||'rare')}">${pic(it,64)}<div><b class="gdtn">${esc(it.n)}</b>${it.en?` <small class="gden2">(${esc(it.en)})</small>`:''}${it.corr?' <small class="gdcor">Corrompido</small>':''}<small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small>${it.socks&&it.socks.length?`<small>Encaixes: ${it.socks.map(esc).join(', ')}</small>`:''}<small hidden></small>
+const SRCK={boss:'Origem fixa',random:'Drop aleatório',mythic:'Mythic',unknown:'A confirmar'};
+const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';const U=it.r==='unique',poe=it.fx||it.req||it.props;
+ const src=it.src||(poe&&!U?{k:'random',t:'Item raro: qualquer item desta base com atributos parecidos serve. Procure nos drops, nos vendedores ou no Trade.'}:null);
+ return `<div class="gdt r-${esc(it.r||'rare')}"><div class="gdth">${pic(it,64)}<div><b class="gdtn">${esc(it.n)}</b>${it.en?` <small class="gden2">(${esc(it.en)})</small>`:''}${it.corr?' <small class="gdcor">Corrompido</small>':''}<small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small></div></div>
+  <div class="gdtb">
+  ${it.props&&it.props.length?`<ul class="gdpr">${it.props.map((x,i)=>`<li${i?'':' class="cls"'}>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${it.req?`<p class="gdrq"><b>Requer:</b> ${esc(it.req)}</p>`:''}
+  ${it.socks&&it.socks.length?`<p class="gdrq"><b>Encaixes:</b> ${it.socks.map(esc).join(', ')}</p>`:''}
+  ${it.imp&&it.imp.length?`<ul class="gdfx imp">${it.imp.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
+  ${U&&it.fx&&it.fx.length?`<ul class="gdfx">${it.fx.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
+  ${it.mods&&it.mods.length?(U&&it.fx&&it.fx.length?`<details><summary>Valores do item montado no guia (inglês)</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:`<p class="gdsub">${U?'Efeitos do item (inglês)':'Atributos para procurar (do guia, em inglês)'}</p><ul class="gdfx en">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`):''}
+  ${it.flav?`<p class="gdfl">${esc(it.flav)}</p>`:''}
   ${it.p?`<p>${esc(it.p)}</p>`:''}
   ${it.asp?`<p><b>Aspect:</b> ${esc(it.asp)}</p>${it.aspd?`<details><summary>Texto do aspect no jogo (inglês)</summary><p class="gden">${esc(it.aspd)}</p></details>`:''}`:''}
   ${it.set?`<p><b>Set:</b> ${esc(it.set)}</p>${it.setb&&it.setb.length?`<details><summary>Bônus do set (inglês)</summary>${it.setb.map(x=>`<p class="gden"><b>${x.q} peças:</b> ${esc(x.t)}</p>`).join('')}</details>`:''}`:''}
   ${it.pw?`<details${it.p?'':' open'}><summary>Poder do único no jogo (inglês)</summary><p class="gden">${esc(it.pw)}</p></details>`:''}
-  ${it.mods&&it.mods.length?`<details><summary>${it.r==='unique'?'Atributos do item (inglês)':'Atributos para procurar (inglês)'}</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:''}
-  ${it.src?`<p class="gdsrc"><span class="tag">${esc(SRC[it.src.k]||'Onde conseguir')}</span> ${esc(it.src.t)}</p>`:''}</div></div>`};
+  </div>
+  ${src?`<div class="gdbar s-${esc(src.k)}"><span class="tag">${esc(poe?(SRCK[src.k]||'Onde conseguir'):(SRC[src.k]||'Onde conseguir'))}</span><span><b>Onde conseguir:</b> ${esc(src.t)}</span></div>`:''}</div>`};
 
 /* sets = [{t:'Fase', slots:{w1:item,...}, extra:[item...], extraT:'Flasks e Charms'}] */
 const doll=(game,sets,opt={})=>{const id='gd'+(++UID);STORE[id]={sets,game,cur:0};const L=LAY[game]||LAY.poe;
