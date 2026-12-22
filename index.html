@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222153810';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222154251';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -1239,7 +1239,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222153810"></script>
+<script src="gear.js?v=20261222154251"></script>
 <style id="fx2">
 /* ===== fundo dinâmico v2 + destaque ===== */
 :root{--gacc:#e5484f;--gacc2:#7d1b24}
@@ -1266,7 +1266,7 @@ body.sidelock{overflow:hidden}
 .topbar{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .topbar .game.on,.topbar .game[aria-current=true]{box-shadow:0 0 0 1px var(--gold),0 6px 20px rgba(232,195,124,.22)}
 /* ===== conta: página inteira ===== */
-#acm.fanm{place-items:start stretch;padding:0;background:radial-gradient(900px 600px at 85% 0%,color-mix(in srgb,var(--gacc2) 70%,transparent),transparent 65%),rgba(8,6,9,.97);backdrop-filter:none}
+#acm.fanm{place-items:start stretch;padding:0;background:radial-gradient(900px 600px at 85% 0%,color-mix(in srgb,var(--gacc2) 70%,transparent),transparent 65%),#0b0809;backdrop-filter:none;overflow-y:auto}
 #acm .acb{max-width:1180px;width:100%;margin:0 auto;padding:16px max(4vw,16px) 48px;border:0;border-radius:0;background:transparent;box-shadow:none}
 #acm .acbar{display:flex;align-items:center;gap:12px;min-height:56px;margin-bottom:14px;border-bottom:1px solid rgba(232,195,124,.16)}
 #acm #acx{position:static;width:auto;height:44px;padding:0 14px;font-size:15px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:rgba(30,23,25,.8)}
@@ -1311,7 +1311,7 @@ body.sidelock{overflow:hidden}
 .acpg{display:block;padding:16px;border-radius:14px;background:var(--p1);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
 .acpg:hover{border-color:var(--gold);transform:translateY(-2px)}
 .acpg small{color:var(--mute)}.acpg b{display:block;font-family:Cinzel,serif;font-size:22px;color:var(--gold);margin:2px 0}
-.acbar2{height:8px;border-radius:8px;background:#2a2022;margin-top:10px;overflow:hidden}.acbar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--gacc),var(--gold))}
+.acbar2{display:block;height:8px;border-radius:8px;background:#2a2022;margin-top:10px;overflow:hidden}.acbar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--gacc),var(--gold))}
 .aclist{display:grid;gap:10px}
 .acrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--p1);border:1px solid var(--line)}
 .acrow h4{margin:0;font-size:16px}.acrow small{color:var(--mute)}
@@ -1321,7 +1321,7 @@ body.sidelock{overflow:hidden}
 .favb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(30,23,25,.8);color:var(--mute);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .favb svg{width:18px;height:18px}
 .favb[aria-pressed=true]{color:#1a1206;background:linear-gradient(135deg,#f6dea8,var(--gold));border-color:transparent}
-@media(max-width:820px){.acgrid,.acdash{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.acgrid,.acdash{grid-template-columns:minmax(0,1fr)}.acform{order:-1}.acart ul{gap:10px}.acart svg{width:180px}}
 </style>
 </head>
 <body>
@@ -4851,29 +4851,53 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
 }
 }
 </script>
-<div class="fanm" id="acm" role="dialog" aria-modal="true" aria-labelledby="act" hidden><div class="fanb acb"><button type="button" class="fanx" id="acx" aria-label="Fechar">✕</button>
+<div class="fanm" id="acm" role="dialog" aria-modal="true" aria-labelledby="act" hidden><div class="fanb acb">
+<div class="acbar"><button type="button" class="fanx" id="acx">← Voltar ao site</button><span class="acbrand">Grimório</span></div>
 <h2 id="act">Sua conta</h2>
 <div id="acoff"><p>As contas ainda não estão ligadas neste site. Por enquanto, seu progresso fica salvo só neste navegador, e ninguém mais vê.</p><p class="meta">Para levar o progresso a outro aparelho, use “Levar meu progresso para outro aparelho”, na build.</p></div>
-<div id="acout" hidden>
+<div id="acout" hidden><div class="acgrid">
+ <div class="acart"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#e8c37c" stroke-width="1.5"><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="70" stroke-dasharray="4 6"/><path d="M100 8v184M8 100h184M35 35l130 130M165 35 35 165"/><circle cx="100" cy="100" r="30"/></g></svg><h3>Seu grimório, em qualquer aparelho</h3><p>Crie uma conta grátis e o site guarda tudo o que você marca enquanto joga.</p>
+  <ul><li><i>1</i><div><b>Progresso das builds</b><br><small>Fase, nível e quests feitas de cada build.</small></div></li>
+  <li><i>2</i><div><b>Grimório Planner</b><br><small>Suas builds montadas, com árvore, gemas e equipamento.</small></div></li>
+  <li><i>3</i><div><b>Favoritos</b><br><small>Marque builds com a estrela e ache tudo no seu painel.</small></div></li>
+  <li><i>4</i><div><b>Sem anúncio e sem custo</b><br><small>Site de fãs, sem fins lucrativos. Só o seu e-mail fica guardado.</small></div></li></ul></div>
+ <div class="acform">
  <div class="actab" role="tablist" aria-label="Conta"><button type="button" role="tab" data-acm="in" aria-selected="true">Entrar</button><button type="button" role="tab" data-acm="up" aria-selected="false">Criar conta</button></div>
  <form id="acf" novalidate>
-  <label class="reqf"><span>E-mail</span><input id="ace" type="email" autocomplete="email" required maxlength="200"></label>
-  <label class="reqf" id="acpw"><span>Senha <small id="acpwh"></small></span><input id="acp" type="password" autocomplete="current-password" minlength="8" maxlength="72" required></label>
-  <label class="reqf" id="acpw2" hidden><span>Repita a senha</span><input id="acp2" type="password" autocomplete="new-password" maxlength="72"></label>
+  <label class="reqf"><span>E-mail</span><input id="ace" type="email" autocomplete="email" required maxlength="200" placeholder="voce@exemplo.com"></label>
+  <label class="reqf" id="acpw"><span>Senha <small id="acpwh"></small></span><span class="pwr"><input id="acp" type="password" autocomplete="current-password" minlength="8" maxlength="72" required><button type="button" class="pweye" data-pw="acp" aria-pressed="false" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span><span class="acmeter" id="acmeter" hidden><i></i></span><span class="acmh" id="acmh" hidden></span></label>
+  <label class="reqf" id="acpw2" hidden><span>Repita a senha</span><span class="pwr"><input id="acp2" type="password" autocomplete="new-password" maxlength="72"><button type="button" class="pweye" data-pw="acp2" aria-pressed="false" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
   <button type="submit" class="btn" id="acgo">Entrar</button>
   <p class="meta" id="acmsg" role="status" aria-live="polite"></p>
   <button type="button" class="linkb" id="acforgot">Esqueci minha senha</button>
- </form>
-</div>
-<form id="acnew" hidden novalidate><p>Escolha a nova senha da sua conta.</p><label class="reqf"><span>Nova senha <small>(mínimo 8 caracteres)</small></span><input id="acnp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><button type="submit" class="btn">Salvar nova senha</button><p class="meta" id="acnmsg" role="status" aria-live="polite"></p></form>
-<div id="acin" hidden>
- <p>Conectado como <b id="acwho"></b>.</p>
- <p class="meta" id="acsync">Seu progresso é salvo na conta automaticamente.</p>
- <div id="acpick" hidden class="callout"><p id="acpickt"></p><div class="reqact"><button type="button" class="btn" id="acuseacc">Usar o da conta</button><button type="button" class="btn" id="acusedev">Enviar o deste aparelho</button></div></div>
- <p><a class="btn" href="#/planner" id="acplan">Abrir o Grimório Planner</a></p><p class="admlink" hidden><a class="btn" href="#/admin">Abrir o painel de ADM</a></p><div class="reqact"><button type="button" class="btn" id="acnow">Salvar agora</button><button type="button" class="btn" id="aclogout">Sair</button></div>
- <button type="button" class="linkb" id="acwipe">Sair e apagar o progresso deste aparelho (computador compartilhado)</button>
-</div>
+  <div class="acor2">ou</div>
+  <button type="button" class="btn" id="acskip">Continuar sem conta</button>
+  <p class="meta">Sem conta, o progresso fica salvo só neste navegador.</p>
+ </form></div>
 </div></div>
+<form id="acnew" hidden novalidate><p>Escolha a nova senha da sua conta.</p><label class="reqf"><span>Nova senha <small>(mínimo 8 caracteres)</small></span><input id="acnp" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label><button type="submit" class="btn">Salvar nova senha</button><p class="meta" id="acnmsg" role="status" aria-live="polite"></p></form>
+<div id="acin" hidden><div class="acdash">
+ <aside class="acprof"><div class="acav" id="acav" aria-hidden="true">?</div><div><small class="meta">Conectado como</small><b id="acwho"></b><p class="meta" id="acsync">Seu progresso é salvo na conta automaticamente.</p></div>
+  <div id="acpick" hidden class="callout"><p id="acpickt"></p><div class="reqact"><button type="button" class="btn" id="acuseacc">Usar o da conta</button><button type="button" class="btn" id="acusedev">Enviar o deste aparelho</button></div></div>
+  <nav class="acnav" aria-label="Atalhos da conta"><a href="#/planner" id="acplan">Grimório Planner <small>suas builds →</small></a><a href="#/builds">Todas as builds <small>→</small></a><a href="#/m">Manuais <small>→</small></a><span class="admlink" hidden><a href="#/admin">Painel de ADM <small>→</small></a></span></nav>
+  <div class="reqact"><button type="button" class="btn" id="acnow">Salvar agora</button><button type="button" class="btn" id="aclogout">Sair</button></div>
+  <button type="button" class="linkb" id="acwipe">Sair e apagar o progresso deste aparelho (computador compartilhado)</button></aside>
+ <div class="acmain"><section><h3>Continue de onde parou</h3><div class="acprog" id="acprog"></div></section>
+  <section><h3>Favoritos</h3><div class="aclist" id="acfavs"></div></section></div>
+</div></div>
+</div></div>
+<script>/* favoritos: estrela nas páginas de build */
+(()=>{const ST='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+ const route=()=>{const h=location.hash;let m=h.match(/^#\/build\/([a-z0-9-]+)/);if(m)return{g:'poe2',id:m[1],h:'#/build/'+m[1]};m=h.match(/^#\/jogo\/([a-z0-9]+)\/build\/([a-z0-9-]+)/);return m?{g:m[1],id:m[2],h:'#/jogo/'+m[1]+'/build/'+m[2]}:null};
+ const L=()=>{const v=window.__store?__store.get('cd-fav',[]):[];return Array.isArray(v)?v:[]};
+ const paint=b=>{const on=L().some(x=>x.h===b.dataset.h);b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'Favoritada':'Favoritar'};
+ let t=0;const run=()=>{clearTimeout(t);t=setTimeout(()=>{const r=route();if(!r)return;
+  const h1=[...document.querySelectorAll('main h1, [data-view] h1, .gbhead h1')].find(e=>e.offsetParent&&!e.closest('#acm,.fanm'));if(!h1)return;
+  let b=h1.parentElement.querySelector(':scope > .favb');if(b&&b.dataset.h===r.h)return;if(b)b.remove();
+  b=document.createElement('button');b.type='button';b.className='favb';b.dataset.h=r.h;b.innerHTML=ST+'<span></span>';h1.after(b);paint(b);
+  b.onclick=()=>{let f=L();const i=f.findIndex(x=>x.h===r.h);if(i>=0)f.splice(i,1);else f.unshift({h:r.h,g:r.g,id:r.id,t:h1.textContent.trim()});__store.set('cd-fav',f.slice(0,60));paint(b)}},250)};
+ addEventListener('hashchange',run);addEventListener('poe2-fav',()=>document.querySelectorAll('.favb').forEach(paint));
+ new MutationObserver(run).observe(document.body,{childList:true,subtree:true});run()})();</script>
 <div class="fanm" id="fanm" role="dialog" aria-modal="true" aria-labelledby="fant" hidden><div class="fanb"><button type="button" class="fanx" id="fanx" aria-label="Fechar">✕</button><h2 id="fant">Bem-vindo ao Grimório</h2><p>Este é um <b>site feito por fãs</b>, <b>sem fins lucrativos</b>: ninguém ganha nada com ele. É material de estudo, em português, de Path of Exile 2, Path of Exile e Diablo.</p><small>Não tem afiliação com a Grinding Gear Games, com a Blizzard Entertainment, com o Mobalytics, com o Maxroll nem com os autores dos guias originais. Path of Exile é marca da Grinding Gear Games. Diablo é marca da Blizzard Entertainment.</small><button type="button" class="btn" id="fanok">OK, entendi</button></div></div>
 <script>(()=>{const m=document.getElementById('fanm');let ok=false;try{ok=localStorage.getItem('cd-fan-ok')==='1'}catch(e){}
 const close=()=>{m.hidden=true;try{localStorage.setItem('cd-fan-ok','1')}catch(e){}};
@@ -4930,9 +4954,9 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  const btn=$('#acopen');
  const setMode=x=>{mode=x;document.querySelectorAll('[data-acm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.acm===x)));
   $('#acpw').hidden=x==='forgot';$('#acpw2').hidden=x!=='up';$('#acp').autocomplete=x==='up'?'new-password':'current-password';
-  $('#acpwh').textContent=x==='up'?'(mínimo 8 caracteres)':'';$('#acgo').textContent=x==='up'?'Criar conta':x==='forgot'?'Pedir ajuda com a senha':'Entrar';$('#acforgot').textContent=x==='forgot'?'Voltar para entrar':'Esqueci minha senha';say('')};
+  $('#acpwh').textContent=x==='up'?'(mínimo 8 caracteres)':'';$('#acmeter').hidden=$('#acmh').hidden=x!=='up';meter();$('#acgo').textContent=x==='up'?'Criar conta':x==='forgot'?'Pedir ajuda com a senha':'Entrar';$('#acforgot').textContent=x==='forgot'?'Voltar para entrar':'Esqueci minha senha';say('')};
  const adm=()=>{document.querySelectorAll('.admlink').forEach(a=>a.hidden=!(ses&&ses.user.admin))};
- const ui=()=>{setTimeout(()=>dispatchEvent(new Event('poe2-acc')),0);btn.innerHTML=ses?'Conta':'Entrar<span class="acor"> ou criar conta</span>';btn.classList.toggle('on',!!ses);$('#acoff').hidden=ON;$('#acout').hidden=!ON||!!ses;$('#acin').hidden=!ses;if(ses)$('#acwho').textContent=ses.user.email;$('#act').textContent=ses?'Sua conta':ON?'Entrar ou criar conta':'Contas';adm()};
+ const ui=()=>{setTimeout(()=>dispatchEvent(new Event('poe2-acc')),0);btn.innerHTML=ses?'Conta':'Entrar<span class="acor"> ou criar conta</span>';btn.classList.toggle('on',!!ses);$('#acoff').hidden=ON;$('#acout').hidden=!ON||!!ses;$('#acin').hidden=!ses;if(ses){$('#acwho').textContent=ses.user.email;$('#acav').textContent=(ses.user.email[0]||'?').toUpperCase();dash()}$('#act').textContent=ses?'Sua conta':ON?'Entrar ou criar conta':'Contas';adm()};
  const open=()=>{ui();$('#acnew').hidden=true;m.hidden=false;(ses?$('#acnow'):ON?$('#ace'):$('#acx')).focus()};const close=()=>{m.hidden=true;btn.focus()};
  btn.addEventListener('click',open);$('#acx').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});
  document.querySelectorAll('[data-acm]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.acm)));
@@ -4951,7 +4975,29 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  $('#acusedev').addEventListener('click',async()=>{$('#acpick').hidden=true;await push()});
  const out=async wipe=>{if(ses&&sync.dirty&&$('#acpick').hidden)await push();ses=null;LS.set('poe2-xauth',null);
   if(wipe){apply({});LS.set('poe2-sync',null);location.reload();return}ui();close();if(location.hash==='#/admin')location.hash='#/'};
- $('#aclogout').addEventListener('click',()=>out(false));$('#acwipe').addEventListener('click',()=>out(true));
+ $('#aclogout').addEventListener('click',()=>out(false));
+ /* senha: mostrar/esconder e força */
+ document.querySelectorAll('#acm .pweye').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.pw),on=i.type==='password';i.type=on?'text':'password';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Esconder senha':'Mostrar senha')}));
+ function meter(){const v=$('#acp').value,bar=$('#acmeter i'),h=$('#acmh');if(!bar)return;let n=0;if(v.length>=8)n++;if(v.length>=12)n++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))n++;if(/\d/.test(v))n++;if(/[^A-Za-z0-9]/.test(v))n++;
+  const L=[['','Use pelo menos 8 caracteres.'],['#e0414a','Fraca: misture letras e números.'],['#e6a23c','Média: dá para melhorar.'],['#e6c63c','Boa.'],['#7dd36a','Forte.'],['#57d36a','Muito forte.']][v?Math.max(1,n):0];
+  bar.style.width=(v?Math.max(1,n)*20:0)+'%';bar.style.background=L[0];h.textContent=L[1]}
+ $('#acp').addEventListener('input',meter);
+ $('#acskip').addEventListener('click',()=>{try{localStorage.setItem('cd-has-acc','1')}catch(e){}close()});
+ /* painel: progresso e favoritos */
+ let IDX=null;const idxs=()=>IDX||(IDX=Promise.all([['poe2','builds/index.json'],['poe1','builds/poe1/index.json'],['d4','builds/d4/index.json'],['d3','builds/d3/index.json'],['d2','builds/d2/index.json']].map(([g,u])=>fetch(u).then(r=>r.ok?r.json():[]).then(L=>(Array.isArray(L)?L:L.builds||[]).map(b=>({...b,g}))).catch(()=>[]))).then(a=>a.flat()));
+ const GN={poe2:'Path of Exile 2',poe1:'Path of Exile',d4:'Diablo IV',d3:'Diablo III',d2:'Diablo II'};
+ function dash(){const ae=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),P=$('#acprog'),F=$('#acfavs');if(!P)return;const st=window.__store;
+  const fav=(st.get('cd-fav',[])||[]).filter(x=>x&&x.h);
+  F.innerHTML=fav.length?fav.map((x,i)=>`<div class="acrow"><div><h4>${ae(x.t)}</h4><small>${ae(GN[x.g]||'')}</small></div><div class="reqact"><a class="btn" href="${ae(x.h)}">Abrir</a><button type="button" class="btn" data-unfav="${i}" aria-label="Tirar ${ae(x.t)} dos favoritos">Tirar</button></div></div>`).join(''):'<p class="acempty">Nenhum favorito ainda. Na página de uma build, toque na estrela "Favoritar".</p>';
+  F.querySelectorAll('[data-unfav]').forEach(b=>b.onclick=()=>{fav.splice(+b.dataset.unfav,1);st.set('cd-fav',fav);dash();dispatchEvent(new Event('poe2-fav'))});
+  P.innerHTML='<p class="meta">Carregando…</p>';
+  idxs().then(L=>{const cards=[];
+   if(localStorage.getItem('cd-last'))cards.push(`<a class="acpg" href="#/build/cyclone-duelist"><small>Path of Exile 2</small><b>Cyclone Duelista</b><small>Guia principal do site</small></a>`);
+   L.forEach(b=>{const ph=st.get('cd-gb-'+b.id,null),lv=+st.get('cd-gb-lv-'+b.id,0)||0,q=(st.get('cd-gb-q-'+b.id,[])||[]).length,ck=Object.keys(localStorage).filter(k=>k.startsWith('cd-gmck-'+b.g+'-'+b.id)).length;
+    if(ph==null&&!lv&&!q&&!ck)return;const h=b.g==='poe2'?'#/build/'+b.id:'#/jogo/'+b.g+'/build/'+b.id;
+    cards.push(`<a class="acpg" href="${h}"><small>${ae(GN[b.g]||'')}</small><b>${ae(b.tp||b.t)}</b><small>${lv?'Nível '+lv:'Fase salva'}${q?' · '+q+' quests feitas':''}</small>${lv?`<span class="acbar2" aria-hidden="true"><i style="width:${Math.min(100,lv)}%"></i></span>`:''}</a>`)});
+   P.innerHTML=cards.length?cards.join(''):'<p class="acempty">Abra uma build e marque a sua fase ou o seu nível: ela aparece aqui para você voltar rápido.</p>'})}
+ window.__accDash=dash;$('#acwipe').addEventListener('click',()=>out(true));
  /* pedidos de build */
  window.__acReq=ON?async p=>{await api('/build_request',{method:'POST',body:{link:p.l,game:p.g||'',class:p.c||'',difficulty:p.t||'',contact:p.k||''}});return true}:null;
  /* ---- painel de ADM ---- */
@@ -5049,6 +5095,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222153810" defer></script>
+<script src="planner.js?v=20261222154251" defer></script>
 </body>
 </html>
