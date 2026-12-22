@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222154251';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222154728';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -1239,7 +1239,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222154251"></script>
+<script src="gear.js?v=20261222154728"></script>
 <style id="fx2">
 /* ===== fundo dinâmico v2 + destaque ===== */
 :root{--gacc:#e5484f;--gacc2:#7d1b24}
@@ -1257,6 +1257,8 @@ body.sidelock{overflow:hidden}
 @keyframes fxspin{to{transform:rotate(360deg)}}
 .grimbg canvas{position:absolute;inset:0;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.grimbg .fog,.grimbg .fxsig g{animation:none}.grimbg canvas{display:none}}
+.grimbg.fx2 .sg,.grimbg.fx2 .em{display:none}
+@media(max-width:700px){.grimbg .fxsig{width:110vmin;right:-40vmin;top:2vh;opacity:.16}}
 /* destaque */
 .hero{background:radial-gradient(ellipse at 70% 60%,rgba(29,44,68,.55) 0%,rgba(12,10,16,.35) 60%)!important}
 .hero h1{background:linear-gradient(100deg,#fff4d8,#e8c37c 55%,#d9767b);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
@@ -4851,6 +4853,21 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
 }
 }
 </script>
+<script>/* fundo dinâmico: névoa, runas e brasas na cor do jogo */
+(()=>{const bg=document.querySelector('.grimbg');if(!bg)return;const root=document.documentElement;
+ const SIG='<svg class="fxsig" viewBox="0 0 400 400" fill="none" stroke="#e8c37c"><g class="r1"><circle cx="200" cy="200" r="190" stroke-width="1"/><circle cx="200" cy="200" r="176" stroke-width=".6" stroke-dasharray="2 9"/><g font-family="Cinzel,serif" font-size="13" fill="#e8c37c" stroke="none"><text x="200" y="22" text-anchor="middle">ᚱ ᚢ ᚾ ᛖ</text><text x="200" y="388" text-anchor="middle">ᛟ ᛞ ᛉ ᚷ</text><text x="16" y="205">ᛏ</text><text x="376" y="205">ᛒ</text></g></g><g class="r2"><polygon points="200,46 333,277 67,277" stroke-width="1"/><polygon points="200,354 67,123 333,123" stroke-width="1"/><circle cx="200" cy="200" r="132" stroke-width=".8"/></g><g class="r3"><circle cx="200" cy="200" r="70" stroke-width="1.2"/><circle cx="200" cy="200" r="58" stroke-width=".5" stroke-dasharray="4 4"/><path d="M200 130v140M130 200h140" stroke-width=".6"/></g></svg>';
+ bg.insertAdjacentHTML('afterbegin','<i class="fxtint"></i><i class="fog"></i><i class="fog b"></i>'+SIG+'<canvas></canvas>');bg.classList.add('fx2');
+ /* cor por jogo */
+ let col='#e5484f';const tint=()=>{col=getComputedStyle(root).getPropertyValue('--gacc').trim()||'#e5484f'};
+ const game=()=>{const g=document.querySelector('.topbar .game[aria-current=true]');const v=g?g.dataset.game:'poe2';if(root.dataset.gfx!==v){root.dataset.gfx=v;tint()}};
+ const tb=document.querySelector('.topbar');if(tb)new MutationObserver(game).observe(tb,{subtree:true,attributes:true,attributeFilter:['aria-current']});addEventListener('hashchange',()=>setTimeout(game,60));game();tint();
+ /* brasas */
+ const cv=bg.querySelector('canvas'),cx=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)');let W=0,H=0,P=[],raf=0;
+ const mk=a=>({x:Math.random()*W,y:a?Math.random()*H:H+10,r:.6+Math.random()*1.8,v:.15+Math.random()*.5,w:Math.random()*6.28,a:.3+Math.random()*.55});
+ const rs=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const n=Math.round(Math.min(70,W*H/18000));P=Array.from({length:n},()=>mk(true))};
+ const tick=()=>{raf=0;cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.w+=.01;p.x+=Math.sin(p.w)*.3;if(p.y<-10)Object.assign(p,mk(false));const f=Math.max(0,Math.min(1,p.y/H));cx.globalAlpha=p.a*f;cx.fillStyle=p.r>1.6?'#f6dea8':col;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}go()};
+ const go=()=>{if(!raf&&!RM.matches&&document.visibilityState==='visible')raf=requestAnimationFrame(tick)};
+ rs();addEventListener('resize',()=>{clearTimeout(rs.t);rs.t=setTimeout(rs,150)});document.addEventListener('visibilitychange',go);RM.addEventListener&&RM.addEventListener('change',()=>{if(RM.matches)cx.clearRect(0,0,W,H);go()});go()})();</script>
 <div class="fanm" id="acm" role="dialog" aria-modal="true" aria-labelledby="act" hidden><div class="fanb acb">
 <div class="acbar"><button type="button" class="fanx" id="acx">← Voltar ao site</button><span class="acbrand">Grimório</span></div>
 <h2 id="act">Sua conta</h2>
@@ -5095,6 +5112,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222154251" defer></script>
+<script src="planner.js?v=20261222154728" defer></script>
 </body>
 </html>
