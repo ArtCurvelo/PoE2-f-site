@@ -1029,5 +1029,50 @@
 "x": 11,
 "tipo": "starter",
 "tp": "Arco Elétrico · Tecelã da Tempestade"
+},
+{
+"id": "whirling-assault-martial-artist",
+"game": "poe2",
+"t": "Whirling Assault Martial Artist",
+"cls": "Monk",
+"asc": "Martial Artist",
+"sk": "Whirling Assault",
+"d": "O Monge mais fácil de começar: sobe de level sem precisar de arma (Hollow Palm) e, nos mapas, gira com o cajado limpando a tela inteira.",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame",
+"Aspiracional"
+],
+"ver": "1.0",
+"upd": "2026-12-11",
+"author": "havoc616",
+"src": "https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide",
+"x": 521,
+"tipo": "starter",
+"tp": "Investida Rodopiante · Artista Marcial"
+},
+{
+"id": "hollow-focus-storm-wave-martial-artist",
+"game": "poe2",
+"t": "Hollow Focus Storm Wave Martial Artist",
+"cls": "Monk",
+"asc": "Martial Artist",
+"sk": "Storm Wave",
+"d": "Monge de endgame que cria sinos (Hollow Focus) e explode tudo com Shattering Palm e Herald of Ice; Storm Wave para os chefes.",
+"tag": "Endgame",
+"tabs": [
+"Leveling com Twister",
+"Começo dos mapas",
+"Endgame"
+],
+"ver": "1.0",
+"upd": "2026-12-11",
+"author": "Goratha",
+"src": "https://maxroll.gg/poe2/build-guides/hollow-focus-storm-wave-martial-artist-build-guide",
+"x": 458,
+"tipo": "endgame",
+"tp": "Onda de Tempestade com Foco Oco · Artista Marcial"
 }
 ]

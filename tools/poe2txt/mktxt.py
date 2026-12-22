@@ -2,7 +2,7 @@ import json,re,sys,os
 sys.path.insert(0,'/tmp/claude-0/s/760956131925/scratchpad/mxr');import phnames
 S='/tmp/claude-0/s/760956131925/scratchpad/'
 B=[]
-for f in 'abcd':
+for f in 'abcde':
     ns={};exec(open(S+f'nb/txt_{f}.py').read(),ns);B+=ns['B']
 def lv(n):
     l=n.lower()
@@ -32,6 +32,10 @@ for b in B:
        'tag':b['tag'],'resumo':b['res'],'fortes':b['fortes'],'atencao':b['aten'],'dif':b['dif'],
        'comecar':{'tres':b['tres'],'pra':b['pra'],'nao':b['nao'],'passos':b['passos']},'jogar':{'clear':b['clear'],'boss':b['boss'],'def':b['dfs'],'pad':[]},
        'qa':b['qa'],'perfis':prof,'fases':fases}
+    for n,v in (b.get('fz') or {}).items():
+        if n in fases:fases[n].update(v)
+    if b.get('mec'):T['mec']=b['mec']
+    if b.get('sa'):T['skillsAll']=b['sa']
     json.dump(T,open(S+f'mxr/txt/{b["id"]}.json','w'),ensure_ascii=False)
     out.append((b['id'],b['slug']))
 json.dump(out,open(S+'nb/todo.json','w'));print(len(out))

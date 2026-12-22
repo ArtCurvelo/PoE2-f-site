@@ -22,6 +22,8 @@ PH=[(r'^Campaign\b','Campanha'),(r'^Leveling\b','Leveling'),(r'^Mapping\b','Mapa
     (r'^Alternative Slot Options, pick whichever$','Opções alternativas (escolha qualquer uma)'),(r'^Campaign Example$','Exemplo da campanha'),(r'^Lvl\b','Nível'),
     (r'^Interludes$','Interlúdios'),(r'^Min-Max$','Min-max'),(r'\(High Armour until then\)','(Armour alto até lá)'),(r'^ACT\b','Ato'),(r'^Act\b','Ato'),(r'\(Full screen\)','(tela cheia)'),(r'^Early Campaign$','Começo da campanha'),(r'^Late Campaign$','Fim da campanha'),(r'^Level\b','Nível'),(r' to Maps$',' até os mapas'),(r'\bStep\b','Etapa'),(r'& New Supports','e supports novos'),(r'\(Pick any 5l\)','(qualquer item com 5 links)'),(r'\(No ',"(sem "),(r'\(Ailith',"(com Ailith"),(r'^Lineage Supports$','Lineage Supports (suportes de linhagem)'),(r' & ',' e '),(r'^Early\b','Começo:'),(r'^Late\b','Fim:'),(r'^Mid\b','Meio:')]
 PH.sort(key=lambda x:-len(x[0]))
+import phnames as _P;PH=_P.PH+[p for p in PH if p not in _P.PH]
+PH.sort(key=lambda x:-len(x[0]))
 def ptph(t):
     t=t.strip()
     for a,b in PH:t=re.sub(a,b,t)
