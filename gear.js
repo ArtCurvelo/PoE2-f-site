@@ -47,14 +47,17 @@ const doll=(game,sets,opt={})=>{const id='gd'+(++UID);STORE[id]={sets,game,cur:0
  return `<div class="gdwrap" id="${id}" data-noptn>${tabs}<div class="gdbody">${body(id)}</div></div>`};
 const body=id=>{const S=STORE[id],P=S.sets[S.cur],L=LAY[S.game]||LAY.poe;const s=P.vars?P.vars[S.v||0]:P;
  const vr=P.vars&&P.vars.length>1?`<div class="seg gdsw gdv" role="group" aria-label="Sets do guia nesta fase"><small>Set do guia:</small>${P.vars.map((x,i)=>`<button type="button" data-gdv="${id}" data-i="${i}" aria-pressed="${(S.v||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
- const sw=s.swap&&s.swap.length>1?`<div class="seg gdsw" role="group" aria-label="Weapon set"><small>Weapon set:</small>${s.swap.map((x,i)=>`<button type="button" data-gds="${id}" data-i="${i}" aria-pressed="${(S.sw||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
- const slots={...s.slots,...(s.swap&&s.swap.length?s.swap[S.sw||0].slots:{})};
+ const SW=P.vars?[0,1,2].map(i=>(s.swap||[]).find(w=>w.t==='Set '+(i+1))||(s.swap||[])[i]&&!/^Set \d/.test(s.swap[i].t)&&s.swap[i]||{t:'Set '+(i+1),slots:{}}):(s.swap||[]);
+ const sw=SW.length>1?`<div class="seg gdsw gdws" role="group" aria-label="Weapon set"><small>Weapon set:</small>${SW.map((x,i)=>`<button type="button" class="ws${i+1}" data-gds="${id}" data-i="${i}" aria-pressed="${(S.sw||0)===i}">${P.vars?'Weapon Set '+(i+1):esc(x.t)}${P.vars&&!Object.keys(x.slots).length?' <small>(vazio)</small>':''}</button>`).join('')}</div>`:'';
+ const base={...s.slots};if(P.vars&&(S.sw||0)>0){delete base.w1;delete base.w2}
+ const cw=SW.length?SW[S.sw||0]:null,slots={...base,...(cw?cw.slots:{})};
+ const swNote=P.vars&&cw&&!slots.w1&&!slots.w2?`<p class="meta gdwse">Nenhuma arma neste weapon set no guia${(S.sw||0)===2?' (o Weapon Set 3 só existe para o Master of Arms, com Manifold Master)':''}.</p>`:'';
  const keys=Object.keys(L.pos).filter(k=>slots[k]||!/^w[34]$/.test(k));
  const grid=`<div class="gdgrid" style="grid-template-columns:${L.cols};grid-template-rows:${L.rows}">${keys.map(k=>cell(id,k,slots[k],L.pos[k])).join('')}</div>`;
  const ex=(s.extra||[]).length?`<div class="gdex"><small>${esc(s.extraT||'Flasks e Charms')}</small><div>${s.extra.map((it,i)=>chip(id,'x'+i,it)).join('')}</div></div>`:'';
  S.all={...slots};(s.extra||[]).forEach((it,i)=>S.all['x'+i]=it);
  const first=Object.keys(S.all).find(k=>S.all[k]&&(S.all[k].r==='unique'||S.all[k].r==='mythic'))||Object.keys(S.all).find(k=>S.all[k]);S.sel=first;
- return `${vr}${sw}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}${P.gems?`<div class="gdgem">${gemBox(id)}</div>`:''}`};
+ return `${vr}${sw}${swNote}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}${P.gems?`<div class="gdgem">${gemBox(id)}</div>`:''}`};
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-gd]');if(c){const S=STORE[c.dataset.gd];if(!S)return;S.sel=c.dataset.gk;const w=document.getElementById(c.dataset.gd);w.querySelector('.gdtip').innerHTML=tip(S.all[S.sel]);w.querySelectorAll('[data-gd]').forEach(x=>x.classList.toggle('on',x===c));return}
  const t=e.target.closest('[data-gdt]');if(t){const id=t.dataset.gdt,S=STORE[id];S.cur=+t.dataset.i;S.sw=0;S.v=0;S.gi=0;const w=document.getElementById(id);w.querySelectorAll('[data-gdt]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));w.querySelector('.gdbody').innerHTML=body(id);return}
