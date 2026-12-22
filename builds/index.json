@@ -89,28 +89,6 @@
 "tp": "Esmaga-ossos · Titã"
 },
 {
-"id": "permafrost-witchhunter",
-"game": "poe2",
-"t": "Permafrost Bolt Witchhunter",
-"cls": "Mercenary",
-"asc": "Witchhunter",
-"sk": "Permafrost Bolts",
-"d": "Besta que congela e explode os inimigos. Guia de aer0 (Maxroll).",
-"tag": "Besta de gelo",
-"tabs": [
-"Campanha",
-"Mapas",
-"Endgame"
-],
-"ver": "1.0",
-"upd": "2026-12-21",
-"author": "aer0",
-"src": "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide",
-"x": 323,
-"tipo": "starter",
-"tp": "Setas de Gelo Perpétuo · Caçador de Bruxas"
-},
-{
 "id": "varashta-minion",
 "game": "poe2",
 "t": "Disciple of Varashta Minion",
@@ -402,26 +380,6 @@
 "x": 217,
 "tipo": "starter",
 "tp": "Lança Glacial · Atiradora"
-},
-{
-"id": "grenade-tactician-leveling",
-"game": "poe2",
-"t": "Grenade Mercenary Leveling",
-"cls": "Mercenary",
-"asc": "Tactician",
-"sk": "Explosive Grenade",
-"d": "Campanha de Mercenário com granadas: Flash Grenade para atordoar, Cluster e Explosive para explodir tudo.",
-"tag": "Leveling",
-"tabs": [
-"Tactician"
-],
-"ver": "1.0",
-"upd": "2026-12-18",
-"author": "ZiggyD",
-"src": "https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide",
-"x": 161,
-"tipo": "leveling",
-"tp": "Granadas · Estrategista (leveling)"
 },
 {
 "id": "ice-shot-amazon",
@@ -716,28 +674,6 @@
 "tp": "Magos da Tempestade · Lich"
 },
 {
-"id": "stormblast-tactician",
-"game": "poe2",
-"t": "Stormblast Bolts Tactician",
-"cls": "Mercenary",
-"asc": "Tactician",
-"sk": "Stormblast Bolts",
-"d": "Mercenário de besta com dano absurdo em chefe: Stormblast Bolts presos no chão explodem com o Dodge Roll.",
-"tag": "League Starter",
-"tabs": [
-"Campanha",
-"Mapas",
-"Endgame"
-],
-"ver": "1.0",
-"upd": "2026-12-16",
-"author": "Cptn Garbage",
-"src": "https://maxroll.gg/poe2/build-guides/stormblast-bolts-tactician",
-"x": 459,
-"tipo": "starter",
-"tp": "Setas de Explosão Tormentosa · Estrategista"
-},
-{
 "id": "dagger-assassin-leveling",
 "game": "poe2",
 "t": "Dagger Shadow Leveling",
@@ -936,7 +872,7 @@
 "src": "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide",
 "x": 11,
 "tipo": "starter",
-"tp": "Arco Elétrico · Tecelã da Tempestade"
+"tp": "Arco Voltaico · Tempesta"
 },
 {
 "id": "whirling-assault-martial-artist",
@@ -959,7 +895,7 @@
 "src": "https://maxroll.gg/poe2/build-guides/whirling-assault-martial-artist-build-guide",
 "x": 521,
 "tipo": "starter",
-"tp": "Investida Rodopiante · Artista Marcial"
+"tp": "Ataque Giratório · Artista Marcial"
 },
 {
 "id": "hollow-focus-storm-wave-martial-artist",
@@ -981,7 +917,7 @@
 "src": "https://maxroll.gg/poe2/build-guides/hollow-focus-storm-wave-martial-artist-build-guide",
 "x": 458,
 "tipo": "endgame",
-"tp": "Onda de Tempestade com Foco Oco · Artista Marcial"
+"tp": "Onda Tempestuosa · Artista Marcial"
 },
 {
 "id": "falling-thunder-martial-artist",
@@ -1003,7 +939,7 @@
 "src": "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide",
 "x": 167,
 "tipo": "starter",
-"tp": "Trovão Cadente · Artista Marcial"
+"tp": "Pancada Trovejante · Artista Marcial"
 },
 {
 "id": "lightning-minion-chayula",
@@ -1074,5 +1010,69 @@
 "x": 330,
 "tipo": "starter",
 "tp": "Flecha de Explosão Venenosa · Acólito de Chayula"
+},
+{
+"id": "permafrost-witchhunter",
+"game": "poe2",
+"t": "Permafrost Bolt Witchhunter",
+"cls": "Mercenary",
+"asc": "Witchhunter",
+"sk": "Permafrost Bolts",
+"d": "Besta que congela e explode os inimigos. Guia de aer0 (Maxroll).",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame"
+],
+"ver": "1.0",
+"upd": "2026-12-21",
+"author": "aer0",
+"src": "https://maxroll.gg/poe2/build-guides/permafrost-bolt-witchhunter-build-guide",
+"x": 323,
+"tipo": "starter",
+"tp": "Setas de Gelo Perpétuo · Caçador de Bruxas"
+},
+{
+"id": "stormblast-tactician",
+"game": "poe2",
+"t": "Stormblast Bolts Tactician",
+"cls": "Mercenary",
+"asc": "Tactician",
+"sk": "Stormblast Bolts",
+"d": "Mercenário de besta com dano em chefe absurdo: crava Stormblast Bolts no chão e um Mirage Archer explode tudo quando você rola. Os inimigos ficam presos (Pin).",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame"
+],
+"ver": "1.0",
+"upd": "2026-12-16",
+"author": "Cptn Garbage",
+"src": "https://maxroll.gg/poe2/build-guides/stormblast-bolts-tactician",
+"x": 459,
+"tipo": "starter",
+"tp": "Setas de Explosão Tormentosa · Estrategista"
+},
+{
+"id": "grenade-tactician-leveling",
+"game": "poe2",
+"t": "Grenade Mercenary Leveling",
+"cls": "Mercenary",
+"asc": "Tactician",
+"sk": "Explosive Grenade",
+"d": "Guia de leveling para iniciantes: Mercenário de granadas que explode tudo na campanha. Act 1 passo a passo, com onde achar cada item e gema.",
+"tag": "Leveling",
+"tabs": [
+"Tactician"
+],
+"ver": "1.0",
+"upd": "2026-12-18",
+"author": "ZiggyD",
+"src": "https://maxroll.gg/poe2/build-guides/grenade-mercenary-leveling-guide",
+"x": 161,
+"tipo": "leveling",
+"tp": "Granadas · Estrategista (leveling)"
 }
 ]

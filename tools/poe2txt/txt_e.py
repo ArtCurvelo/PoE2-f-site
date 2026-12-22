@@ -3,7 +3,7 @@ B = []
 def b(**k): B.append(k)
 
 b(id='whirling-assault-martial-artist', slug='whirling-assault-martial-artist-build-guide', t='Whirling Assault Martial Artist',
-  tp='Investida Rodopiante · Artista Marcial', author='havoc616', sk='Whirling Assault', tipo='starter', tag='Giro em área enorme',
+  tp='Ataque Giratório · Artista Marcial', author='havoc616', sk='Whirling Assault', tipo='starter', tag='Giro em área enorme',
   d='O Monge mais fácil de começar: sobe de level sem precisar de arma (Hollow Palm) e, nos mapas, gira com o cajado limpando a tela inteira.',
   res=['Campanha (level 1 ao 65): você luta de mãos vazias com o Hollow Palm Technique e usa Frozen Locus + Storm Wave/Glacial Cascade. Não precisa de cajado bom.',
        'Nos mapas você troca para o Whirling Assault: um giro com o cajado (Quarterstaff) que cobre quase a tela toda.',
@@ -82,7 +82,7 @@ b(id='whirling-assault-martial-artist', slug='whirling-assault-martial-artist-bu
   extra_qa=[])
 
 b(id='hollow-focus-storm-wave-martial-artist', slug='hollow-focus-storm-wave-martial-artist-build-guide', t='Hollow Focus Storm Wave Martial Artist',
-  tp='Onda de Tempestade com Foco Oco · Artista Marcial', author='Goratha', sk='Storm Wave', tipo='endgame', tag='Sinos que explodem',
+  tp='Onda Tempestuosa · Artista Marcial', author='Goratha', sk='Storm Wave', tipo='endgame', tag='Sinos que explodem',
   d='Monge de endgame que cria sinos (Hollow Focus) e explode tudo com Shattering Palm e Herald of Ice; Storm Wave para os chefes.',
   res=['O Hollow Focus cria sinos etéreos em volta de você. Quando você acerta um sino, ele explode em área.',
        'Shattering Palm limpa os packs junto com as explosões do Herald of Ice (monstro congelado explode em gelo).',
@@ -124,7 +124,7 @@ b(id='hollow-focus-storm-wave-martial-artist', slug='hollow-focus-storm-wave-mar
 # Versão detalhada da Hollow Focus (substitui a de cima).
 B[:] = [x for x in B if x['id'] != 'hollow-focus-storm-wave-martial-artist']
 b(id='hollow-focus-storm-wave-martial-artist', slug='hollow-focus-storm-wave-martial-artist-build-guide', t='Hollow Focus Storm Wave Martial Artist',
-  tp='Onda de Tempestade com Foco Oco · Artista Marcial', author='Goratha', sk='Storm Wave', tipo='endgame', tag='Sinos que explodem',
+  tp='Onda Tempestuosa · Artista Marcial', author='Goratha', sk='Storm Wave', tipo='endgame', tag='Sinos que explodem',
   d='Monge de endgame: sinos do Hollow Focus explodem quando você bate neles, Shattering Palm + Herald of Ice limpam a tela e Storm Wave derrete chefes.',
   res=['Como a build mata: o Hollow Focus Technique (ascendência) cria sinos etéreos em volta de você. Quando um golpe acerta um sino, ele explode em área.',
        'Packs: o Shattering Palm avança até o inimigo e bate em área. Com o Herald of Ice, cada monstro congelado/estilhaçado explode em gelo e a explosão pega o próximo: o pack inteiro cai em cadeia.',
@@ -211,7 +211,7 @@ b(id='hollow-focus-storm-wave-martial-artist', slug='hollow-focus-storm-wave-mar
         'rot': ['Hand of Chayula', 'Shattering Palm', 'Tempest Bell', 'Storm Wave', 'Storm Wave']}})
 
 b(id='falling-thunder-martial-artist', slug='falling-thunder-martial-artist-build-guide', t='Falling Thunder Martial Artist',
-  tp='Trovão Cadente · Artista Marcial', author='Milkybk_', sk='Falling Thunder', tipo='starter', tag='Power Charges',
+  tp='Pancada Trovejante · Artista Marcial', author='Milkybk_', sk='Falling Thunder', tipo='starter', tag='Power Charges',
   d='Monge que junta Power Charges e gasta todas de uma vez no Falling Thunder, um golpe de raio enorme. Do level 1 até os chefes mais difíceis.',
   res=['A ideia da build: você junta Power Charges (cargas de poder, as bolinhas roxas em volta do personagem) e gasta todas de uma vez com o Falling Thunder. Quanto mais cargas, maior o golpe.',
        'Em cada fase do jogo muda o jeito de ganhar cargas: Act 1 com Wing Blast e Killing Palm; Act 2 com Siphoning Strike e Devour; começo dos mapas com Reaper\'s Invocation; endgame com Ailith\'s Chimes e Martial Master.',

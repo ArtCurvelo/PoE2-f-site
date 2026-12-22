@@ -2,7 +2,7 @@
 B = []
 def b(**k): B.append(k)
 
-b(id='arc-stormweaver', slug='arc-stormweaver-build-guide', t='Arc Stormweaver', tp='Arco Elétrico · Tecelã da Tempestade', author='havoc616',
+b(id='arc-stormweaver', slug='arc-stormweaver-build-guide', t='Arc Stormweaver', tp='Arco Voltaico · Tempesta', author='havoc616',
   sk='Arc', tipo='starter', tag='Raio em cadeia', d='Feiticeira de raio: Arc salta entre os inimigos e, com a Lightning Infusion deixada pelo Orb of Storms, causa muito mais dano. Do level 1 ao endgame.',
   res=['Arc é uma magia de raio que salta entre os inimigos; se consumir uma Lightning Infusion, causa 200% mais dano, salta mais 6 vezes e eletrocuta (Shock) mais forte.',
        'Orb of Storms dispara raios quando você lança magias dentro dele e, ao acabar, deixa uma Lightning Infusion: o combo é Orb of Storms + Arc.',
