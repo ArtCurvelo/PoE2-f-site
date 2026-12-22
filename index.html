@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222161057';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222162344';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -177,7 +177,7 @@ ul.clean li:last-child{border:0}
 .it .ex{font-size:13px;color:#ffb3b7;margin-top:6px}
 .ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
 @media(max-width:700px){.ws{grid-template-columns:minmax(0,1fr)}}
-.ws .it .slot b{color:var(--ink)}
+.ws .it .slot b{color:var(--ink)}.ws .wsvz{opacity:.6;border-style:dashed}
 .prio{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px}
 .prio span{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:14px}
 .prio i{color:var(--mute);font-style:normal}
@@ -1239,7 +1239,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222161057"></script>
+<script src="gear.js?v=20261222162344"></script>
 <style id="fx2">
 /* ===== fundo dinâmico v2 + destaque ===== */
 :root{--gacc:#e5484f;--gacc2:#7d1b24}
@@ -3158,7 +3158,7 @@ const difBox=v=>{const i=V.indexOf(v);if(!i)return '';const a=difSets(V[i-1]),b=
  let n=0;const chip=(x,c)=>`<span class="dchip ${c}" style="animation-delay:${Math.min(n++,40)*28}ms"><i class="s">${c==='p'?'+':'−'}</i>${gi(x.replace(/\s*\(.*?\)/,''),20)}${esc(x)}</span>`;
  return `<details class="dif" open><summary>O que muda em relação a ${esc(V[i-1].tab)} <span class="sum"><b class="p">+${P}</b> entram · <b class="m">−${M}</b> saem</span></summary><div class="difg">${G.map(g=>`<div><h5>${esc(g[0])}</h5><div class="dchips">${g[1].map(x=>chip(x,'p')).join('')}${g[2].map(x=>chip(x,'m')).join('')}</div></div>`).join('')||'<p class="dnone">Nada muda nos itens e gems.</p>'}</div></details>`};
 panels.innerHTML=V.map(v=>{
- const ws=v.ws.map(w=>w?item(`<b>${w[0]}</b> · ${esc(w[2])}`,w[1],w[5],w[3],w[4]):'').join('');
+ const ws=[0,1,2].map(i=>{const w=v.ws[i];return w?item(`<b>${w[0]}</b> · ${esc(w[2])}`,w[1],w[5],w[3],w[4]):`<div class="it wsvz"><div class="ih"><span class="iimg wsnone" aria-hidden="true">✊</span><div><div class="slot"><b>Set ${i+1}</b> · Weapon Set ${i+1}</div><div class="nm">(vazio)</div></div></div><div class="st">Nenhuma arma neste set nesta fase.${i===2?' O Set 3 só existe para o Mestre de Armas (Master at Arms).':''}</div></div>`}).join('');
  const gear=v.gear.map(g=>item(esc(g[0]),g[1],g[2],g[3],g[4])).join('');
  const slots=v.slots.map(s=>`<div class="card"><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p><div class="prio">${s[2].map(x=>`<span>${gi(x,22)}${esc(x)}</span>`).join('<i>›</i>')}</div></div>`).join('');
  const gems=v.gems.map(g=>`<div class="gem"><div class="h"><span class="gh">${gi(g[0],44)}<b>${term(g[0]).replace(/<i class="gi"[^>]*><\/i>/,'')}</b></span>${g[2]?`<small>${esc(g[2])}</small>`:''}</div>${g[1].length?`<ol>${g[1].map(s=>`<li>${gemSup(s)}</li>`).join('')}</ol>`:'<div class="none">Sem supports</div>'}${skOf(g[0])?`<div class="get2"><b>Como conseguir:</b> ${esc(getShort(skOf(g[0])))}. <a href="#skills" data-skgo="${esc(g[0])}">Ver skill →</a></div>`:''}</div>`).join('');
@@ -4604,7 +4604,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    const gx=f.gx||{};
    const card=(slot,g,x)=>`<div class="it${g[2]?' u':''}"><div class="ih"><span class="iimg">${gic(b,g[1],52)}</span><div><div class="slot">${slot}</div><div class="nm">${esc(g[1])}</div></div></div>${g[3].length?`<ul>${li(g[3])}</ul>`:''}${g[4].length?`<div class="st">Sockets: ${g[4].map(esc).join(', ')}</div>`:''}${x&&(x.n||x.lv)?`<div class="src">${x.n?esc(x.n):''}${x.lv?`${x.n?'<br>':''}<b>Base:</b> cai a partir do level ${x.lv}${x.sk?`, dá a skill ${esc(x.sk)}`:''}. <span class="badge">nível ${x.lv}+</span>`:''}</div>`:''}${x&&x.tr?`<a class="trl" href="${esc(x.tr)}" target="_blank" rel="noopener">Buscar parecido no trade ↗</a>`:''}</div>`;
    const gear=f.gear.filter(g=>!/^(Arma|Off-hand)/.test(g[0])).map(g=>card(esc(g[0]),g,gx[g[0]])).join('');
-   const wsx=(f.ws||[]).map((w,j)=>{const it=f.gear.filter(g=>/^(Arma|Off-hand)/.test(g[0]));const body=j===0&&it.length?it.map(g=>card(esc(g[0]),g,gx[g[0]])).join(''):`<div class="it"><div class="ih"><span class="iimg wsnone" aria-hidden="true">✊</span><div><div class="slot">Mãos vazias</div><div class="nm">${esc(w[1])}</div></div></div></div>`;
+   const wsx=[0,1,2].map(j=>(f.ws||[])[j]||['Weapon Set '+(j+1),'(vazio)','Nenhuma arma neste set.'+(j===2?' O Set 3 só existe para o Mestre de Armas (Master at Arms).':''),[],0]).map((w,j)=>{const it=f.gear.filter(g=>/^(Arma|Off-hand)/.test(g[0]));const body=j===0&&it.length?it.map(g=>card(esc(g[0]),g,gx[g[0]])).join(''):`<div class="it"><div class="ih"><span class="iimg wsnone" aria-hidden="true">✊</span><div><div class="slot">Mãos vazias</div><div class="nm">${esc(w[1])}</div></div></div></div>`;
     return `<div class="wsc${j?' s2':''}"><div class="wsh"><b>${esc(w[0])}</b>${w[4]?`<span class="badge">${w[4]} pontos de Weapon Set</span>`:''}</div><p>${esc(w[2])}</p>${w[3].length?`<div class="wssk"><small>Skills neste set:</small>${w[3].map(x=>`<span>${gn(b,K,x,22)}${esc(x)}</span>`).join('')}</div>`:''}${body}</div>`}).join('');
    const slots=(f.slots||[]).map(x=>`<div class="card"><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p><div class="prio">${x[2].map(c=>`<span>${esc(c)}</span>`).join('<i>›</i>')}</div></div>`).join('');
    const skA=n=>(b.skillsAll||[]).find(s=>s[0]===n);
@@ -5135,6 +5135,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222161057" defer></script>
+<script src="planner.js?v=20261222162344" defer></script>
 </body>
 </html>

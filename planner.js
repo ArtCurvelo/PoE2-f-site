@@ -21,7 +21,7 @@ const ex=(p,l,c,n)=>Array.from({length:n},(_,i)=>[p+(i+1),n>1?l+' '+(i+1):l,c]);
 const G={
  poe2:{nome:'Path of Exile 2',tag:'PoE 2',ico:'icons/poe2.png',
   fases:[['act1','Act 1','1–15'],['act2','Act 2','15–27'],['act3','Act 3','27–38'],['act4','Act 4','38–47'],['act5','Act 5','47–56'],['act6','Act 6','56–65'],['early','Early Endgame','65–80'],['end','Endgame','80–90'],['late','Late Endgame','90+']],
-  doll:POE_DOLL,belt:[['f1','Frasco de vida',['frasco'],2],...ex('c','Charm',['charm'],3).map(x=>[...x,1]),['f2','Frasco de mana',['frasco'],2]],extra:[['Joias (vão na árvore de passivas)',ex('j','Joia',['joia'],6)]],
+  doll:{...POE_DOLL,swap3:{w1:'w3',o1:'o3'}},belt:[['f1','Frasco de vida',['frasco'],2],...ex('c','Charm',['charm'],3).map(x=>[...x,1]),['f2','Frasco de mana',['frasco'],2]],extra:[['Joias (vão na árvore de passivas)',ex('j','Joia',['joia'],6)]],
   sec:['gems','tree'],gemTxt:'Uma linha por skill, com as gemas de suporte (support) ligadas nela.'},
  poe1:{nome:'Path of Exile',tag:'PoE 1',ico:'icons/poe1.png',
   fases:[['a1','Acts 1–3','1–33'],['a4','Acts 4–6','33–55'],['a7','Acts 7–10','55–68'],['white','Mapas brancos','68–75'],['yellow','Mapas amarelos','75–85'],['red','Mapas vermelhos','85–92'],['uber','Pinnacle e Uber','92+']],
@@ -166,7 +166,7 @@ const pickSock=slot=>{const g=cur.game;pick({title:'Gema ou runa no soquete',loa
 /* ---------- boneco ---------- */
 let CD=null;
 const SW={w1:'w2',o1:'o2'};let swap=0;
-const allSlots=g=>{const d=G[g].doll;return [...d.s.map(s=>[s[0],s[1],s[2]]),...(d.swap?d.s.filter(s=>d.swap[s[0]]).map(s=>[d.swap[s[0]],s[1]+' (troca II)',s[2]]):[]),...(G[g].belt||[]).map(s=>[s[0],s[1],s[2]]),...G[g].extra.flatMap(e=>e[1])]};
+const allSlots=g=>{const d=G[g].doll;return [...d.s.map(s=>[s[0],s[1],s[2]]),...(d.swap?d.s.filter(s=>d.swap[s[0]]).map(s=>[d.swap[s[0]],s[1]+' (troca II)',s[2]]):[]),...(d.swap3?d.s.filter(s=>d.swap3[s[0]]).map(s=>[d.swap3[s[0]],s[1]+' (troca III)',s[2]]):[]),...(G[g].belt||[]).map(s=>[s[0],s[1],s[2]]),...G[g].extra.flatMap(e=>e[1])]};
 const slotDef=k=>allSlots(cur.game).find(s=>s[0]===k);
 const SIL={elmo:'M5 14a7 7 0 0 1 14 0v5h-4v-3H9v3H5zM12 7v4',armadura:'M8 3h8l4 3-2 5-2-1v11H8V10l-2 1-2-5z',luvas:'M7 21v-8L4.5 8.5 6.5 7.5 9 11V4h2v6V3h2v7V4h2v7l2-2.5 1.8 1.2L15 16v5z',botas:'M8 3h5v10l6 3v5H6v-5l2-3z',
  anel:'M12 9a6 6 0 1 0 .01 0zM10 4h4l-2 3z',amuleto:'M5 3c0 6 3.5 9 7 9s7-3 7-9M12 12l-3.5 4 3.5 4 3.5-4z',cinto:'M2 10h20v5H2zM10 8.5h4v8h-4z',arma:'M12 2l2.5 3v11h-5V5zM7 16h10M12 16v6',
@@ -179,11 +179,11 @@ const cell=(k,lab,px,cats)=>{const it=F().gear[k],r=it&&CD&&IDX[cur.game]?IDX[cu
  return `<button type="button" class="plc${it?'':' empty'}${slotOn===k?' on':''}" data-slot="${k}" title="${esc(lab)}${it?': '+esc(nm):''}" style="${it?`--rc:${rcol(rr)||'#cfc8bd'}`:''}" aria-label="${esc(lab)}: ${it?esc(nm):'vazio'}">${it?(r&&r[6]>=0?pic(CD,r[6],px,r[0]):ai||`<span class="pln">${esc(nm)}</span>`):sil((cats||[])[0])}${it&&it.soc&&it.soc.length?`<i>${it.soc.length}</i>`:''}</button>`};
 const unit=c=>{const dw=$('pldollw'),w=Math.min((dw&&dw.clientWidth?dw.clientWidth:($('plw')||document.body).clientWidth-40)-56,c>6?460:400);return Math.max(26,Math.min(50,Math.floor((w-(c-1)*4)/c)))};
 const dollHtml=()=>{const g=cur.game,d=G[g].doll,h=G[g].hide||{},u=unit(d.c),vis=d.s.filter(s=>!(h[s[0]]&&h[s[0]](cur.cls))),rows=Math.max(d.r,...vis.map(s=>s[3][1]+s[3][3]-1));
- const key=s=>d.swap&&swap&&d.swap[s[0]]?d.swap[s[0]]:s[0];const px=s=>Math.round(Math.min(s[3][2],s[3][3])*u+(Math.min(s[3][2],s[3][3])-1)*4-8);
+ const SWM=swap===2&&d.swap3?d.swap3:swap?d.swap:null,key=s=>SWM&&SWM[s[0]]?SWM[s[0]]:s[0];const px=s=>Math.round(Math.min(s[3][2],s[3][3])*u+(Math.min(s[3][2],s[3][3])-1)*4-8);
  const cn=G[g].clsN?G[g].clsN[cur.cls]:pt(g,cur.cls);
  return `<div class="pldoll" data-g="${g}" style="--u:${u}px"><div class="plinv">
-  ${d.swap?`<div class="plswap" role="group" aria-label="Conjunto de armas"><button type="button" data-swap="0" aria-pressed="${!swap}">I</button><button type="button" data-swap="1" aria-pressed="${!!swap}">II</button></div>`:''}
-  <div class="plgrid" style="grid-template-columns:repeat(${d.c},var(--u));grid-template-rows:repeat(${rows},var(--u))">${d.port?`<div class="plport" style="grid-area:${d.port[1]}/${d.port[0]}/span ${d.port[3]}/span ${d.port[2]}"><img src="icons/sigil.svg" alt=""><b>${esc(cur.cls?cn||cur.cls:'Escolha a classe')}</b></div>`:''}${vis.map(s=>`<div class="plgc" style="grid-area:${s[3][1]}/${s[3][0]}/span ${s[3][3]}/span ${s[3][2]}">${cell(key(s),s[1]+(d.swap&&swap&&d.swap[s[0]]?' (troca II)':''),px(s),s[2])}</div>`).join('')}</div>
+  ${d.swap?`<div class="plswap" role="group" aria-label="Conjunto de armas (Weapon Set)"><button type="button" data-swap="0" aria-pressed="${!swap}">I</button><button type="button" data-swap="1" aria-pressed="${swap===1}">II</button>${d.swap3?`<button type="button" data-swap="2" aria-pressed="${swap===2}">III</button>`:''}</div>`:''}
+  <div class="plgrid" style="grid-template-columns:repeat(${d.c},var(--u));grid-template-rows:repeat(${rows},var(--u))">${d.port?`<div class="plport" style="grid-area:${d.port[1]}/${d.port[0]}/span ${d.port[3]}/span ${d.port[2]}"><img src="icons/sigil.svg" alt=""><b>${esc(cur.cls?cn||cur.cls:'Escolha a classe')}</b></div>`:''}${vis.map(s=>`<div class="plgc" style="grid-area:${s[3][1]}/${s[3][0]}/span ${s[3][3]}/span ${s[3][2]}">${cell(key(s),s[1]+(SWM&&SWM[s[0]]?(swap===2?' (troca III)':' (troca II)'):''),px(s),s[2])}</div>`).join('')}</div>
   ${G[g].belt?`<div class="plbelt">${G[g].belt.map(s=>`<div class="plgc" style="width:var(--u);height:calc(var(--u)*${s[3]} + ${(s[3]-1)*4}px)">${cell(s[0],s[1],u-8,s[2])}</div>`).join('')}</div>`:''}</div>
   <div class="plext">${G[g].extra.map(([t,ss])=>`<div><small>${esc(t)}</small><div>${ss.map(s=>`<div class="plgc plsm">${cell(s[0],s[1],Math.min(u,46)-8,s[2])}</div>`).join('')}</div></div>`).join('')}</div></div><div id="plslot" class="plslot" aria-live="polite"></div>`};
 const drawDoll=()=>{const w=$('pldollw');if(!w)return;w.innerHTML=dollHtml();hoverTip();if(slotOn)openSlot(slotOn,true)};
