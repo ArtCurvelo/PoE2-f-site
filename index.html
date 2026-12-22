@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222050618';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222064806';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -1100,7 +1100,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222050618"></script>
+<script src="gear.js?v=20261222064806"></script>
 </head>
 <body>
 <div class="grimbg" aria-hidden="true"><i class="sg sg1"></i><i class="sg sg2"></i><i class="em" style="left:6%;--dx:40px;animation-duration:19s;animation-delay:-3s;width:3px;height:3px"></i><i class="em" style="left:14%;--dx:-30px;animation-duration:23s;animation-delay:-11s;width:4px;height:4px"></i><i class="em" style="left:23%;--dx:25px;animation-duration:17s;animation-delay:-6s;width:2px;height:2px"></i><i class="em" style="left:31%;--dx:-45px;animation-duration:26s;animation-delay:-15s;width:3px;height:3px"></i><i class="em" style="left:42%;--dx:30px;animation-duration:21s;animation-delay:-2s;width:4px;height:4px"></i><i class="em" style="left:51%;--dx:-20px;animation-duration:18s;animation-delay:-9s;width:2px;height:2px"></i><i class="em" style="left:60%;--dx:45px;animation-duration:24s;animation-delay:-13s;width:3px;height:3px"></i><i class="em" style="left:68%;--dx:-35px;animation-duration:20s;animation-delay:-5s;width:4px;height:4px"></i><i class="em" style="left:77%;--dx:20px;animation-duration:27s;animation-delay:-17s;width:3px;height:3px"></i><i class="em" style="left:85%;--dx:-25px;animation-duration:22s;animation-delay:-8s;width:2px;height:2px"></i><i class="em" style="left:93%;--dx:35px;animation-duration:19s;animation-delay:-12s;width:3px;height:3px"></i><i class="em" style="left:37%;--dx:-15px;animation-duration:29s;animation-delay:-20s;width:2px;height:2px"></i></div>
@@ -2251,6 +2251,38 @@ body.sidelock{overflow:hidden}
       <div class="card">
         <h3>Os itens do Cyclone são caros. E agora?</h3>
         <p>Itens bons ou populares custam caro no início da league, e não há como prever o preço. A GGG também deu poucas opções para aumentar o dano de espadas logo cedo. Alternativas baratas: continuar no Charged Slash, usar <b class="t u" data-k="hiltless">Hiltless</b>, ou usar <b class="t" data-k="parry">Parry</b>. Também dá para jogar com <b>um</b> Greentusk só; o segundo é apenas conforto (QoL).</p>
+      </div>
+    </div>
+    <h3>Dúvidas comuns</h3>
+    <div class="two qa2">
+      <div class="card">
+        <h3>Nas hordas eu preciso fazer o combo de Engage?</h3>
+        <p><b>Depende do seu nível.</b></p>
+        <ul class="clean">
+          <li><b>Nível 46–65:</b> sim. Aqui o Herald of Blood ainda vai com Magnified Area I e não deixa poças de sangue, então o combo é o único jeito de manter Blood Stance. Faça <b>Blade Conduit → Engage → Gladiator's Prowess → segure Cyclone</b> e refaça a cada 6–8 s, também nos packs.</li>
+          <li><b>Endgame (65+):</b> não. Com <b class="t" data-k="sevira's devotion">Sevira's Devotion</b> no Herald of Blood, os monstros deixam poças de sangue e o Cyclone ganha Blood Stance passando por cima delas. Nos packs, é só segurar o Cyclone (e Intimidate em packs grandes). O combo fica para os bosses.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Já tenho Greentusk. Preciso de Hiltless?</h3>
+        <p><b>Não.</b> Os dois servem para entrar em Blood Stance. O guia usa <b class="t u" data-k="hiltless">Hiltless</b> só como plano B, até dar para comprar o <b class="t u" data-k="greentusk">Greentusk</b>, e ele não aparece nos sets do endgame.</p>
+        <p>Com o Greentusk: coloque no <b>Weapon Set 3</b> com uma espada na outra mão (o Gladiator's Prowess pede dual wield) e prenda Engage e Gladiator's Prowess só nesse set. Um segundo Greentusk, no fim do endgame, é só conforto.</p>
+      </div>
+      <div class="card">
+        <h3>Estou sem mana. O que faço?</h3>
+        <ol class="clean">
+          <li><b>Flask de mana do seu nível.</b> É o que mais ajuda; troque sempre que achar uma melhor.</li>
+          <li><b>Não segure o Cyclone sem monstro perto.</b> Ele gasta mana o tempo todo enquanto está girando.</li>
+          <li><b>Sword Slash</b> não custa mana: use enquanto a mana volta.</li>
+          <li><b>Cada support aumenta o custo.</b> Se faltar, tire o último da ordem de prioridade.</li>
+          <li>Na quest <b>The Slithering Dead</b> dá para escolher 25% de regeneração de mana.</li>
+          <li>Mais tarde: <b class="t u" data-k="blood price">Blood Price</b> (skills custam vida) ou <b class="t u" data-k="uhtreds chalice">Uhtred's Chalice</b>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Meu Cyclone só tem 3 sockets de support.</h3>
+        <p>No PoE 2 os sockets ficam <b>na gema</b>, não no item. Toda skill gem começa com 2. <b>Lesser Jeweller's Orb</b> deixa com 3, <b>Greater</b> com 4 e <b>Perfect</b> com 5. Use a próxima no Cyclone.</p>
+        <p>Com 3 sockets no nível 46–65, a ordem do guia é <b>Burgeon I</b>, <b>Ancestral Call I</b> e <b>Close Combat I</b>. O <b>Rapid Attacks I</b> entra quando vier o 4º socket.</p>
       </div>
     </div>
     <h3>Dicas que apareceram nos comentários</h3>
@@ -4766,6 +4798,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222050618" defer></script>
+<script src="planner.js?v=20261222064806" defer></script>
 </body>
 </html>
