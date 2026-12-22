@@ -1005,5 +1005,29 @@
 "x": 405,
 "tipo": "endgame",
 "tp": "Parede de Escudos · Titã"
+},
+{
+"id": "arc-stormweaver",
+"game": "poe2",
+"t": "Arc Stormweaver",
+"cls": "Sorceress",
+"asc": "Stormweaver",
+"sk": "Arc",
+"d": "Feiticeira de raio: Arc salta entre os inimigos e, com a Lightning Infusion deixada pelo Orb of Storms, causa muito mais dano. Do level 1 ao endgame.",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame",
+"Aspiracional",
+"Min-max"
+],
+"ver": "1.0",
+"upd": "2026-12-11",
+"author": "havoc616",
+"src": "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide",
+"x": 11,
+"tipo": "starter",
+"tp": "Arco Elétrico · Tecelã da Tempestade"
 }
 ]
