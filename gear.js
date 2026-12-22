@@ -11,7 +11,7 @@ const LAY={
   pos:{w1:[1,1,1,3],hm:[3,1,1,1],w2:[5,1,1,3],r1:[2,2,1,1],bd:[3,2,1,2],am:[4,2,1,1],r2:[4,3,1,1],gl:[1,4,2,1],bt:[3,4,1,1],bo:[4,4,2,1]}},
  d4:{cols:'var(--gA) var(--gA) var(--gA)',rows:'var(--gA) var(--gA) var(--gA) var(--gA) var(--gA)',
   pos:{w1:[1,1,1,1],w2:[1,2,1,1],w3:[1,3,1,1],w4:[1,4,1,1],hm:[2,1,1,1],ch:[2,2,1,1],gl:[2,3,1,1],pa:[2,4,1,1],bo:[2,5,1,1],am:[3,1,1,1],r1:[3,2,1,1],r2:[3,3,1,1]}}};
-const LBL={w1:'Arma',w2:'Off-hand',w3:'Arma',w4:'Arma',hm:'Helmet',bd:'Body Armour',ch:'Chest',gl:'Gloves',bo:'Boots',bt:'Belt',am:'Amulet',r1:'Ring',r2:'Ring',pa:'Pants'};
+const LBL={w1:'Arma',w2:'Mão secundária',w3:'Arma',w4:'Arma',hm:'Elmo',bd:'Armadura',ch:'Peitoral',gl:'Luvas',bo:'Botas',bt:'Cinto',am:'Amuleto',r1:'Anel',r2:'Anel',pa:'Calças'};
 
 let UID=0;const STORE={};
 const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:${p[1]} / span ${p[3]}`;
@@ -20,31 +20,33 @@ const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:$
 const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${it.ico?`<img src="${esc(it.ico)}" alt="" loading="lazy">`:`<span class="gdn">${esc(it.n)}</span>`}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
 
 const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';
- return `<div class="gdt r-${esc(it.r||'rare')}">${it.ico?`<img src="${esc(it.ico)}" alt="" width="64" height="64">`:''}<div><b class="gdtn">${esc(it.n)}</b><small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small>
+ return `<div class="gdt r-${esc(it.r||'rare')}">${it.ico?`<img src="${esc(it.ico)}" alt="" width="64" height="64">`:''}<div><b class="gdtn">${esc(it.n)}</b>${it.en?` <small class="gden2">(${esc(it.en)})</small>`:''}${it.corr?' <small class="gdcor">Corrompido</small>':''}<small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small>${it.socks&&it.socks.length?`<small>Encaixes: ${it.socks.map(esc).join(', ')}</small>`:''}<small hidden></small>
   ${it.p?`<p>${esc(it.p)}</p>`:''}
   ${it.asp?`<p><b>Aspect:</b> ${esc(it.asp)}</p>${it.aspd?`<details><summary>Texto do aspect no jogo (inglês)</summary><p class="gden">${esc(it.aspd)}</p></details>`:''}`:''}
   ${it.set?`<p><b>Set:</b> ${esc(it.set)}</p>${it.setb&&it.setb.length?`<details><summary>Bônus do set (inglês)</summary>${it.setb.map(x=>`<p class="gden"><b>${x.q} peças:</b> ${esc(x.t)}</p>`).join('')}</details>`:''}`:''}
   ${it.pw?`<details${it.p?'':' open'}><summary>Poder do único no jogo (inglês)</summary><p class="gden">${esc(it.pw)}</p></details>`:''}
-  ${it.mods&&it.mods.length?`<details><summary>Atributos para procurar</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:''}
+  ${it.mods&&it.mods.length?`<details><summary>${it.r==='unique'?'Atributos do item (inglês)':'Atributos para procurar (inglês)'}</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:''}
   ${it.src?`<p class="gdsrc"><span class="tag">${esc(SRC[it.src.k]||'Onde conseguir')}</span> ${esc(it.src.t)}</p>`:''}</div></div>`};
 
 /* sets = [{t:'Fase', slots:{w1:item,...}, extra:[item...], extraT:'Flasks e Charms'}] */
 const doll=(game,sets,opt={})=>{const id='gd'+(++UID);STORE[id]={sets,game,cur:0};const L=LAY[game]||LAY.poe;
  const tabs=sets.length>1?`<div class="gbgt gdtabs" role="tablist" aria-label="${esc(opt.tabsLabel||'Fase')}">${sets.map((s,i)=>`<button type="button" role="tab" data-gdt="${id}" data-i="${i}" aria-selected="${i===(opt.start||0)}">${esc(s.t)}</button>`).join('')}</div>`:'';
  STORE[id].cur=opt.start||0;
- return `<div class="gdwrap" id="${id}">${tabs}<div class="gdbody">${body(id)}</div></div>`};
-const body=id=>{const S=STORE[id],s=S.sets[S.cur],L=LAY[S.game]||LAY.poe;
- const sw=s.swap&&s.swap.length?`<div class="seg gdsw" role="group" aria-label="Weapon set">${s.swap.map((x,i)=>`<button type="button" data-gds="${id}" data-i="${i}" aria-pressed="${(S.sw||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
+ return `<div class="gdwrap" id="${id}" data-noptn>${tabs}<div class="gdbody">${body(id)}</div></div>`};
+const body=id=>{const S=STORE[id],P=S.sets[S.cur],L=LAY[S.game]||LAY.poe;const s=P.vars?P.vars[S.v||0]:P;
+ const vr=P.vars&&P.vars.length>1?`<div class="seg gdsw gdv" role="group" aria-label="Sets do guia nesta fase"><small>Set do guia:</small>${P.vars.map((x,i)=>`<button type="button" data-gdv="${id}" data-i="${i}" aria-pressed="${(S.v||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
+ const sw=s.swap&&s.swap.length>1?`<div class="seg gdsw" role="group" aria-label="Weapon set"><small>Weapon set:</small>${s.swap.map((x,i)=>`<button type="button" data-gds="${id}" data-i="${i}" aria-pressed="${(S.sw||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
  const slots={...s.slots,...(s.swap&&s.swap.length?s.swap[S.sw||0].slots:{})};
  const keys=Object.keys(L.pos).filter(k=>slots[k]||!/^w[34]$/.test(k));
  const grid=`<div class="gdgrid" style="grid-template-columns:${L.cols};grid-template-rows:${L.rows}">${keys.map(k=>cell(id,k,slots[k],L.pos[k])).join('')}</div>`;
  const ex=(s.extra||[]).length?`<div class="gdex"><small>${esc(s.extraT||'Flasks e Charms')}</small><div>${s.extra.map((it,i)=>chip(id,'x'+i,it)).join('')}</div></div>`:'';
  S.all={...slots};(s.extra||[]).forEach((it,i)=>S.all['x'+i]=it);
  const first=Object.keys(S.all).find(k=>S.all[k]&&(S.all[k].r==='unique'||S.all[k].r==='mythic'))||Object.keys(S.all).find(k=>S.all[k]);S.sel=first;
- return `${sw}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}`};
+ return `${vr}${sw}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}`};
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-gd]');if(c){const S=STORE[c.dataset.gd];if(!S)return;S.sel=c.dataset.gk;const w=document.getElementById(c.dataset.gd);w.querySelector('.gdtip').innerHTML=tip(S.all[S.sel]);w.querySelectorAll('[data-gd]').forEach(x=>x.classList.toggle('on',x===c));return}
- const t=e.target.closest('[data-gdt]');if(t){const id=t.dataset.gdt,S=STORE[id];S.cur=+t.dataset.i;S.sw=0;const w=document.getElementById(id);w.querySelectorAll('[data-gdt]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));w.querySelector('.gdbody').innerHTML=body(id);return}
+ const t=e.target.closest('[data-gdt]');if(t){const id=t.dataset.gdt,S=STORE[id];S.cur=+t.dataset.i;S.sw=0;S.v=0;const w=document.getElementById(id);w.querySelectorAll('[data-gdt]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));w.querySelector('.gdbody').innerHTML=body(id);return}
+ const vb=e.target.closest('[data-gdv]');if(vb){const id=vb.dataset.gdv,S=STORE[id];S.v=+vb.dataset.i;S.sw=0;document.getElementById(id).querySelector('.gdbody').innerHTML=body(id);return}
  const sb=e.target.closest('[data-gds]');if(sb){const id=sb.dataset.gds,S=STORE[id];S.sw=+sb.dataset.i;document.getElementById(id).querySelector('.gdbody').innerHTML=body(id)}});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-gdt]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;const a=[...t.parentElement.querySelectorAll('[data-gdt]')],i=a.indexOf(t),n=a[(i+(e.key==='ArrowRight'?1:a.length-1))%a.length];n.focus();n.click()});
 
@@ -85,5 +87,12 @@ const drawTree=async(el,b)=>{const cls=el.dataset.d4tree;let T=TREES[cls];
 /* ícone ao lado do nome de skills e itens nas listas */
 const icoN=(x)=>x&&x.ico?`<img class="gbni" src="${esc(x.ico)}" alt="" width="40" height="40" loading="lazy">`:'';
 
-window.__gear={doll,d4doll,d4tree,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b))}};
+/* ---------- PoE2: equipamento completo do guia (todas as fases e sets) ---------- */
+const poeEq=id=>`<div class="gdeq" data-poeeq="${esc(id)}"><p class="meta">Carregando o equipamento…</p></div>`;
+const drawEq=async el=>{let d;try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
+ const sets=d.fases.map(f=>({t:f.t,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
+ const nV=sets.reduce((t,s)=>t+s.vars.length,0);
+ el.innerHTML=`<p class="meta">${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento'})}`};
+
+window.__gear={doll,d4doll,d4tree,poeEq,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]').forEach(drawEq)}};
 })();
