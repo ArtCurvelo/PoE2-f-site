@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1366,height:900}});await c.addInitScript(()=>{localStorage.setItem('cd-fan-ok','1');localStorage.setItem('cd-has-acc','1')});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/#/build/boneshatter-warbringer');await p.waitForTimeout(1500);
+const tabs=await p.$$('#gb-fases [role=tab]');await tabs[1].click();await p.waitForTimeout(400);
+await p.evaluate(()=>{const b=[...document.querySelectorAll('#gb-fases button')].find(e=>e.textContent.trim()==='Passive Tree'&&e.offsetParent);b.click()});await p.waitForTimeout(500);await p.evaluate(()=>{const t=[...document.querySelectorAll('#gb-fases .treebox[data-kind=main]')].find(e=>e.offsetParent);if(t)t.scrollIntoView({block:'center'})});await p.waitForTimeout(3500);
+const leg=await p.evaluate(()=>{const t=[...document.querySelectorAll('#gb-fases .tleg')].find(e=>e.offsetParent);return t?t.innerText.replace(/\s+/g,' '):''});const st=await p.evaluate(()=>{const t=[...document.querySelectorAll('#gb-fases .cmpstat')].find(e=>e.offsetParent);return t?t.textContent:''});console.log(leg,'|',st,errs);await p.screenshot({path:'/tmp/claude-0/s/760956131925/scratchpad/ws.png'});
+const info=await p.evaluate(()=>{const P=[...document.querySelectorAll('#gb-fases [role=tabpanel],#gb-fases .gbpanel')].find(e=>e.offsetParent)||document.querySelector('#gb-fases');return [...P.querySelectorAll('summary,button,h3,h4')].map(e=>e.tagName+':'+e.textContent.trim().slice(0,40)).slice(0,40)});
+console.log(info.join(' | '));await b.close()})();
