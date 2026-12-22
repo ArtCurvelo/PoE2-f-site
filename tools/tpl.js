@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const SHOT=process.env.SHOT;
 (async()=>{const b=await chromium.launch();let bad=0;
 for(const [w,h] of [[390,844],[1366,860]]){const p=await b.newPage({viewport:{width:w,height:h}});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
- await p.goto('http://localhost:8765/#/planner');await p.waitForTimeout(900);const ok=await p.$('#fanm button');if(ok){await ok.click();await p.waitForTimeout(300)}
+ await p.addInitScript(()=>{localStorage.setItem('cd-fan-ok','1');localStorage.setItem('cd-has-acc','1')});await p.goto('http://localhost:8765/#/planner');await p.waitForTimeout(900);
  for(const g of ['poe2','poe1','d4','d3','d2']){
   await p.evaluate(g=>window.__plDemo(g),g);await p.waitForTimeout(1200);
   const cls=await p.$$eval('#plc option',o=>o.map(x=>x.value).filter(Boolean));
@@ -12,10 +12,10 @@ for(const [w,h] of [[390,844],[1366,860]]){const p=await b.newPage({viewport:{wi
   const n=await p.$$eval('#plpk .plpki',x=>x.length);
   await p.fill('#plpkq','a');await p.waitForTimeout(250);
   await p.click('#plpk .plpki');await p.waitForTimeout(300);
-  const slot=await p.evaluate(()=>{const s=document.querySelector('#plslot .plslh b');return s&&s.textContent});
+  const slot=await p.evaluate(()=>{const s=document.querySelector('#plslot .tip-h b');return s&&s.textContent});
   const hasIcon=await p.evaluate(()=>{const e=document.querySelector('#pldollw [data-slot="hm"] .pli');return e?getComputedStyle(e).backgroundImage!=='none':false});
   // gemas ou skills
-  let sk='';
+  let sk='';if(g==='d4'){await p.click('[data-s4="sk"]');await p.waitForTimeout(300)}
   if(await p.$('#pladdg')){await p.click('#pladdg');await p.waitForSelector('#plpk .plpki',{timeout:5000});await p.click('#plpk .plpki');await p.waitForTimeout(200);
    await p.click('[data-gsup="0"]');await p.waitForSelector('#plpk .plpki');await p.click('#plpk .plpki');await p.waitForTimeout(200);sk=await p.$eval('#plgems',e=>e.innerText.replace(/\s+/g,' ').slice(0,60))}
   else if(await p.$('[data-sk="0"]')){await p.click('[data-sk="0"]');await p.waitForSelector('#plpk .plpki',{timeout:5000});await p.click('#plpk .plpki');await p.waitForTimeout(200);sk=await p.$eval('#plskw',e=>e.innerText.replace(/\s+/g,' ').slice(0,60))}

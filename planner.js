@@ -71,6 +71,8 @@ let CLS2={};const clsLoad=getJ('passives-data.json').then(d=>{(d.cls||[]).forEac
 const clsOf=g=>g==='poe2'?CLS2:G[g].cls;
 const IDX={};
 const cat=g=>getJ('items/'+g+'.json').then(D=>{if(!IDX[g]){const m=new Map();D.it.forEach(r=>{const k=r[0].toLowerCase();if(!m.has(k))m.set(k,r)});IDX[g]=m}return D});
+let MD=null;const MIDX=new Map();const mods2=()=>getJ('items/poe2-mods.json').then(D=>{if(!MIDX.size)D.m.forEach((r,i)=>MIDX.set(r[2],i));MD=D;return D});
+const modOf=x=>{const i=MD&&MIDX.get(x.e);if(i==null)return null;const r=MD.m[i],t=r[3].findIndex(q=>q[0]===x.l);return {r,i,t:t<0?r[3].length-1:t}};
 let AD=null;const AIDX=new Map();
 const asps=()=>getJ('items/d4-aspects.json').then(D=>{if(!AIDX.size)D.it.forEach(r=>{const k=r[0].toLowerCase();if(!AIDX.has(k))AIDX.set(k,r)});AD=D;return D});
 const aspOk=(r,cats)=>{const c=String(r[3]||'').split('|')[0].split(',');return (!cats||cats.some(x=>c.includes(x)))&&(!r[2]||!cur.cls||r[2].split(',').includes(cur.cls))};
@@ -92,16 +94,16 @@ const skFind=(D,n)=>{if(!D._m){D._m=new Map();D.it.forEach(r=>{const k=r[0].toLo
 
 /* ---------- estado ---------- */
 let L=null,cur=null,dirty=false,fase='',busy=false,msg='',err=false,slotOn=null;
-const blankF=lv=>({lv,gear:{},gems:[],sk:[],pas:[],nodes:[],tree:'',notes:'',st:{},pg:[],mc:{m:'',r:'',n:{}},wp:{}});
+const blankF=lv=>({lv,gear:{},gems:[],sk:[],pas:[],nodes:[],w1:[],w2:[],tree:'',notes:'',st:{},pg:[],mc:{m:'',r:'',n:{}},wp:{}});
 const ranks=o=>{const r={};if(o&&typeof o==='object')for(const [k,v] of Object.entries(o)){const i=+k,n=+v;if(Number.isInteger(i)&&i>=0&&i<2000&&n>0)r[i]=Math.min(20,Math.round(n))}return r};
 const FA=b=>{const g=b.game,v=G[g].vars&&b.data&&Array.isArray(b.data.vars)?b.data.vars:[];return [...G[g].fases,...v.map(x=>[x.k,x.n,'Endgame',1])]};
 const blank=g=>({v:2,notas:'',fases:Object.fromEntries(G[g].fases.map(([k,,lv])=>[k,blankF(lv)]))});
 const OLDSLOT={helm:'hm',body:'bd',gloves:'gl',boots:'bo',amulet:'am',ring1:'r1',ring2:'r2',belt:'bt',flask:'f1',charm:'c1',jewel:'j1'};
 const normF=(f,lv)=>{const t=blankF(lv);if(!f||typeof f!=='object')return t;if(f.lv!=null)t.lv=String(f.lv);
- if(f.gear&&typeof f.gear==='object')for(const [k,v] of Object.entries(f.gear)){if(!v)continue;const kk=OLDSLOT[k]||k;t.gear[kk]=typeof v==='string'?{n:v,r:'txt'}:{n:String(v.n||''),r:String(v.r||''),nt:String(v.nt||''),asp:v.asp?String(v.asp):'',soc:Array.isArray(v.soc)?v.soc.map(String).slice(0,3):[]}}
- t.gems=Array.isArray(f.gems)?f.gems.slice(0,MAXG).map(g=>({s:String(g.s||''),sup:Array.isArray(g.sup)?g.sup.map(String).slice(0,6):String(g.sup||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6)})):[];
+ if(f.gear&&typeof f.gear==='object')for(const [k,v] of Object.entries(f.gear)){if(!v)continue;const kk=OLDSLOT[k]||k;t.gear[kk]=typeof v==='string'?{n:v,r:'txt'}:{n:String(v.n||''),r:String(v.r||''),nt:String(v.nt||''),asp:v.asp?String(v.asp):'',soc:Array.isArray(v.soc)?v.soc.map(String).slice(0,3):[],...(Array.isArray(v.mods)&&v.mods.length?{mods:v.mods.filter(m=>m&&m.e).slice(0,8).map(m=>({e:String(m.e).slice(0,200),l:+m.l||0}))}:{})}}
+ t.gems=Array.isArray(f.gems)?f.gems.slice(0,MAXG).map(g=>({...(g.ws===1||g.ws===2?{ws:g.ws}:{}),s:String(g.s||''),sup:Array.isArray(g.sup)?g.sup.map(String).slice(0,6):String(g.sup||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6)})):[];
  t.sk=Array.isArray(f.sk)?f.sk.slice(0,40).map(s=>({s:String(s.s||''),ru:String(s.ru||''),p:+s.p||0})):[];
- t.pas=Array.isArray(f.pas)?f.pas.map(String).slice(0,5):[];t.nodes=Array.isArray(f.nodes)?f.nodes.map(Number).filter(Number.isFinite).slice(0,400):[];
+ t.pas=Array.isArray(f.pas)?f.pas.map(String).slice(0,5):[];t.nodes=Array.isArray(f.nodes)?f.nodes.map(Number).filter(Number.isFinite).slice(0,400):[];t.w1=Array.isArray(f.w1)?f.w1.map(Number).filter(Number.isFinite).slice(0,60):[];t.w2=Array.isArray(f.w2)?f.w2.map(Number).filter(Number.isFinite).slice(0,60):[];
  t.tree=String(f.tree||'');t.notes=String(f.notes||'');
  t.st=ranks(f.st);t.pg=Array.isArray(f.pg)?f.pg.slice(0,10).filter(b=>b&&b.b).map(b=>({b:String(b.b),r:((+b.r||0)%4+4)%4,g:String(b.g||''),gl:Math.max(0,Math.min(100,+b.gl||0)),n:Array.isArray(b.n)?[...new Set(b.n.map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<900))]:[]})):[];
  const mc=f.mc&&typeof f.mc==='object'?f.mc:{};t.mc={m:String(mc.m||''),r:String(mc.r||''),n:ranks(mc.n)};
@@ -184,14 +186,14 @@ const dollHtml=()=>{const g=cur.game,d=G[g].doll,h=G[g].hide||{},u=unit(d.c),vis
   <div class="plgrid" style="grid-template-columns:repeat(${d.c},var(--u));grid-template-rows:repeat(${rows},var(--u))">${d.port?`<div class="plport" style="grid-area:${d.port[1]}/${d.port[0]}/span ${d.port[3]}/span ${d.port[2]}"><img src="icons/sigil.svg" alt=""><b>${esc(cur.cls?cn||cur.cls:'Escolha a classe')}</b></div>`:''}${vis.map(s=>`<div class="plgc" style="grid-area:${s[3][1]}/${s[3][0]}/span ${s[3][3]}/span ${s[3][2]}">${cell(key(s),s[1]+(d.swap&&swap&&d.swap[s[0]]?' (troca II)':''),px(s),s[2])}</div>`).join('')}</div>
   ${G[g].belt?`<div class="plbelt">${G[g].belt.map(s=>`<div class="plgc" style="width:var(--u);height:calc(var(--u)*${s[3]} + ${(s[3]-1)*4}px)">${cell(s[0],s[1],u-8,s[2])}</div>`).join('')}</div>`:''}</div>
   <div class="plext">${G[g].extra.map(([t,ss])=>`<div><small>${esc(t)}</small><div>${ss.map(s=>`<div class="plgc plsm">${cell(s[0],s[1],Math.min(u,46)-8,s[2])}</div>`).join('')}</div></div>`).join('')}</div></div><div id="plslot" class="plslot" aria-live="polite"></div>`};
-const drawDoll=()=>{const w=$('pldollw');if(!w)return;w.innerHTML=dollHtml();if(slotOn)openSlot(slotOn,true)};
+const drawDoll=()=>{const w=$('pldollw');if(!w)return;w.innerHTML=dollHtml();hoverTip();if(slotOn)openSlot(slotOn,true)};
 const openSlot=(k,quiet)=>{slotOn=k;const box=$('plslot');if(!box)return;document.querySelectorAll('.plc').forEach(c=>c.classList.toggle('on',c.dataset.slot===k));
  const d=slotDef(k);if(!d){box.innerHTML='';return}const it=F().gear[k],g=cur.game,r=it&&IDX[g]?IDX[g].get(it.n.toLowerCase()):null;
  const isBase=it&&(it.r==='rare'||it.r==='magic'||it.r==='normal'||(r&&r[3]==='base'));
- box.innerHTML=`<div class="plsl" style="--rc:${it?rcol(it.r)||'#cfc8bd':'rgba(255,255,255,.2)'}"><div class="plslh">${it?(r&&r[6]>=0?pic(CD,r[6],64,r[0]):(it.asp&&aspIco(it.asp,64))||pic(null,-1,64,it.n)):pic(null,-1,64,d[1])}<div><small>${esc(d[1])}</small>
-  <b>${it?esc(r?(r[1]||r[0]):it.r==='legendary'?aspPt(it.n):it.n):'Vazio'}</b>${it?`<small>${esc([r&&r[1]&&r[1]!==r[0]?r[0]:'',r?(r[4]||''):'',rarL(it.r)||''].filter(Boolean).join(' · '))}</small>`:''}</div></div>
+ box.innerHTML=`<div class="plsl" style="--rc:${it?rcol(it.r)||'#cfc8bd':'rgba(255,255,255,.2)'}">${it?`<div id="pltip">${tipHtml(k)}</div>`:`<div class="plslh">${pic(null,-1,64,d[1])}<div><small>${esc(d[1])}</small><b>Vazio</b></div></div>`}
   <div class="plslb"><button type="button" class="btn sm" data-act="pick">${it?'Trocar item':'Escolher item'}</button>${it?`<button type="button" class="btn sm ghost" data-act="clr">Tirar</button>`:''}${k!=='w1'&&!it&&prevHas(k)?`<button type="button" class="btn sm ghost" data-act="prev">Usar o da fase anterior</button>`:''}</div>
   ${it&&isBase?`<label class="plf"><span>Raridade</span><select data-act="rar">${['rare','magic','normal'].map(x=>`<option value="${x}"${it.r===x?' selected':''}>${RAR[x]}</option>`).join('')}</select></label>`:''}
+  ${it&&g==='poe2'&&isBase&&(it.r==='rare'||it.r==='magic')?`<div class="plf"><span>Modificadores (afixos)</span><div id="plmods" class="plmods"><p class="meta">Carregando…</p></div></div>`:''}
   ${it&&g==='d4'&&(isBase||it.r==='txt'||it.r==='legendary')?`<div class="plf"><span>Aspect (lendário)</span><div class="plchips">${it.asp?`<span class="plchip asp">✦ ${esc(aspPt(it.asp))}<button type="button" data-act="aspx" aria-label="Tirar o aspect">×</button></span>`:''}<button type="button" class="btn sm ghost" data-act="asp">${it.asp?'Trocar aspect':'+ Aspect'}</button></div></div>`:''}
   ${it&&g==='d4'?`<div class="plf"><span>Soquetes (gemas e runas)</span><div class="plchips">${(it.soc||[]).map((s,i)=>{const q=IDX.d4&&IDX.d4.get(s.toLowerCase());return `<span class="plchip">${q?pic(CD,q[6],22,s):''}${esc(q?(q[1]||q[0]):s)}<button type="button" data-soc="${i}" aria-label="Tirar">×</button></span>`}).join('')}${(it.soc||[]).length<3?`<button type="button" class="btn sm ghost" data-act="soc">+ Gema/runa</button>`:''}</div></div>`:''}
   ${it?`<label class="plf"><span>O que procurar neste item (opcional)</span><textarea data-act="nt" rows="2" maxlength="600" placeholder="ex.: vida, resistências, +1 nas skills">${esc(it.nt||'')}</textarea></label>`:''}</div>`;
@@ -201,8 +203,9 @@ const openSlot=(k,quiet)=>{slotOn=k;const box=$('plslot');if(!box)return;documen
   else if(a==='prev'){const p=prevF();if(p&&p.gear[k]){f.gear[k]=JSON.parse(JSON.stringify(p.gear[k]));mark();drawDoll();openSlot(k)}}
   else if(a==='asp')pickAspect(k);else if(a==='aspx'){if(f.gear[k].r==='legendary')delete f.gear[k];else f.gear[k].asp='';mark();drawDoll();openSlot(k)}
   else if(a==='soc')pickSock(k);else if(b.dataset.soc!=null){f.gear[k].soc.splice(+b.dataset.soc,1);mark();openSlot(k)}};
- box.onchange=e=>{if(e.target.dataset.act==='rar'){F().gear[k].r=e.target.value;mark();drawDoll()}};
- box.oninput=e=>{if(e.target.dataset.act==='nt'){F().gear[k].nt=e.target.value;mark()}};
+ box.onchange=e=>{if(e.target.dataset.act==='rar'){F().gear[k].r=e.target.value;mark();drawDoll();openSlot(k,true)}};
+ modsUI(k);
+ box.oninput=e=>{if(e.target.dataset.act==='nt'){F().gear[k].nt=e.target.value;mark();tipUp(k)}};
  if(!quiet&&matchMedia('(max-width:700px)').matches)box.scrollIntoView({behavior:'smooth',block:'nearest'})};
 const aspPt=n=>{const r=AIDX.get(String(n).toLowerCase())||(IDX.d4&&IDX.d4.get(String(n).toLowerCase()));return r?(r[1]||r[0]):n};
 const prevF=()=>{const a=FA(cur),i=a.findIndex(x=>x[0]===fase);return i>0?cur.data.fases[a[i-1][0]]:null};
@@ -212,7 +215,7 @@ const prevHas=k=>{const p=prevF();return !!(p&&p.gear[k])};
 let SD=null;
 const gemChip=(n,kind,i,j)=>{const r=SD&&skFind(SD,n);return `<span class="plchip ${kind}">${skPic(cur.game,SD,r,24,n)}<span>${esc(r&&r[1]?r[1]:n)}</span><button type="button" data-gx="${i}" data-gj="${j}" aria-label="Tirar ${esc(n)}">×</button></span>`};
 const gemsHtml=()=>{const f=F();return `<div id="plgems">${f.gems.map((g,i)=>`<div class="plgrow"><div class="plgsk">${g.s?`<button type="button" class="plgs" data-gs="${i}">${skPic(cur.game,SD,SD&&skFind(SD,g.s),40,g.s)}<b>${esc((SD&&skFind(SD,g.s)||[])[1]||g.s)}</b></button>`:`<button type="button" class="btn sm" data-gs="${i}">Escolher a skill</button>`}
-  <button type="button" class="plx" data-gdel="${i}" aria-label="Tirar a linha ${i+1}">×</button></div>
+  ${cur.game==='poe2'?`<button type="button" class="plws w${g.ws||0}" data-gws="${i}" title="Em qual weapon set esta skill fica">${['Os dois sets','Set I','Set II'][g.ws||0]}</button>`:''}<button type="button" class="plx" data-gdel="${i}" aria-label="Tirar a linha ${i+1}">×</button></div>
   <div class="plchips">${g.sup.map((s,j)=>gemChip(s,'sup',i,j)).join('')}${g.sup.length<6?`<button type="button" class="btn sm ghost" data-gsup="${i}">+ Suporte</button>`:''}</div></div>`).join('')}</div>
   <button type="button" class="btn sm" id="pladdg"${f.gems.length>=MAXG?' disabled':''}>+ Gema de skill</button>`};
 const gemSrc=kind=>({title:kind==='skill'?'Escolher a gema de skill':'Escolher a gema de suporte',load:()=>skl(cur.game).then(D=>{SD=D;return D}),
@@ -224,6 +227,7 @@ const bindGems=()=>{const box=$('plgemsw');if(!box)return;
   if(b.id==='pladdg'){if(f.gems.length>=MAXG)return;pick({...gemSrc('skill'),onPick:r=>{f.gems.push({s:r[0],sup:[]});mark();redrawGems()}});return}
   if(b.dataset.gs!=null){const i=+b.dataset.gs;pick({...gemSrc('skill'),onPick:r=>{f.gems[i].s=r[0];mark();redrawGems()}});return}
   if(b.dataset.gsup!=null){const i=+b.dataset.gsup;pick({...gemSrc('support'),onPick:r=>{if(!f.gems[i].sup.includes(r[0]))f.gems[i].sup.push(r[0]);mark();redrawGems()}});return}
+  if(b.dataset.gws!=null){const g=f.gems[+b.dataset.gws];g.ws=((g.ws||0)+1)%3;if(!g.ws)delete g.ws;mark();redrawGems();return}
   if(b.dataset.gdel!=null){f.gems.splice(+b.dataset.gdel,1);mark();redrawGems();return}
   if(b.dataset.gx!=null){f.gems[+b.dataset.gx].sup.splice(+b.dataset.gj,1);mark();redrawGems()}}};
 const redrawGems=()=>{const w=$('plgemsw');if(w){w.innerHTML=gemsHtml()}};
@@ -258,7 +262,7 @@ const redrawSkills=()=>{const w=$('plskw');if(w)w.innerHTML=skillsHtml()};
 
 /* ---------- árvore de passivas ---------- */
 const treeHtml=()=>{const f=F(),g=cur.game;
- return `${g==='poe2'?`<div class="pltree"><p class="meta">Toque nos nós para marcar o caminho da árvore nesta fase. ${f.nodes.length?`<b>${f.nodes.length}</b> pontos marcados.`:''}</p><button type="button" class="btn sm" id="pltreeo">${f.nodes.length?'Editar a árvore':'Abrir a árvore'}</button>${f.nodes.length?` <button type="button" class="btn sm ghost" id="pltreec">Limpar</button>`:''}<div id="pltreebox"></div></div>`:''}
+ return `${g==='poe2'?`<div class="pltree"><p class="meta">Toque nos nós para marcar o caminho da árvore nesta fase. Use Weapon Set I e II para os pontos que só valem com cada set de armas. <span id="pltrc">${f.nodes.length+f.w1.length+f.w2.length?`<b>${f.nodes.length+f.w1.length+f.w2.length}</b> pontos marcados.`:''}</span></p><button type="button" class="btn sm" id="pltreeo">${f.nodes.length+f.w1.length+f.w2.length?'Editar a árvore':'Abrir a árvore'}</button>${f.nodes.length+f.w1.length+f.w2.length?` <button type="button" class="btn sm ghost" id="pltreec">Limpar</button>`:''}<div id="pltreebox"></div></div>`:''}
  <label class="plf"><span>${g==='poe2'?'Observações sobre a árvore (opcional)':'Nós e keystones para pegar nesta fase'}</span><textarea id="pltree" rows="2" maxlength="2000">${esc(f.tree)}</textarea></label>`};
 
 /* ---------- telas ---------- */
@@ -322,7 +326,7 @@ const bindFase=()=>{const f=F();if(cur.game==='d4'&&sub4!=='eq'){const d=$('pldo
  const vd=$('plvdel');if(vd)vd.onclick=()=>{if(filled(f)&&!confirm('Apagar esta variante e tudo o que tem nela?'))return;cur.data.vars=cur.data.vars.filter(x=>x.k!==fase);delete cur.data.fases[fase];fase='end';slotOn=null;mark();drawEd()};
  $('pllv').oninput=e=>{f.lv=e.target.value;mark()};
  $('plnotes').oninput=e=>{f.notes=e.target.value;mark()};
- const tr=()=>{const t=$('pltree');if(t)t.oninput=e=>{f.tree=e.target.value;mark()};const o=$('pltreeo');if(o)o.onclick=openTree;const c=$('pltreec');if(c)c.onclick=()=>{if(!confirm('Tirar todos os pontos marcados nesta fase?'))return;f.nodes=[];mark();$('pltreew').innerHTML=treeHtml();tr()}};tr();
+ const tr=()=>{const t=$('pltree');if(t)t.oninput=e=>{f.tree=e.target.value;mark()};const o=$('pltreeo');if(o)o.onclick=openTree;const c=$('pltreec');if(c)c.onclick=()=>{if(!confirm('Tirar todos os pontos marcados nesta fase?'))return;f.nodes=[];f.w1=[];f.w2=[];mark();$('pltreew').innerHTML=treeHtml();tr()}};tr();
  $('pldollw').onclick=e=>{const sw=e.target.closest('[data-swap]');if(sw){swap=+sw.dataset.swap;slotOn=null;drawDoll();return}const c=e.target.closest('[data-slot]');if(!c)return;const k=c.dataset.slot;if(!F().gear[k])pickItem(k,slotDef(k)[1],slotDef(k)[2]);openSlot(k)};
  bindGems();bindSkills();
  const c=$('plcopy');if(c)c.onclick=()=>{const p=prevF();if(!p)return;if(filled(f)&&!confirm('Isto troca tudo desta fase (itens, gemas, skills, árvore e notas) pelo da fase anterior. Continuar?'))return;
@@ -331,7 +335,7 @@ const bindFase=()=>{const f=F();if(cur.game==='d4'&&sub4!=='eq'){const d=$('pldo
 /* ---------- árvore do PoE 2 (clicável) ---------- */
 const openTree=()=>{const box=$('pltreebox');if(!box)return;if(!window.__plTree){box.innerHTML='<p class="meta">A árvore clicável não carregou. Recarregue a página.</p>';return}
  box.innerHTML='<p class="meta">Carregando a árvore…</p>';
- window.__plTree(box,{cls:cur.cls,asc:cur.asc,nodes:F().nodes.slice(),prev:(prevF()||{}).nodes||[],onChange:ids=>{F().nodes=ids;mark();const m=$('pltreew').querySelector('.meta b');if(m)m.textContent=ids.length}})};
+ window.__plTree(box,{cls:cur.cls,asc:cur.asc,nodes:F().nodes.slice(),w1:(F().w1||[]).slice(),w2:(F().w2||[]).slice(),prev:(prevF()||{}).nodes||[],onChange:(ids,a,b)=>{const f=F();f.nodes=ids;f.w1=a||[];f.w2=b||[];mark();const m=$('pltrc');if(m){const n=ids.length+f.w1.length+f.w2.length;m.innerHTML=n?`<b>${n}</b> pontos marcados.`:''}}})};
 
 const body=()=>{const d=JSON.parse(JSON.stringify(cur.data));FA(cur).forEach(([k])=>{const f=d.fases[k];f.gems=f.gems.filter(g=>g.s||g.sup.length);f.sk=f.sk.filter(s=>s.s);f.pas=f.pas.filter(Boolean)});return{game:cur.game,title:cur.title.trim(),cls:cur.cls,asc:cur.asc,data:d}};
 const save=async()=>{if(busy)return;const a=acc(),bt=$('plsave');
@@ -440,6 +444,43 @@ const bind4=()=>{if(cur.game!=='d4')return;document.querySelectorAll('[data-s4]'
   if(sub4==='pg'&&cur.cls){const h=$('plpg4');if(h)d4Para(h)}
   if(sub4==='mc'){const h=$('plmc4');if(h)d4Merc(h)}
   if(sub4==='wp'){const h=$('plwp4');if(h)d4WP(h)}}).catch(()=>say('Não foi possível carregar os dados do D4.',true))};
+/* janela do item no estilo do jogo */
+const TIPK={poe2:'poe',poe1:'poe',d4:'d4',d3:'d3',d2:'d2'};
+const tipHtml=k=>{const it=F().gear[k];if(!it)return '';const g=cur.game,d=slotDef(k)||[k,k],r=IDX[g]?IDX[g].get(it.n.toLowerCase()):null;
+ const leg=it.r==='legendary',nm=r?(r[1]||r[0]):leg?aspPt(it.n):it.n,en=r&&r[1]&&r[1]!==r[0]?r[0]:leg&&aspPt(it.n)!==it.n?it.n:'';
+ const base=r?String(r[4]||'').split(' / '):[],ico=r&&r[6]>=0?pic(CD,r[6],g.startsWith('poe')?78:64,r[0]):(it.asp&&aspIco(it.asp,64))||'';
+ const rl=rarL(it.r)||'',L=[];
+ if(base[0]&&r&&r[3]!=='base')L.push(`<p class="tk">${esc(base[1]||base[0])}${base[1]&&base[1]!==base[0]?` <i>(${esc(base[0])})</i>`:''}</p>`);
+ L.push(`<p class="tk">${esc(d[1])} · ${esc(rl)}</p>`);
+ const mods=(it.mods||[]).map(modOf).filter(Boolean);
+ if(mods.length){L.push('<hr>');mods.forEach(m=>L.push(`<p class="tm g${m.r[0]}${m.r[4]?' des':''}">${esc(m.r[3][m.t][1]).replace(/\n/g,'<br>')}</p>`))}
+ if(it.asp&&!leg)L.push(`<hr><p class="tm asp">✦ ${esc(aspPt(it.asp))}</p>`);else if(leg)L.push(`<hr><p class="tm asp">✦ Aspect lendário</p>`);
+ if(it.soc&&it.soc.length)L.push(`<hr><p class="ts">${it.soc.map(s=>{const q=IDX[g]&&IDX[g].get(s.toLowerCase());return `<span>${q?pic(CD,q[6],22,s):'◆'} ${esc(q?(q[1]||q[0]):s)}</span>`}).join('')}</p>`);
+ if(it.nt)L.push(`<hr><p class="tn">${esc(it.nt)}</p>`);
+ return `<div class="tip t-${TIPK[g]} r-${it.r||'txt'}" style="--rc:${rcol(it.r)||'#cfc8bd'}"><div class="tip-h"><b>${esc(nm)}</b>${en?`<small>${esc(en)}</small>`:''}</div><div class="tip-b">${ico?`<div class="tip-i">${ico}</div>`:''}${L.join('')}</div></div>`};
+const tipUp=k=>{const t=$('pltip');if(t&&slotOn===k)t.innerHTML=tipHtml(k)};
+/* janela ao passar o mouse no boneco (computador) */
+const hoverTip=()=>{const w=$('pldollw');if(!w||!matchMedia('(hover:hover)').matches)return;let fl=$('plfloat');
+ if(!fl){fl=document.createElement('div');fl.id='plfloat';fl.setAttribute('data-noptn','');fl.hidden=true;document.body.appendChild(fl)}
+ w.onpointerover=e=>{const c=e.target.closest('[data-slot]');if(!c||!F().gear[c.dataset.slot]){fl.hidden=true;return}fl.innerHTML=tipHtml(c.dataset.slot);fl.hidden=false;const b=c.getBoundingClientRect(),fw=fl.offsetWidth,fh=fl.offsetHeight;
+  let x=b.right+10;if(x+fw>innerWidth-8)x=b.left-fw-10;if(x<8)x=8;let y=Math.min(innerHeight-fh-8,Math.max(8,b.top));fl.style.left=x+'px';fl.style.top=y+'px'};
+ w.onpointerleave=()=>{fl.hidden=true}};
+/* afixos do PoE 2 */
+const modsUI=k=>{const box=$('plmods');if(!box)return;mods2().then(D=>{const it=F().gear[k];if(!it||!$('plmods'))return;const pg=D.b[it.n];
+ if(!pg){box.innerHTML='<p class="meta">Esta base não tem lista de afixos.</p>';return}
+ const L=(it.mods||[]).map(x=>({x,m:modOf(x)})),cnt=g=>L.filter(o=>o.m&&o.m.r[0]===g).length,mx=it.r==='magic'?1:3;
+ box.innerHTML=`${L.map(({x,m},j)=>m?`<div class="plmod g${m.r[0]}${m.r[4]?' des':''}"><small>${m.r[0]===1?'Prefixo':'Sufixo'}${m.r[4]?' · Desecrated':''}</small><select data-mt="${j}" aria-label="Tier">${m.r[3].map((q,ti)=>`<option value="${q[0]}"${ti===m.t?' selected':''}>T${m.r[3].length-ti} (nível ${q[0]}) ${esc(q[1].split('\n')[0])}</option>`).join('')}</select><button type="button" class="plx" data-mx="${j}" aria-label="Tirar">×</button></div>`:'').join('')}
+ <div class="plmodb">${cnt(1)<mx?`<button type="button" class="btn sm ghost" data-ma="1">+ Prefixo</button>`:''}${cnt(2)<mx?`<button type="button" class="btn sm ghost" data-ma="2">+ Sufixo</button>`:''}<small>${cnt(1)}/${mx} prefixos · ${cnt(2)}/${mx} sufixos</small></div>`;
+ box.onchange=e=>{const s=e.target.closest('[data-mt]');if(s){it.mods[+s.dataset.mt].l=+s.value;mark();drawDoll();tipUp(k)}};tipUp(k);
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.mx!=null){it.mods.splice(+b.dataset.mx,1);if(!it.mods.length)delete it.mods;mark();modsUI(k);return}
+  if(b.dataset.ma){const gen=+b.dataset.ma,have=new Set(L.map(o=>o.m&&o.m.i));
+   const tx=r=>(r[2]+' '+r[1]).toLowerCase();
+   pick({title:gen===1?'Escolher o prefixo':'Escolher o sufixo',load:()=>Promise.resolve(D),rows:()=>D.pg[pg].map(i=>D.m[i]).filter(r=>r[0]===gen&&!have.has(MIDX.get(r[2]))),name:r=>r[1].split('\n').join(' · '),sub:r=>(r[4]?'Desecrated · ':'')+r[3].length+' tiers · '+r[2].split('\n').join(' · '),rar:r=>r[4]?'unique':gen===1?'magic':'rare',
+    picon:(D,r,px)=>`<span class="pli none" aria-hidden="true" style="width:${px}px;height:${px}px">${gen===1?'P':'S'}</span>`,
+    chips:[['all','Todos'],['phys','Dano físico'],['ele','Elemental (fogo, frio, raio)'],['atk','Ataque e crítico'],['def','Vida, defesa e resistências'],['attr','Atributos'],['des','Desecrated']],
+    chip:(r,c)=>{const t=tx(r);return c==='phys'?/physical/.test(t):c==='ele'?/fire|cold|lightning|elemental/.test(t):c==='atk'?/attack|critical|accuracy|speed/.test(t):c==='def'?/life|mana|armour|evasion|energy shield|resist|block/.test(t):c==='attr'?/strength|dexterity|intelligence|attribute/.test(t):c==='des'?!!r[4]:true},
+    onPick:r=>{(it.mods||(it.mods=[])).push({e:r[2],l:r[3][r[3].length-1][0]});mark();openSlot(k);drawDoll()}})}}}).catch(()=>{box.innerHTML='<p class="meta">Não foi possível carregar os afixos.</p>'})};
 window.__plDemo=g=>{cur=norm({title:'Teste',game:g||'poe2'});fase=G[cur.game].fases[0][0];dirty=false;slotOn=null;drawEd()};
 addEventListener('poe2-acc',()=>{const a=acc();if(document.body.dataset.view!=='planner')return;const u=a.user&&a.user();if(!u||!L)draw(sub)});
 if(window.__plPend!=null){const p=window.__plPend;window.__plPend=null;draw(p)}

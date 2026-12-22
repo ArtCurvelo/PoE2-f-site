@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222135100';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222141250';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -839,6 +839,27 @@ nav.toc .nsep{flex:none;width:1px;margin:8px 6px;background:var(--line)}
 .pl4c{position:absolute;width:calc(var(--cs) - 2px);height:calc(var(--cs) - 2px);margin:1px;padding:0;border:1px solid color-mix(in srgb,var(--pc) 70%,#000);border-radius:2px;background:color-mix(in srgb,var(--pc) 18%,#0a0606);cursor:pointer}
 .pl4c.on{background:var(--pc);box-shadow:0 0 6px color-mix(in srgb,var(--pc) 70%,transparent)}.pl4c.ksocket{border-radius:50%}.pl4c.kgate{border-radius:50% 50% 2px 2px}
 button.plchip{font:inherit;font-size:13.5px;padding:7px 12px;cursor:pointer}.plchip.on{border-color:var(--gold);background:rgba(232,195,124,.14);color:var(--gold)}.pl4wp .plchip{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.pl4wp .plchip b{color:var(--gold)}
+.tip{--rc:#cfc8bd;position:relative;max-width:380px;margin:0 auto 10px;border:1px solid color-mix(in srgb,var(--rc) 55%,#000);background:rgba(6,5,5,.96);box-shadow:0 8px 28px rgba(0,0,0,.6);font-size:14px;line-height:1.4;text-align:center;overflow:hidden}
+.tip-h{padding:7px 12px 6px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.tip-h b{color:var(--rc);font-family:var(--disp,serif);font-size:18px;letter-spacing:.02em;line-height:1.15}.tip-h small{color:color-mix(in srgb,var(--rc) 70%,#999);font-size:12.5px}
+.tip-b{padding:8px 12px 10px}.tip-b p{margin:2px 0}.tip-b .tk{color:#8a8580;font-size:13px}.tip-b .tk i{font-style:normal;opacity:.75}
+.tip-b hr{border:0;height:1px;margin:7px auto;width:80%;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rc) 70%,#000),transparent)}
+.tip-b .tm{color:#8c8cff}.tip-b .tm.des{color:#e09a5a}.tip-b .tm.asp{color:#f2811d}.tip-b .tn{color:#bdb6aa;font-style:italic;font-size:13px}
+.tip-b .ts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;color:#cfc8bd;font-size:13px}.tip-b .ts span{display:inline-flex;align-items:center;gap:4px}
+.tip-i{display:flex;justify-content:center;margin:2px 0 6px}.tip-i .pli{filter:drop-shadow(0 4px 6px #000)}
+.t-poe .tip-h{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 26%,#120c08),color-mix(in srgb,var(--rc) 12%,#070504));border-bottom:1px solid color-mix(in srgb,var(--rc) 45%,#000)}
+.t-poe.r-rare .tip-h b,.t-poe.r-magic .tip-h b{font-size:17px}
+.t-d4{text-align:left;border-width:0;border-top:3px solid var(--rc);background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 14%,#0c0808),#070505 40%)}
+.t-d4 .tip-h{align-items:flex-start;padding:10px 14px 4px}.t-d4 .tip-h b{font-family:inherit;font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.03em}.t-d4 .tip-b{padding:4px 14px 12px}.t-d4 .tip-i{float:right;margin:-34px 0 6px 10px}.t-d4 .tip-b hr{margin:8px 0;width:100%}.t-d4 .tip-b .tm{color:#c9c3b8}.t-d4 .tip-b .tm.asp{color:#f2811d}.t-d4 .ts{justify-content:flex-start}
+.t-d3 .tip-h{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 40%,#1a0f05),color-mix(in srgb,var(--rc) 10%,#0a0603));border-bottom:1px solid color-mix(in srgb,var(--rc) 50%,#000)}.t-d3 .tip-h b{font-family:var(--disp,serif);text-transform:uppercase;font-size:16px}.t-d3 .tip-b .tm{color:#6969ff}
+.t-d2{border-color:#3a3a3a;background:rgba(0,0,0,.94)}.t-d2 .tip-h b{font-family:var(--disp,serif);font-size:17px}.t-d2 .tip-b .tm{color:#6969ff}.t-d2 .tip-b .tk{color:#ddd}
+#plfloat{position:fixed;z-index:70;width:340px;pointer-events:none}#plfloat .tip{margin:0}
+.pldoll .plc .pli{filter:drop-shadow(0 3px 4px rgba(0,0,0,.9))}
+.pldoll .plc:not(.empty){background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--rc,#000) 22%,transparent),transparent 72%),var(--sb);box-shadow:inset 0 0 12px rgba(0,0,0,.9),inset 0 0 0 1px color-mix(in srgb,var(--rc) 25%,transparent)}
+.pldoll[data-g=d4] .plc:not(.empty){background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 38%,#120808),#0b0606 75%);border-color:color-mix(in srgb,var(--rc) 70%,#000)}
+.pldoll .plc{transition:transform .12s,border-color .12s,box-shadow .12s}.pldoll .plc:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.6),inset 0 0 0 1px color-mix(in srgb,var(--rc,#c9a467) 60%,transparent)}
+.pldoll .plc.on{outline:2px solid var(--rc,#e8c37c);outline-offset:1px;box-shadow:0 0 16px color-mix(in srgb,var(--rc,#e8c37c) 45%,transparent)}
+@media (min-width:900px){#plslot .plsl{display:block}#plslot .plsl>#pltip{float:left;width:360px;margin:0 20px 6px 0}#plslot .plsl>#pltip .tip{margin:0}#plslot .plsl>*:not(#pltip){overflow:hidden;margin-bottom:10px}#plslot .plsl::after{content:'';display:block;clear:both}}
 .plgc{display:flex}
 .plvadd{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:12px;border:1px dashed rgba(232,195,124,.45);background:transparent;color:var(--gold,#e8c37c);font:inherit;cursor:pointer}.plvadd small{color:var(--mute);font-size:12px}.plvadd:hover{background:rgba(232,195,124,.08)}
 .plvh{margin:6px 0 0;font-size:13px}.plvar{align-items:flex-end}
@@ -880,6 +901,9 @@ button.plchip{font:inherit;font-size:13.5px;padding:7px 12px;cursor:pointer}.plc
 .plsk2{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
 .plskr{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .plskr b{flex:1;min-width:0;font-size:15px}
+.plmods{display:flex;flex-direction:column;gap:6px}.plmod{display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;padding:6px 8px;border-radius:9px;border:1px solid rgba(143,168,255,.25);background:rgba(143,168,255,.05)}.plmod.g2{border-color:rgba(243,227,122,.25);background:rgba(243,227,122,.04)}.plmod.des{border-color:rgba(216,131,63,.45)}.plmod small{grid-column:1/-1;font-size:11.5px;color:var(--mute)}.plmod select{min-width:0;width:100%;font:inherit;font-size:13.5px;color:#cfe0ff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:6px}.plmod.g2 select{color:#f3e9b0}.plmodb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.plmodb small{color:var(--mute);font-size:12px}
+.plws{flex:none;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--mute);font:inherit;font-size:12.5px;cursor:pointer}.plws.w1{color:#ff7a80;border-color:#e0414a}.plws.w2{color:#8cc4ff;border-color:#8cc4ff}
+.plwsm{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.plwsm button{padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:transparent;color:var(--mute);font:inherit;font-size:13.5px;cursor:pointer}.plwsm button[aria-pressed=true]{color:#f3e5c8;border-color:var(--gold);background:rgba(232,195,124,.12)}.plwsm [data-ws=s1][aria-pressed=true]{border-color:#e0414a;background:rgba(224,65,74,.15)}.plwsm [data-ws=s3][aria-pressed=true]{border-color:#8cc4ff;background:rgba(140,196,255,.15)}.plpts .w1{color:#ff7a80}.plpts .w2{color:#8cc4ff}
 .plpts{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mute)}.pltw+.plpts,.meta.plpts,p.plpts{display:block;font-size:13px}
 .plpts input{width:64px;font:inherit;font-size:15px;color:var(--ink,#eee);background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 8px}
 .pltw .treebox{height:min(70vh,640px)}
@@ -1215,7 +1239,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222135100"></script>
+<script src="gear.js?v=20261222141250"></script>
 </head>
 <body>
 <div class="grimbg" aria-hidden="true"><i class="sg sg1"></i><i class="sg sg2"></i><i class="em" style="left:6%;--dx:40px;animation-duration:19s;animation-delay:-3s;width:3px;height:3px"></i><i class="em" style="left:14%;--dx:-30px;animation-duration:23s;animation-delay:-11s;width:4px;height:4px"></i><i class="em" style="left:23%;--dx:25px;animation-duration:17s;animation-delay:-6s;width:2px;height:2px"></i><i class="em" style="left:31%;--dx:-45px;animation-duration:26s;animation-delay:-15s;width:3px;height:3px"></i><i class="em" style="left:42%;--dx:30px;animation-duration:21s;animation-delay:-2s;width:4px;height:4px"></i><i class="em" style="left:51%;--dx:-20px;animation-duration:18s;animation-delay:-9s;width:2px;height:2px"></i><i class="em" style="left:60%;--dx:45px;animation-duration:24s;animation-delay:-13s;width:3px;height:3px"></i><i class="em" style="left:68%;--dx:-35px;animation-duration:20s;animation-delay:-5s;width:4px;height:4px"></i><i class="em" style="left:77%;--dx:20px;animation-duration:27s;animation-delay:-17s;width:3px;height:3px"></i><i class="em" style="left:85%;--dx:-25px;animation-duration:22s;animation-delay:-8s;width:2px;height:2px"></i><i class="em" style="left:93%;--dx:35px;animation-duration:19s;animation-delay:-12s;width:3px;height:3px"></i><i class="em" style="left:37%;--dx:-15px;animation-duration:29s;animation-delay:-20s;width:2px;height:2px"></i></div>
@@ -3613,7 +3637,7 @@ function makeView(box,nodes,edges,layers,opt){
  });
  const up=e=>{pts.delete(e.pointerId);last=null;if(e.type==='pointerup'&&moved<6&&!pts.size){if(opt.onTap){const n=near(e);if(n&&opt.onTap(n[0])!==false)kick()}hover(e,1)}};
  const near=e=>{let best=null,bd=18*18;for(const n of nodes.values()){const dx=n[1]*sc+tx-e.offsetX,dy=n[2]*sc+ty-e.offsetY,d=dx*dx+dy*dy;if(d<bd){bd=d;best=n}}return best};
- box._lay=(k,ids)=>{for(const [i,v] of [...lay])if(v===k)lay.delete(i);ids.forEach(i=>{if(!lay.has(i))lay.set(i,k)});kick()};
+ box._lays=o=>{lay.clear();for(const k of ['m','s1','s3','a'])(o[k]||[]).forEach(id=>{if(!lay.has(id))lay.set(id,k)});kick()};box._lay=(k,ids)=>{for(const [i,v] of [...lay])if(v===k)lay.delete(i);ids.forEach(i=>{if(!lay.has(i))lay.set(i,k)});kick()};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('pointerleave',()=>{if(!pts.size)tipOff()});
  cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),e.offsetX,e.offsetY)},{passive:false});
@@ -3640,22 +3664,25 @@ function makeView(box,nodes,edges,layers,opt){
 /* Planner: árvore do PoE 2 clicável. Tocar num nó aloca o caminho mais curto; tocar num alocado desaloca o que ficar solto. */
 const PL_START={Warrior:'MARAUDER',Marauder:'MARAUDER',Ranger:'RANGER',Huntress:'RANGER',Witch:'WITCH',Sorceress:'WITCH',Mercenary:'DUELIST',Duelist:'DUELIST',Monk:'SHADOW',Shadow:'SHADOW',Druid:'TEMPLAR',Templar:'TEMPLAR'};
 window.__plTree=(host,o)=>{
- host.innerHTML='<div class="treewrap pltw"><div class="treebox" data-kind="main"><canvas></canvas><div class="tctl"><button type="button" data-z="in" aria-label="Aproximar">+</button><button type="button" data-z="out" aria-label="Afastar">−</button><button type="button" data-z="fit">Ver alocados</button><button type="button" data-z="all">Árvore toda</button></div><div class="ttip" hidden></div><p class="tmsg">Carregando a árvore…</p></div><p class="meta plpts"></p></div>';
- const box=host.querySelector('.treebox'),pts=host.querySelector('.plpts');
+ host.innerHTML='<div class="treewrap pltw"><div class="plwsm" role="group" aria-label="Onde marcar"><button type="button" data-ws="m" aria-pressed="true">Normal</button><button type="button" data-ws="s1" aria-pressed="false">Weapon Set I</button><button type="button" data-ws="s3" aria-pressed="false">Weapon Set II</button></div><div class="treebox" data-kind="main"><canvas></canvas><div class="tctl"><button type="button" data-z="in" aria-label="Aproximar">+</button><button type="button" data-z="out" aria-label="Afastar">−</button><button type="button" data-z="fit">Ver alocados</button><button type="button" data-z="all">Árvore toda</button></div><div class="ttip" hidden></div><p class="tmsg">Carregando a árvore…</p></div><p class="meta plpts"></p></div>';
+ const box=host.querySelector('.treebox'),pts=host.querySelector('.plpts');let mode='m',show=()=>{};
+ host.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{mode=b.dataset.ws;host.querySelectorAll('[data-ws]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show()});
  loadTree().then(d=>{box.querySelector('.tmsg')?.remove();
   const stN=PL_START[o.cls]||'',st=d.nodes.find(n=>n[3]===5&&n[4]&&n[4][0]===stN);
   if(!st){pts.textContent='Escolha a classe da build para começar a marcar a árvore.';}
   const adj=new Map();d.edges.forEach(e=>{(adj.get(e[0])||adj.set(e[0],[]).get(e[0])).push(e[1]);(adj.get(e[1])||adj.set(e[1],[]).get(e[1])).push(e[0])});
-  const S=new Set(o.nodes.filter(i=>d.N.has(i)));const root=st?st[0]:null;
-  const show=()=>{pts.innerHTML=`<b>${S.size}</b> pontos marcados${o.prev&&o.prev.length?` · fase anterior: ${o.prev.length}`:''}. Toque num nó para marcar o caminho até ele; toque num nó marcado para desmarcar.`};
-  const conn=()=>{if(root==null)return;const ok=new Set([root]),q=[root];while(q.length){const a=q.pop();for(const b of adj.get(a)||[])if(S.has(b)&&!ok.has(b)){ok.add(b);q.push(b)}}[...S].forEach(i=>{if(!ok.has(i))S.delete(i)})};
-  const path=to=>{const prev=new Map(),q=[root,...S],seen=new Set(q);let hit=null;
+  const K=new Map();o.nodes.filter(i=>d.N.has(i)).forEach(i=>K.set(i,'m'));(o.w1||[]).filter(i=>d.N.has(i)).forEach(i=>K.set(i,'s1'));(o.w2||[]).filter(i=>d.N.has(i)).forEach(i=>K.set(i,'s3'));
+  const root=st?st[0]:null;const of=k=>[...K].filter(([,v])=>v===k).map(([i])=>i);
+  show=()=>{const a=of('m').length,b=of('s1').length,c=of('s3').length;pts.innerHTML=`<b>${a}</b> pontos normais${b||c?` · <span class="w1">${b} no Set I</span> · <span class="w2">${c} no Set II</span>`:''}${o.prev&&o.prev.length?` · fase anterior: ${o.prev.length}`:''}. ${mode==='m'?'Toque num nó para marcar o caminho até ele; toque num nó marcado para desmarcar.':'Os nós que você marcar agora valem só no '+(mode==='s1'?'Weapon Set I (vermelho).':'Weapon Set II (azul).')}`};
+  const conn=()=>{if(root==null)return;const ok=new Set([root]),q=[root];while(q.length){const a=q.pop();for(const b of adj.get(a)||[])if(K.has(b)&&!ok.has(b)){ok.add(b);q.push(b)}}[...K.keys()].forEach(i=>{if(!ok.has(i))K.delete(i)})};
+  const path=to=>{const prev=new Map(),q=[root,...K.keys()],seen=new Set(q);let hit=null;
    while(q.length&&hit==null){const a=q.shift();for(const b of adj.get(a)||[]){if(seen.has(b)||!d.N.has(b))continue;const n=d.N.get(b);if(n[3]===5&&b!==to)continue;seen.add(b);prev.set(b,a);if(b===to){hit=b;break}q.push(b)}}
-   if(hit==null)return [];const out=[];let c=hit;while(c!=null&&!S.has(c)&&c!==root){out.push(c);c=prev.get(c)}return out};
-  makeView(box,d.N,d.edges,{m:[...(root?[root]:[]),...S]},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:stN,prev:o.prev,
+   if(hit==null)return [];const out=[];let c=hit;while(c!=null&&!K.has(c)&&c!==root){out.push(c);c=prev.get(c)}return out};
+  const paint=()=>box._lays({m:[...(root?[root]:[]),...of('m')],s1:of('s1'),s3:of('s3')});
+  makeView(box,d.N,d.edges,{m:[...(root?[root]:[]),...of('m')],s1:of('s1'),s3:of('s3')},{lw:6,lblAt:.045,fitAll:0,sz:SZ.main,start:stN,prev:o.prev,
    onTap:id=>{if(root==null||id===root)return false;const n=d.N.get(id);if(!n||n[3]===5)return false;
-    if(S.has(id)){S.delete(id);conn()}else path(id).forEach(i=>S.add(i));
-    box._lay('m',[root,...S]);show();o.onChange([...S])}});
+    if(K.has(id)){if(mode!=='m'&&K.get(id)!==mode)K.set(id,mode);else{K.delete(id);conn()}}else path(id).forEach(i=>K.set(i,mode));
+    paint();show();o.onChange(of('m'),of('s1'),of('s3'))}});
   show()}).catch(()=>{pts.textContent='Não foi possível carregar a árvore. Recarregue a página.'})};
 function ensureTree(id){
  const p=$('#p-'+id);if(!p)return;
@@ -4935,6 +4962,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222135100" defer></script>
+<script src="planner.js?v=20261222141250" defer></script>
 </body>
 </html>
