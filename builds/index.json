@@ -89,29 +89,6 @@
 "tp": "Esmaga-ossos · Titã"
 },
 {
-"id": "varashta-minion",
-"game": "poe2",
-"t": "Disciple of Varashta Minion",
-"cls": "Sorceress",
-"asc": "Disciple of Varashta",
-"sk": "Raging Spirits",
-"d": "Exército de lacaios e djinns com muita defesa. Guia do Maxroll.",
-"tag": "Lacaios e djinns",
-"tabs": [
-"Campanha",
-"Começo dos mapas",
-"Meio do jogo (CI)",
-"Endgame"
-],
-"ver": "1.0",
-"upd": "2026-12-19",
-"author": "Maxroll",
-"src": "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide",
-"x": 347,
-"tipo": "starter",
-"tp": "Lacaios · Discípula de Varashta"
-},
-{
 "id": "minion-army-lich",
 "game": "poe2",
 "t": "Minion Army Lich",
@@ -265,29 +242,6 @@
 "x": 107,
 "tipo": "endgame",
 "tp": "Ciclone · Invocador"
-},
-{
-"id": "varashta-plant",
-"game": "poe2",
-"t": "Disciple of Varashta Plant",
-"cls": "Sorceress",
-"asc": "Disciple of Varashta",
-"sk": "Entangle",
-"d": "Feiticeira que espalha vinhas pela tela com Entangle e as faz explodir com Thunderstorm, comandando Djinns.",
-"tag": "League Starter",
-"tabs": [
-"Começo da campanha",
-"Meio: Campaign",
-"Mapas",
-"CI Late Game Swap"
-],
-"ver": "1.0",
-"upd": "2026-12-14",
-"author": "Goratha",
-"src": "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide",
-"x": 152,
-"tipo": "starter",
-"tp": "Plantas · Discípula de Varashta"
 },
 {
 "id": "earthquake-titan-twink",
@@ -851,30 +805,6 @@
 "tp": "Parede de Escudos · Titã"
 },
 {
-"id": "arc-stormweaver",
-"game": "poe2",
-"t": "Arc Stormweaver",
-"cls": "Sorceress",
-"asc": "Stormweaver",
-"sk": "Arc",
-"d": "Feiticeira de raio: Arc salta entre os inimigos e, com a Lightning Infusion deixada pelo Orb of Storms, causa muito mais dano. Do level 1 ao endgame.",
-"tag": "League Starter",
-"tabs": [
-"Campanha",
-"Mapas",
-"Endgame",
-"Aspiracional",
-"Min-max"
-],
-"ver": "1.0",
-"upd": "2026-12-11",
-"author": "havoc616",
-"src": "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide",
-"x": 11,
-"tipo": "starter",
-"tp": "Arco Voltaico · Tempesta"
-},
-{
 "id": "whirling-assault-martial-artist",
 "game": "poe2",
 "t": "Whirling Assault Martial Artist",
@@ -1074,5 +1004,76 @@
 "x": 161,
 "tipo": "leveling",
 "tp": "Granadas · Estrategista (leveling)"
+},
+{
+"id": "varashta-minion",
+"game": "poe2",
+"t": "Disciple of Varashta Minion",
+"cls": "Sorceress",
+"asc": "Disciple of Varashta",
+"sk": "Bind Spectre",
+"d": "Exército de lacaios e djinns com muita defesa. Guia do Maxroll.",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Começo dos mapas",
+"Meio do jogo (CI)",
+"Endgame (Fogo e Areia)",
+"Endgame (Gelo e Areia)"
+],
+"ver": "1.0",
+"upd": "2026-12-19",
+"author": "Helm Breaker",
+"src": "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-minion-build-guide",
+"x": 35,
+"tipo": "starter",
+"tp": "Lacaios · Discípula de Varashta"
+},
+{
+"id": "varashta-plant",
+"game": "poe2",
+"t": "Disciple of Varashta Plant",
+"cls": "Sorceress",
+"asc": "Disciple of Varashta",
+"sk": "Entangle",
+"d": "Feiticeira de plantas: espalha vinhas com Entangle e \"rega\" com Thunderstorm, que faz tudo explodir. Dois botões, ótimo clear e muita defesa.",
+"tag": "League Starter",
+"tabs": [
+"Começo da campanha",
+"Meio da campanha",
+"Mapas",
+"Endgame (CI)"
+],
+"ver": "1.0",
+"upd": "2026-12-14",
+"author": "Goratha",
+"src": "https://maxroll.gg/poe2/build-guides/disciple-of-varashta-plant-build-guide",
+"x": 152,
+"tipo": "starter",
+"tp": "Plantas · Discípula de Varashta"
+},
+{
+"id": "arc-stormweaver",
+"game": "poe2",
+"t": "Arc Stormweaver",
+"cls": "Sorceress",
+"asc": "Stormweaver",
+"sk": "Arc",
+"d": "Feiticeira de raio: Arc salta entre os inimigos e, com a Lightning Infusion deixada pelo Orb of Storms, causa muito mais dano. Do level 1 ao endgame.",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Mapas",
+"Endgame",
+"Aspiracional",
+"Min-max"
+],
+"ver": "1.0",
+"upd": "2026-12-11",
+"author": "havoc616",
+"src": "https://maxroll.gg/poe2/build-guides/arc-stormweaver-build-guide",
+"x": 11,
+"tipo": "starter",
+"tp": "Arco Voltaico · Tempesta"
 }
 ]

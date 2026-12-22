@@ -2,7 +2,7 @@ import json,re,sys,os
 sys.path.insert(0,'/tmp/claude-0/s/760956131925/scratchpad/mxr');import phnames
 S='/tmp/claude-0/s/760956131925/scratchpad/'
 B=[]
-for f in 'abcdefg':
+for f in 'abcdefgh':
     ns={};exec(open(S+f'nb/txt_{f}.py').read(),ns);B+=ns['B']
 def lv(n):
     l=n.lower()
