@@ -104,13 +104,13 @@ const drawTree=async(el,b)=>{const cls=el.dataset.d4tree;let T=TREES[cls];
 const icoN=(x)=>x&&x.ico?`<img class="gbni" src="${esc(x.ico)}" alt="" width="40" height="40" loading="lazy">`:'';
 
 /* ---------- PoE2: equipamento completo do guia (todas as fases e sets) ---------- */
-const poeEq=id=>`<div class="gdeq" data-poeeq="${esc(id)}"><p class="meta">Carregando o equipamento…</p></div>`;
+const poeEq=(id,o={})=>`<div class="gdeq${o.pos!=null?' inph':''}" data-poeeq="${esc(id)}"${o.pos!=null?` data-pos="${o.pos}"`:''}><p class="meta">Carregando o equipamento…</p></div>`;
 const drawEq=async el=>{let d;try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
  const A=d.atlas,sp=o=>{if(o&&typeof o==='object'){if(A&&o.si!=null&&o.r)o.sp={f:A.f,c:A.c,r:A.r,i:o.si};Object.values(o).forEach(sp)}};sp(d.fases);
  const GA=d.gatlas;d.fases.forEach(f=>(f.gems||[]).forEach(st=>st.g.forEach(g=>[g.s,...g.sup].forEach(o=>{if(GA&&o.si!=null)o.sp={f:GA.f,c:GA.c,r:GA.r,i:o.si}}))));
  const sets=d.fases.map(f=>({t:f.t,gems:f.gems,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
  const nV=sets.reduce((t,s)=>t+s.vars.length,0);
- el.innerHTML=`<p class="meta">${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Abaixo do boneco ficam as gemas de cada etapa, com o que entra (+) e o que sai (−) em relação à etapa anterior. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento'})}`};
+ el.innerHTML=`<p class="meta">${el.dataset.pos!=null?'<b>Todos os sets do guia.</b> Já abre na fase mais próxima desta; troque nos botões. ':''}${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Abaixo do boneco ficam as gemas de cada etapa, com o que entra (+) e o que sai (−) em relação à etapa anterior. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento',start:el.dataset.pos!=null?Math.round(+el.dataset.pos*(sets.length-1)):0})}`};
 
-window.__gear={doll,d4doll,d4tree,poeEq,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]').forEach(drawEq)}};
+window.__gear={doll,d4doll,d4tree,poeEq,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]:not([data-done])').forEach(el=>{el.dataset.done=1;drawEq(el)})}};
 })();
