@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('cd-fan-ok','1');localStorage.setItem('cd-has-acc','1')});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/#/planner');await p.waitForTimeout(800);
+await p.evaluate(()=>window.__plDemo('d4'));await p.waitForTimeout(700);await p.selectOption('#plc','Barbarian');await p.waitForTimeout(500);
+const tabs=async()=>p.$$eval('.pltabs [role=tab]',x=>x.map(e=>e.innerText.replace(/\s+/g,' ')).join(' | '));
+console.log('início:',await tabs());
+await p.click('.pltabs [data-f="end"]');await p.waitForTimeout(200);
+await p.click('[data-slot="hm"]');await p.waitForSelector('#plpk .plpki');await p.click('#plpk .plpki');await p.waitForTimeout(200);
+await p.click('#plvadd');await p.waitForTimeout(300);await p.fill('#plvn','300 Paragon');await p.fill('#pllv','300');await p.waitForTimeout(100);
+console.log('com variante:',await tabs(),'| elmo copiado:',!!await p.$('[data-slot="hm"]:not(.empty)'));
+await p.click('#plvadd');await p.waitForTimeout(300);await p.fill('#plvn','Speed farm');
+console.log('duas:',await tabs());
+const body=await p.evaluate(()=>window.__plBody&&window.__plBody());
+p.on('dialog',d=>d.accept());await p.click('#plvdel');await p.waitForTimeout(300);
+console.log('após apagar:',await tabs());
+await p.screenshot({path:'/tmp/claude-0/s/760956131925/scratchpad/var.png'});
+console.log('erros',errs);await b.close()})();

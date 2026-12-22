@@ -1,0 +1,17 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844}});await c.addInitScript(()=>{localStorage.setItem('cd-fan-ok','1');localStorage.setItem('cd-has-acc','1')});const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/#/planner');await p.waitForTimeout(800);
+await p.evaluate(()=>window.__plDemo('d4'));await p.waitForTimeout(700);await p.selectOption('#plc','Barbarian');await p.waitForTimeout(800);
+await p.click('[data-slot="gl"]');await p.waitForSelector('#plpk .plpki');
+const chips=await p.$$eval('#plpk [data-c]',x=>x.map(e=>e.dataset.c+':'+e.textContent));console.log(chips.join(' | '));
+await p.click('#plpk [data-c="legendary"]');await p.waitForTimeout(150);
+const n=await p.$$eval('#plpk .plpki',x=>x.length);const first=await p.$eval('#plpk .plpki',e=>e.innerText.replace(/\s+/g,' '));
+const ico=await p.$eval('#plpk .plpki .pli',e=>getComputedStyle(e).backgroundImage.slice(0,60));
+console.log('lendários p/ luvas',n,'|',first,'|',ico);
+await p.click('#plpk .plpki');await p.waitForTimeout(300);
+console.log('painel:',await p.$eval('#plslot',e=>e.innerText.replace(/\s+/g,' ').slice(0,200)));
+console.log('célula com ícone:',await p.$eval('[data-slot="gl"] .pli',e=>getComputedStyle(e).backgroundImage!=='none').catch(()=>false));
+await p.click('[data-act="asp"]');await p.waitForSelector('#plpk .plpki');console.log('trocar aspect chips:',await p.$$eval('#plpk [data-c]',x=>x.map(e=>e.textContent).join(',')),await p.$$eval('#plpk .plpki',x=>x.length));
+await p.click('#plpk .plpki:nth-child(3)');await p.waitForTimeout(200);console.log('após troca:',await p.$eval('#plslot b',e=>e.textContent));
+await p.screenshot({path:'/tmp/claude-0/s/760956131925/scratchpad/asp.png'});
+console.log('erros',errs);await b.close()})();

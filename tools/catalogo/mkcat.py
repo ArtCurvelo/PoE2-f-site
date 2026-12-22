@@ -26,7 +26,7 @@ for g,key in [('p2','poe2'),('p1','poe1')]:
 G=json.load(open('d4-tools.json'));E=json.load(open('/tmp/claude-0/s/760956131925/scratchpad/d4img/data.enus.json'));P=json.load(open('d4ptbr.json'))
 DCAT={'Helm':'elmo','ChestArmor':'armadura','Gloves':'luvas','Legs':'calca','Boots':'botas','Amulet':'amuleto','Ring':'anel','Shield':'offhand','Focus':'offhand','FocusBookOffHand':'offhand','OffHandTotem':'offhand','Charm':'charm','HoradricSeal':'selo'}
 DW={'Axe','Axe2H','Bow','Crossbow2H','Dagger','Flail','Glaive','Mace','Mace2H','Polearm','Quarterstaff','Scythe','Scythe2H','Staff','Sword','Sword2H','Wand'}
-CLS=['Sorcerer','Barbarian','Druid','Rogue','Necromancer','Spiritborn','Paladin','Warlock']
+CLS=['Sorcerer','Druid','Barbarian','Rogue','Necromancer','Spiritborn','Paladin','Warlock']
 def dcls(v):
     f=v.get('classFilter') or []
     on=[CLS[i] for i,b in enumerate(f) if b and i<len(CLS)]
@@ -58,7 +58,7 @@ for k,v in G['affixes'].items():
     en=(e.get('prefix','').strip()+' Aspect' if e.get('prefix') else ('Aspect '+e.get('suffix','').strip() if e.get('suffix') else '')).strip()
     ptn=('Aspecto '+(p.get('prefix') or p.get('suffix') or '')).strip()
     if en and en!='Aspect' and ('asp',en) not in seen:
-        seen.add(('asp',en));L.append([en,clean(ptn),'aspecto','aspect','','',dcls(v)])
+        pass  # aspects ficam em items/d4-aspects.json (mk_d4asp.py)
 L=[x for x in L if not (x[3]=='base' and x[0] in ('Axe','Dagger','Sword','Heavy Hammer'))]
 OUT['d4']=L
 # ---------- D2 ----------
