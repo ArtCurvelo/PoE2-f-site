@@ -47,11 +47,11 @@ const doll=(game,sets,opt={})=>{const id='gd'+(++UID);STORE[id]={sets,game,cur:0
  return `<div class="gdwrap" id="${id}" data-noptn>${tabs}<div class="gdbody">${body(id)}</div></div>`};
 const body=id=>{const S=STORE[id],P=S.sets[S.cur],L=LAY[S.game]||LAY.poe;const s=P.vars?P.vars[S.v||0]:P;
  const vr=P.vars&&P.vars.length>1?`<div class="seg gdsw gdv" role="group" aria-label="Sets do guia nesta fase"><small>Set do guia:</small>${P.vars.map((x,i)=>`<button type="button" data-gdv="${id}" data-i="${i}" aria-pressed="${(S.v||0)===i}">${esc(x.t)}</button>`).join('')}</div>`:'';
- const SW=P.vars?[0,1,2].map(i=>(s.swap||[]).find(w=>w.t==='Set '+(i+1))||(s.swap||[])[i]&&!/^Set \d/.test(s.swap[i].t)&&s.swap[i]||{t:'Set '+(i+1),slots:{}}):(s.swap||[]);
+ const SW=P.vars?(s.p1?[0,1]:[0,1,2]).map(i=>(s.swap||[]).find(w=>w.t==='Set '+(i+1))||(s.swap||[])[i]&&!/^Set \d/.test(s.swap[i].t)&&s.swap[i]||{t:'Set '+(i+1),slots:{}}):(s.swap||[]);
  const sw=SW.length>1?`<div class="seg gdsw gdws" role="group" aria-label="Weapon set"><small>Weapon set:</small>${SW.map((x,i)=>`<button type="button" class="ws${i+1}" data-gds="${id}" data-i="${i}" aria-pressed="${(S.sw||0)===i}">${P.vars?'Weapon Set '+(i+1):esc(x.t)}${P.vars&&!Object.keys(x.slots).length?' <small>(vazio)</small>':''}</button>`).join('')}</div>`:'';
  const base={...s.slots};if(P.vars&&(S.sw||0)>0){delete base.w1;delete base.w2}
  const cw=SW.length?SW[S.sw||0]:null,slots={...base,...(cw?cw.slots:{})};
- const swNote=P.vars&&cw&&!slots.w1&&!slots.w2?`<p class="meta gdwse">Nenhuma arma neste weapon set no guia${(S.sw||0)===2?' (o Weapon Set 3 só existe para o Master of Arms, com Manifold Master)':''}.</p>`:'';
+ const swNote=P.vars&&cw&&!slots.w1&&!slots.w2?`<p class="meta gdwse">Nenhuma arma neste weapon set no guia${(S.sw||0)===2?' (o Weapon Set 3 só existe para o Mestre de Armas, o Master at Arms)':''}.</p>`:'';
  const keys=Object.keys(L.pos).filter(k=>slots[k]||!/^w[34]$/.test(k));
  const grid=`<div class="gdgrid" style="grid-template-columns:${L.cols};grid-template-rows:${L.rows}">${keys.map(k=>cell(id,k,slots[k],L.pos[k])).join('')}</div>`;
  const ex=(s.extra||[]).length?`<div class="gdex"><small>${esc(s.extraT||'Flasks e Charms')}</small><div>${s.extra.map((it,i)=>chip(id,'x'+i,it)).join('')}</div></div>`:'';
@@ -121,9 +121,9 @@ const poeEq=(id,o={})=>`<div class="gdeq${o.pos!=null?' inph':''}" data-poeeq="$
 const drawEq=async el=>{let d=(window.__EQ||{})[el.dataset.poeeq];if(!d)try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
  const A=d.atlas,sp=o=>{if(o&&typeof o==='object'){if(A&&o.si!=null&&o.r)o.sp={f:A.f,c:A.c,r:A.r,i:o.si};Object.values(o).forEach(sp)}};sp(d.fases);
  const GA=d.gatlas;d.fases.forEach(f=>(f.gems||[]).forEach(st=>st.g.forEach(g=>[g.s,...g.sup].forEach(o=>{if(GA&&o.si!=null)o.sp={f:GA.f,c:GA.c,r:GA.r,i:o.si}}))));
- const sets=d.fases.map(f=>({t:f.t,gems:f.gems,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
+ const P1=d.game==='poe1';const sets=d.fases.map(f=>({t:f.t,gems:f.gems,vars:f.sets.map(v=>({...v,p1:P1,extraT:P1?'Frascos (Flasks)':'Frascos e Patuás (Flasks e Charms)'}))}));
  const nV=sets.reduce((t,s)=>t+s.vars.length,0);
- el.innerHTML=`<p class="meta">${el.dataset.pos!=null?'<b>Todos os sets do guia.</b> Já abre na fase mais próxima desta; troque nos botões. ':''}${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Abaixo do boneco ficam as gemas de cada etapa, com o que entra (+) e o que sai (−) em relação à etapa anterior. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento',start:el.dataset.pos!=null?Math.round(+el.dataset.pos*(sets.length-1)):0})}`};
+ el.innerHTML=`<p class="meta">${el.dataset.pos!=null?'<b>Todos os sets do guia.</b> Já abre na fase mais próxima desta; troque nos botões. ':''}${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. ${P1?'Itens tirados do Path of Building (PoB) do guia, com os nomes em inglês como aparecem no jogo; os valores dos atributos são a média de cada faixa.':'Abaixo do boneco ficam as gemas de cada etapa, com o que entra (+) e o que sai (−) em relação à etapa anterior. Nomes oficiais em português, com o original em inglês entre parênteses.'}</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento',start:el.dataset.pos!=null?Math.round(+el.dataset.pos*(sets.length-1)):0})}`};
 
 window.__gear={doll,d4doll,d4tree,poeEq,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]:not([data-done])').forEach(el=>{el.dataset.done=1;drawEq(el)})}};
 })();

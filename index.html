@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222162726';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222165252';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -859,6 +859,20 @@ button.plchip{font:inherit;font-size:13.5px;padding:7px 12px;cursor:pointer}.plc
 .pldoll[data-g=d4] .plc:not(.empty){background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 38%,#120808),#0b0606 75%);border-color:color-mix(in srgb,var(--rc) 70%,#000)}
 .pldoll .plc{transition:transform .12s,border-color .12s,box-shadow .12s}.pldoll .plc:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.6),inset 0 0 0 1px color-mix(in srgb,var(--rc,#c9a467) 60%,transparent)}
 .pldoll .plc.on{outline:2px solid var(--rc,#e8c37c);outline-offset:1px;box-shadow:0 0 16px color-mix(in srgb,var(--rc,#e8c37c) 45%,transparent)}
+/* boneco das páginas de build */
+.gdgrid{--hi:#c9a467;--gA:94px;--gB:44px;position:relative;padding:14px;border:2px solid #5b4a33;border-radius:3px;background:radial-gradient(ellipse at 50% 42%,rgba(255,240,210,.05),transparent 62%),repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px),linear-gradient(180deg,#17120c,#0d0a07);box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 0 0 3px rgba(91,74,51,.35),inset 0 0 36px rgba(0,0,0,.75),0 10px 30px rgba(0,0,0,.55)}
+.gdgrid::before{content:"";position:absolute;inset:-6px;pointer-events:none;background:linear-gradient(var(--hi),var(--hi)) top left/18px 2px no-repeat,linear-gradient(var(--hi),var(--hi)) top left/2px 18px no-repeat,linear-gradient(var(--hi),var(--hi)) top right/18px 2px no-repeat,linear-gradient(var(--hi),var(--hi)) top right/2px 18px no-repeat,linear-gradient(var(--hi),var(--hi)) bottom left/18px 2px no-repeat,linear-gradient(var(--hi),var(--hi)) bottom left/2px 18px no-repeat,linear-gradient(var(--hi),var(--hi)) bottom right/18px 2px no-repeat,linear-gradient(var(--hi),var(--hi)) bottom right/2px 18px no-repeat;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+@media(max-width:430px){.gdgrid{--gA:62px;--gB:30px;padding:10px}}
+.gdgrid .gdc{border-radius:3px;border-color:color-mix(in srgb,var(--rc,#888) 70%,#000);background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--rc,#000) 22%,transparent),transparent 72%),#0c0a08;box-shadow:inset 0 0 14px rgba(0,0,0,.85),inset 0 1px 0 color-mix(in srgb,var(--rc,#888) 35%,transparent),inset 0 -14px 18px -12px color-mix(in srgb,var(--rc,#888) 40%,transparent);transition:transform .12s,box-shadow .12s}
+.gdc.r-unique,.gdc.r-legendary,.gdc.r-set,.gdc.r-mythic{box-shadow:inset 0 0 14px rgba(0,0,0,.85),inset 0 -16px 20px -12px color-mix(in srgb,var(--rc) 55%,transparent),0 0 9px color-mix(in srgb,var(--rc) 32%,transparent)!important}
+.gdc:not(.empty):hover{transform:translateY(-1px)}
+.gdc:not(.empty)::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-120%);transition:transform .5s;pointer-events:none}
+.gdc:not(.empty):hover::before{transform:translateX(120%)}
+.gdgrid .gdc.empty{background:repeating-linear-gradient(135deg,rgba(255,255,255,.02) 0 1px,transparent 1px 6px),#0b0907;border:1px dashed rgba(201,164,103,.25);box-shadow:inset 0 0 12px rgba(0,0,0,.8)}
+.gdc.empty small{font-size:8.5px;line-height:1.1;padding:0 1px}
+.gdc.sm{border-radius:3px;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--rc,#000) 22%,transparent),transparent 72%),#0c0a08;box-shadow:inset 0 0 10px rgba(0,0,0,.85)}
+.gdws button.ws1[aria-pressed=true]{box-shadow:inset 0 -3px 0 #e0414a}.gdws button.ws2[aria-pressed=true]{box-shadow:inset 0 -3px 0 #57d36a}.gdws button.ws3[aria-pressed=true]{box-shadow:inset 0 -3px 0 #5aa9ff}
+@media (prefers-reduced-motion:reduce){.gdc::before{display:none}}
 /* boneco: visual de inventário */
 .pldoll{--hi:color-mix(in srgb,var(--fr) 60%,#f0dcae);--swc:#e0414a}
 .pldoll[data-sw="1"]{--swc:#57d36a}.pldoll[data-sw="2"]{--swc:#5aa9ff}
@@ -1268,7 +1282,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222162726"></script>
+<script src="gear.js?v=20261222165252"></script>
 <style id="fx2">
 /* ===== fundo dinâmico v2 + destaque ===== */
 :root{--gacc:#e5484f;--gacc2:#7d1b24}
@@ -4812,6 +4826,7 @@ if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>
    if(b.ascn&&b.ascn.length){links.push(['#gbs-as','Ascendancy']);h+=sec('gbs-as','Ascendancy: ordem dos pontos',`<p class="meta">Os pontos de Ascendancy vêm do Labyrinth (Normal, Cruel, Merciless e Uber). Pegue nesta ordem:</p><ol class="gbasc">${b.ascn.map(x=>`<li><b>${esc(x.n)}</b> · ${esc(x.p)}</li>`).join('')}</ol>`+(b.bandit||b.pant&&b.pant.length?`<h3>Bandits e Pantheon</h3><ul>${b.bandit?`<li><b>Bandits (Act 2):</b> ${esc(b.bandit)}</li>`:''}${b.pant&&b.pant.length?`<li><b>Pantheon:</b> ${b.pant.map(esc).join(' (maior) + ')} (menor)</li>`:''}</ul>`:''))}
    if(b.bar&&b.bar.length){links.push(['#gbs-sk','Skills']);h+=sec('gbs-sk','Skills da barra',`<p class="meta">As 6 skills que ficam na barra${b.tipo==='leveling'?' no fim do leveling':' no endgame'}. Os nomes ficam em inglês, como no jogo.</p>`+np(b.bar))}
    if(b.tree&&b.tree.order&&b.tree.order.length&&window.__gear){links.push(['#gbs-tr','Skill tree']);h+=sec('gbs-tr','Skill tree',__gear.d4tree(b))}
+   if(b.eq&&b.eq.fases&&b.eq.fases.length&&window.__gear){(window.__EQ=window.__EQ||{})[b.id]=b.eq;links.push(['#gbs-eq','Equipamento']);h+=sec('gbs-eq','Equipamento por fase',__gear.poeEq(b.id))}
    if((b.uni&&b.uni.length)||(b.asp&&b.asp.length)||b.runas){links.push(['#gbs-it','Itens']);h+=sec('gbs-it','Itens',(b.gear&&b.gear.length&&window.__gear?`<h3>Equipamento completo</h3><p class="meta">Equipamento do perfil “${esc(b.prof||'')}” do planner do guia. Toque num item para ver o que ele faz e onde conseguir.</p>${__gear.d4doll(b)}`:'')+(b.uni.length?`<h3>Itens únicos (Uniques)</h3>${np(b.uni)}`:'')+(b.asp&&b.asp.length?`<h3>Aspects mais importantes</h3><p class="meta">Aspects são poderes lendários: salve no Codex of Power e aplique nos itens com o Occultist.</p>${np(b.asp)}`:'')+(b.runas?`<h3>Runas</h3><p>${esc(b.runas)}</p>`:''))}
    if(b.glyphs&&b.glyphs.length){links.push(['#gbs-pa','Paragon']);h+=sec('gbs-pa','Paragon: ordem para subir os Glyphs',`<p class="meta">Suba os Glyphs na Pit nesta ordem. Os tabuleiros (boards) completos estão no planner do guia.</p><ol class="gbgl">${li(b.glyphs)}</ol>`)}
    if(b.dicas&&b.dicas.length){links.push(['#gbs-di','Dicas']);h+=sec('gbs-di','Dicas',`<ul>${li(b.dicas)}</ul>`)}
@@ -5164,6 +5179,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222162726" defer></script>
+<script src="planner.js?v=20261222165252" defer></script>
 </body>
 </html>
