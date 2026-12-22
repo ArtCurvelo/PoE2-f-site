@@ -157,28 +157,6 @@
 "tp": "Exército de Lacaios · Necromante"
 },
 {
-"id": "falling-thunder-martial-artist",
-"game": "poe2",
-"t": "Falling Thunder Martial Artist",
-"cls": "Monk",
-"asc": "Martial Artist",
-"sk": "Falling Thunder",
-"d": "Bastão que gasta cargas em golpes enormes. Guia de MilkyBK (Maxroll).",
-"tag": "Bastão e Power Charges",
-"tabs": [
-"Campanha",
-"Meio do jogo",
-"Endgame (crítico)"
-],
-"ver": "1.0",
-"upd": "2026-12-13",
-"author": "MilkyBK",
-"src": "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide",
-"x": 167,
-"tipo": "starter",
-"tp": "Pancada Trovejante · Artista Marcial"
-},
-{
 "id": "walking-calamity-shaman",
 "game": "poe2",
 "t": "Walking Calamity Shaman",
@@ -1074,5 +1052,27 @@
 "x": 458,
 "tipo": "endgame",
 "tp": "Onda de Tempestade com Foco Oco · Artista Marcial"
+},
+{
+"id": "falling-thunder-martial-artist",
+"game": "poe2",
+"t": "Falling Thunder Martial Artist",
+"cls": "Monk",
+"asc": "Martial Artist",
+"sk": "Falling Thunder",
+"d": "Bastão que gasta cargas em golpes enormes. Guia de MilkyBK (Maxroll).",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Meio do jogo",
+"Endgame (crítico)"
+],
+"ver": "1.0",
+"upd": "2026-12-13",
+"author": "Milkybk_",
+"src": "https://maxroll.gg/poe2/build-guides/falling-thunder-martial-artist-build-guide",
+"x": 167,
+"tipo": "starter",
+"tp": "Trovão Cadente · Artista Marcial"
 }
 ]
