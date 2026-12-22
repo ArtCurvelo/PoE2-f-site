@@ -5,7 +5,7 @@
 <script>/* retorno dos links de e-mail (confirmação e troca de senha) */(()=>{const h=location.hash||'';if(!/access_token=|error_description=|error_code=/.test(h))return;const p=new URLSearchParams(h.slice(1));const o={};p.forEach((v,k)=>o[k]=v);try{sessionStorage.setItem('poe2-auth-cb',JSON.stringify(o))}catch(e){}history.replaceState(null,'',location.pathname+location.search+'#/')})()</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__VER='20261222162344';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
+<script>window.__VER='20261222162726';(()=>{let o=true;try{o=localStorage.getItem('cd-ptn')!=='0'}catch(_){}window.__ptOn=o;window.__bn=b=>b?(o&&b.tp?b.tp:(b.t||b.tp||'')):''})();window.__gx=(k,sym)=>{const I={"comece": "key", "skills": "bolt", "arvore": "tree", "passivas": "tree", "resistencias": "shieldflame", "pontos": "tomestar", "glossario": "book", "gems": "gem", "atlas": "compass", "endgame": "compass", "chefes": "skull", "torment": "flame"},S={"🎓": "key", "📚": "tomes", "📖": "book", "≡": "book", "🧩": "rune", "🎮": "pad", "✦": "wisp", "⚑": "flag", "⚖": "scales", "⛃": "funnel", "🎁": "chest", "🔥": "flame", "💀": "skull", "☠": "skull", "⚗": "alembic", "⇄": "trade", "☯": "eye", "✧": "gem", "✚": "links", "✺": "tree", "◎": "compass", "⚔": "swords", "🛡": "shield", "◈": "paragon", "⏳": "hourglass", "💎": "gem", "🗺": "map", "§": "quill", "⌂": "house", "★": "star", "✿": "sprout"},n=(k&&I[k])||S[sym]||(G=>G)(null);return n?'<svg class="gxi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#gx-'+n+'"/></svg>':(sym||'')};(()=>{const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(typeof u==='string'&&!/^(https?:)?\/\//.test(u)&&/\.json(\?|$)/.test(u)&&!/version\.json/.test(u)&&!window.__VER.startsWith('__'))u+=(u.includes('?')?'&':'?')+'v='+window.__VER;return of(u,o)}})();document.documentElement.classList.add('boot');try{history.scrollRestoration='manual'}catch(e){}</script>
 <style>html.boot [data-view]{display:none!important}
 /* ---------- Fundo do Grimório: círculos arcanos, brasas e pergaminho ---------- */
 body{background:transparent!important}
@@ -859,6 +859,35 @@ button.plchip{font:inherit;font-size:13.5px;padding:7px 12px;cursor:pointer}.plc
 .pldoll[data-g=d4] .plc:not(.empty){background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 38%,#120808),#0b0606 75%);border-color:color-mix(in srgb,var(--rc) 70%,#000)}
 .pldoll .plc{transition:transform .12s,border-color .12s,box-shadow .12s}.pldoll .plc:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.6),inset 0 0 0 1px color-mix(in srgb,var(--rc,#c9a467) 60%,transparent)}
 .pldoll .plc.on{outline:2px solid var(--rc,#e8c37c);outline-offset:1px;box-shadow:0 0 16px color-mix(in srgb,var(--rc,#e8c37c) 45%,transparent)}
+/* boneco: visual de inventário */
+.pldoll{--hi:color-mix(in srgb,var(--fr) 60%,#f0dcae);--swc:#e0414a}
+.pldoll[data-sw="1"]{--swc:#57d36a}.pldoll[data-sw="2"]{--swc:#5aa9ff}
+.pldoll[data-g=d4]{--hi:#c0533f}.pldoll[data-g=d2]{--hi:#9a958c}
+.plinv{border-radius:3px;background:radial-gradient(ellipse at 50% 42%,rgba(255,240,210,.045),transparent 62%),repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px),var(--bg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.85),inset 0 0 0 3px color-mix(in srgb,var(--fr) 35%,transparent),inset 0 0 36px rgba(0,0,0,.75),0 10px 30px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.6)}
+.plco{position:absolute;width:18px;height:18px;border:2px solid var(--hi);pointer-events:none;z-index:1;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.plco::after{content:"";position:absolute;width:4px;height:4px;background:var(--hi);transform:rotate(45deg)}
+.plco.tl{top:-4px;left:-4px;border-right:0;border-bottom:0}.plco.tl::after{top:3px;left:3px}
+.plco.tr{top:-4px;right:-4px;border-left:0;border-bottom:0}.plco.tr::after{top:3px;right:3px}
+.plco.bl{bottom:-4px;left:-4px;border-right:0;border-top:0}.plco.bl::after{bottom:3px;left:3px}
+.plco.br{bottom:-4px;right:-4px;border-left:0;border-top:0}.plco.br::after{bottom:3px;right:3px}
+.pldoll .plc{border-radius:3px}
+.pldoll .plc.empty{background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.03),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 1px,transparent 1px 6px),var(--sb);border-color:color-mix(in srgb,var(--sl) 80%,#000)}
+.pldoll .plc.empty .plsil{opacity:.5}.pldoll .plc.empty:hover .plsil{opacity:.9;stroke:var(--hi)}
+.pldoll .plc.empty::after{content:"+";position:absolute;right:4px;bottom:1px;font:700 13px/1 system-ui;color:var(--hi);opacity:0;transition:opacity .12s}.pldoll .plc.empty:hover::after{opacity:.85}
+.pldoll .plc:not(.empty){border-color:color-mix(in srgb,var(--rc,#888) 72%,#000);box-shadow:inset 0 0 14px rgba(0,0,0,.85),inset 0 1px 0 color-mix(in srgb,var(--rc) 35%,transparent),inset 0 -14px 18px -12px color-mix(in srgb,var(--rc) 40%,transparent)}
+.pldoll .plc:is(.r-unique,.r-legendary,.r-set,.r-mythic,.r-runeword){box-shadow:inset 0 0 14px rgba(0,0,0,.85),inset 0 1px 0 color-mix(in srgb,var(--rc) 45%,transparent),inset 0 -16px 20px -12px color-mix(in srgb,var(--rc) 55%,transparent),0 0 9px color-mix(in srgb,var(--rc) 30%,transparent)}
+.pldoll .plc.r-mythic{animation:plmy 3.2s ease-in-out infinite}
+@keyframes plmy{50%{box-shadow:inset 0 0 14px rgba(0,0,0,.85),inset 0 -16px 22px -10px color-mix(in srgb,var(--rc) 70%,transparent),0 0 16px color-mix(in srgb,var(--rc) 50%,transparent)}}
+.pldoll .plc:not(.empty)::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-120%);transition:transform .5s;pointer-events:none}
+.pldoll .plc:not(.empty):hover::before{transform:translateX(120%)}
+.plgc{position:relative}
+.plsb{position:absolute;top:3px;left:3px;z-index:2;min-width:16px;height:15px;padding:0 3px;border-radius:3px;background:color-mix(in srgb,var(--swc) 30%,#0a0808);border:1px solid var(--swc);color:#fff;font:700 10px/13px system-ui;font-style:normal;text-align:center;pointer-events:none}
+.plgc.plwcell>.plc{border-top:2px solid color-mix(in srgb,var(--swc) 75%,#000)}
+.plswap button{position:relative;transition:background .12s,color .12s}
+.plswap button[data-swap="0"]{--c:#e0414a}.plswap button[data-swap="1"]{--c:#57d36a}.plswap button[data-swap="2"]{--c:#5aa9ff}
+.plswap button[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#140d0a),color-mix(in srgb,var(--c) 18%,#0b0807));color:#fff;border-color:var(--c);box-shadow:inset 0 2px 0 var(--c)}
+.plswap button:not([aria-pressed=true]):hover{color:var(--c)}
+@media (prefers-reduced-motion:reduce){.pldoll .plc.r-mythic{animation:none}.pldoll .plc::before{display:none}}
 @media (min-width:900px){#plslot .plsl{display:block}#plslot .plsl>#pltip{float:left;width:360px;margin:0 20px 6px 0}#plslot .plsl>#pltip .tip{margin:0}#plslot .plsl>*:not(#pltip){overflow:hidden;margin-bottom:10px}#plslot .plsl::after{content:'';display:block;clear:both}}
 .plgc{display:flex}
 .plvadd{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:12px;border:1px dashed rgba(232,195,124,.45);background:transparent;color:var(--gold,#e8c37c);font:inherit;cursor:pointer}.plvadd small{color:var(--mute);font-size:12px}.plvadd:hover{background:rgba(232,195,124,.08)}
@@ -1239,7 +1268,7 @@ body.sidelock{overflow:hidden}
 @media(max-width:1399px){nav.topbar a.game em{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<script src="gear.js?v=20261222162344"></script>
+<script src="gear.js?v=20261222162726"></script>
 <style id="fx2">
 /* ===== fundo dinâmico v2 + destaque ===== */
 :root{--gacc:#e5484f;--gacc2:#7d1b24}
@@ -5135,6 +5164,6 @@ window.POE2_XANO={base:'https://x8ki-letl-twmt.n7.xano.io/api:FlGhX39L'};/* base
  r.__car=set;return set};
  window.__mkCar=mk;const h=document.getElementById('homeb');if(h)window.__carSet=mk(h);
 })()</script>
-<script src="planner.js?v=20261222162344" defer></script>
+<script src="planner.js?v=20261222162726" defer></script>
 </body>
 </html>
