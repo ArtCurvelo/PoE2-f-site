@@ -489,30 +489,6 @@
 "tp": "Flecha Relampejante · Atiradora (leveling)"
 },
 {
-"id": "lightning-minion-chayula",
-"game": "poe2",
-"t": "Lightning Minion Acolyte of Chayula",
-"cls": "Monk",
-"asc": "Acolyte of Chayula",
-"sk": "Spark",
-"d": "Monge que começa de besta e granadas e, no Ato 5, vira build de lacaios com Spectres que lançam Spark.",
-"tag": "League Starter",
-"tabs": [
-"Campanha Crossbow",
-"Campanha Minions (level 52)",
-"Começo: Spark Minions",
-"Meio",
-"Fim"
-],
-"ver": "1.0",
-"upd": "2026-12-17",
-"author": "Helm Breaker",
-"src": "https://maxroll.gg/poe2/build-guides/lightning-minion-acolyte-of-chayula-build-guide",
-"x": 440,
-"tipo": "starter",
-"tp": "Lacaios de Raio · Acólito de Chayula"
-},
-{
 "id": "lightning-minion-infernalist",
 "game": "poe2",
 "t": "Lightning Minion Infernalist",
@@ -557,30 +533,6 @@
 "x": 440,
 "tipo": "starter",
 "tp": "Lacaios de Raio · Xamã"
-},
-{
-"id": "minion-army-chayula",
-"game": "poe2",
-"t": "Minion Army Acolyte of Chayula",
-"cls": "Monk",
-"asc": "Acolyte of Chayula",
-"sk": "Raging Spirits",
-"d": "Monge de besta até o Ato 5 e depois exército de lacaios; no endgame, Plague Harvester Spectres.",
-"tag": "League Starter",
-"tabs": [
-"Campanha Crossbow",
-"Campanha Minions (level 52)",
-"Começo dos mapas",
-"Meio: Plague Harvesters",
-"Fim"
-],
-"ver": "1.0",
-"upd": "2026-12-19",
-"author": "Helm Breaker",
-"src": "https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide",
-"x": 347,
-"tipo": "starter",
-"tp": "Exército de Lacaios · Acólito de Chayula"
 },
 {
 "id": "minion-army-infernalist",
@@ -651,28 +603,6 @@
 "x": 526,
 "tipo": "starter",
 "tp": "Exército de Lacaios · Andarilha Espiritual"
-},
-{
-"id": "poisonburst-chayula",
-"game": "poe2",
-"t": "Poisonburst Arrow Acolyte of Chayula",
-"cls": "Monk",
-"asc": "Acolyte of Chayula",
-"sk": "Poisonburst Arrow",
-"d": "Monge de arco com veneno e explosões de caos; vira Archon of Chayula e invoca tornados de caos.",
-"tag": "League Starter",
-"tabs": [
-"Campanha",
-"Mapas",
-"Min Max"
-],
-"ver": "1.0",
-"upd": "2026-12-16",
-"author": "Goratha",
-"src": "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide",
-"x": 330,
-"tipo": "starter",
-"tp": "Flecha de Explosão Venenosa · Acólito de Chayula"
 },
 {
 "id": "poisonburst-pathfinder",
@@ -1074,5 +1004,75 @@
 "x": 167,
 "tipo": "starter",
 "tp": "Trovão Cadente · Artista Marcial"
+},
+{
+"id": "lightning-minion-chayula",
+"game": "poe2",
+"t": "Lightning Minion Acolyte of Chayula",
+"cls": "Monk",
+"asc": "Acolyte of Chayula",
+"sk": "Bind Spectre",
+"d": "Monge de lacaios: campanha com besta e granadas; no Act 5 vira um exército de espíritos e Spectres que soltam Spark. Poucos botões no meio do jogo.",
+"tag": "League Starter",
+"tabs": [
+"Campanha com besta",
+"Campanha com lacaios (level 52)",
+"Começo dos mapas (Spark)",
+"Meio dos mapas",
+"Fim de jogo"
+],
+"ver": "1.0",
+"upd": "2026-12-17",
+"author": "Helm Breaker",
+"src": "https://maxroll.gg/poe2/build-guides/lightning-minion-acolyte-of-chayula-build-guide",
+"x": 35,
+"tipo": "starter",
+"tp": "Lacaios de Raio · Acólito de Chayula"
+},
+{
+"id": "minion-army-chayula",
+"game": "poe2",
+"t": "Minion Army Acolyte of Chayula",
+"cls": "Monk",
+"asc": "Acolyte of Chayula",
+"sk": "Bind Spectre",
+"d": "Monge de lacaios corpo a corpo: campanha com besta; no Act 5 vira exército de esqueletos e Spectres. Nos mapas, Plague Harvesters destroem tudo.",
+"tag": "League Starter",
+"tabs": [
+"Campanha com besta",
+"Campanha com lacaios (level 52)",
+"Começo dos mapas",
+"Meio: Plague Harvesters",
+"Fim de jogo"
+],
+"ver": "1.0",
+"upd": "2026-12-19",
+"author": "Helm Breaker",
+"src": "https://maxroll.gg/poe2/build-guides/minion-army-acolyte-of-chayula-build-guide",
+"x": 35,
+"tipo": "starter",
+"tp": "Exército de Lacaios · Acólito de Chayula"
+},
+{
+"id": "poisonburst-chayula",
+"game": "poe2",
+"t": "Poisonburst Arrow Acolyte of Chayula",
+"cls": "Monk",
+"asc": "Acolyte of Chayula",
+"sk": "Poisonburst Arrow",
+"d": "Monge de arco e veneno: flechas que explodem em veneno, Herald of Plague espalha e, no endgame, o Archon of Chayula invoca tornados de Chaos.",
+"tag": "League Starter",
+"tabs": [
+"Campanha",
+"Mapas",
+"Min-max"
+],
+"ver": "1.0",
+"upd": "2026-12-16",
+"author": "Goratha",
+"src": "https://maxroll.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide",
+"x": 330,
+"tipo": "starter",
+"tp": "Flecha de Explosão Venenosa · Acólito de Chayula"
 }
 ]
