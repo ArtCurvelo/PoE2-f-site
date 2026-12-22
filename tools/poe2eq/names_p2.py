@@ -48,7 +48,7 @@ if __name__=='__main__':
     print('no dicionário',len(out),'faltando',len(miss))
     with cf.ThreadPoolExecutor(3) as ex:res=list(ex.map(fetch,miss))
     for n,v in zip(miss,res):
-        if v.get('pt'):out[n]=v
+        if v.get('pt') and '_' not in v['pt']:out[n]=v
     for n in [n for n in names if n not in out]:
         m=re.match(r'^(.*?)\s+(I{1,3}|IV|V|Four)$',n) or re.match(r'^(.*?)\s*(\(.*\))$',n)
         if m:

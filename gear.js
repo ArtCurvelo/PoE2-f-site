@@ -44,13 +44,27 @@ const body=id=>{const S=STORE[id],P=S.sets[S.cur],L=LAY[S.game]||LAY.poe;const s
  const ex=(s.extra||[]).length?`<div class="gdex"><small>${esc(s.extraT||'Flasks e Charms')}</small><div>${s.extra.map((it,i)=>chip(id,'x'+i,it)).join('')}</div></div>`:'';
  S.all={...slots};(s.extra||[]).forEach((it,i)=>S.all['x'+i]=it);
  const first=Object.keys(S.all).find(k=>S.all[k]&&(S.all[k].r==='unique'||S.all[k].r==='mythic'))||Object.keys(S.all).find(k=>S.all[k]);S.sel=first;
- return `${vr}${sw}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}`};
+ return `${vr}${sw}<div class="gdlay">${grid}${ex}</div><div class="gdtip" aria-live="polite">${tip(S.all[first])}</div>${s.note?`<p class="meta">${esc(s.note)}</p>`:''}${P.gems?`<div class="gdgem">${gemBox(id)}</div>`:''}`};
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-gd]');if(c){const S=STORE[c.dataset.gd];if(!S)return;S.sel=c.dataset.gk;const w=document.getElementById(c.dataset.gd);w.querySelector('.gdtip').innerHTML=tip(S.all[S.sel]);w.querySelectorAll('[data-gd]').forEach(x=>x.classList.toggle('on',x===c));return}
- const t=e.target.closest('[data-gdt]');if(t){const id=t.dataset.gdt,S=STORE[id];S.cur=+t.dataset.i;S.sw=0;S.v=0;const w=document.getElementById(id);w.querySelectorAll('[data-gdt]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));w.querySelector('.gdbody').innerHTML=body(id);return}
+ const t=e.target.closest('[data-gdt]');if(t){const id=t.dataset.gdt,S=STORE[id];S.cur=+t.dataset.i;S.sw=0;S.v=0;S.gi=0;const w=document.getElementById(id);w.querySelectorAll('[data-gdt]').forEach(x=>x.setAttribute('aria-selected',String(x===t)));w.querySelector('.gdbody').innerHTML=body(id);return}
+ const gg=e.target.closest('[data-gdg]');if(gg){const id=gg.dataset.gdg,S=STORE[id];S.gi=+gg.dataset.i;document.getElementById(id).querySelector('.gdgem').innerHTML=gemBox(id);return}
  const vb=e.target.closest('[data-gdv]');if(vb){const id=vb.dataset.gdv,S=STORE[id];S.v=+vb.dataset.i;S.sw=0;document.getElementById(id).querySelector('.gdbody').innerHTML=body(id);return}
  const sb=e.target.closest('[data-gds]');if(sb){const id=sb.dataset.gds,S=STORE[id];S.sw=+sb.dataset.i;document.getElementById(id).querySelector('.gdbody').innerHTML=body(id)}});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('[data-gdt]');if(!t||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;const a=[...t.parentElement.querySelectorAll('[data-gdt]')],i=a.indexOf(t),n=a[(i+(e.key==='ArrowRight'?1:a.length-1))%a.length];n.focus();n.click()});
+
+/* ---------- gemas por etapa, com o que entra e o que sai ---------- */
+const gnm=o=>`${pic(o,o.k==='sup'?26:34)}<span>${esc(o.n||o.en)}${o.n?` <small>(${esc(o.en)})</small>`:''}</span>`;
+const KIND={sk:'Skills',spi:'Gemas espirituais (Spirit)',sup:'Suportes (Support)'};
+const gset=st=>{const r={sk:new Map(),spi:new Map(),sup:new Map()};(st?st.g:[]).forEach(g=>{r[g.s.k==='spi'?'spi':'sk'].set(g.s.en,g.s);g.sup.forEach(x=>r.sup.set(x.en,x))});return r};
+const gemBox=id=>{const S=STORE[id],P=S.sets[S.cur],st=P.gems;if(!st||!st.length)return '';const gi=Math.min(S.gi||0,st.length-1);
+ let prev=gi>0?st[gi-1]:null,pl='';if(!prev){for(let j=S.cur-1;j>=0;j--){const q=S.sets[j].gems;if(q&&q.length){prev=q[q.length-1];pl=S.sets[j].t+(q.length>1?' · '+prev.t:'');break}}}else pl=prev.t;
+ const A=gset(prev),B=gset(st[gi]);
+ const rows=prev?Object.keys(KIND).map(k=>{const add=[...B[k].values()].filter(x=>!A[k].has(x.en)),rem=[...A[k].values()].filter(x=>!B[k].has(x.en));return add.length||rem.length?`<div class="gddk"><h5>${KIND[k]}</h5><div class="dchips">${add.map(x=>`<span class="dchip p"><i class="s">+</i>${gnm(x)}</span>`).join('')}${rem.map(x=>`<span class="dchip m"><i class="s">−</i>${gnm(x)}</span>`).join('')}</div></div>`:''}).join(''):'';
+ const nP=prev?Object.keys(KIND).reduce((t,k)=>t+[...B[k].keys()].filter(x=>!A[k].has(x)).length,0):0,nM=prev?Object.keys(KIND).reduce((t,k)=>t+[...A[k].keys()].filter(x=>!B[k].has(x)).length,0):0;
+ const tabs=st.length>1?`<div class="seg gdsw" role="group" aria-label="Etapa das gemas"><small>Etapa:</small>${st.map((x,i)=>`<button type="button" data-gdg="${id}" data-i="${i}" aria-pressed="${i===gi}">${esc(x.t)}</button>`).join('')}</div>`:'';
+ const grp=st[gi].g.map(g=>`<div class="gdgg${g.s.k==='spi'?' spi':''}"><div class="gdgs">${gnm(g.s)}${g.s.k==='spi'?'<em class="tag">Spirit</em>':''}${g.lv?`<em class="tag">Nv ${g.lv}</em>`:''}${g.ws===1||g.ws===2?`<em class="tag">Weapon set ${g.ws}</em>`:''}</div>${g.sup.length?`<ol>${g.sup.map(x=>`<li>${gnm(x)}</li>`).join('')}</ol>`:'<p class="meta">Sem suportes</p>'}</div>`).join('');
+ return `<h3>Gemas: ${esc(P.t)}</h3>${tabs}${prev?`<details class="dif" open><summary>O que muda em relação a ${esc(pl)} <span class="sum"><b class="p">+${nP}</b> entram · <b class="m">−${nM}</b> saem</span></summary>${rows||'<p class="dnone">Nenhuma gema muda.</p>'}</details>`:'<p class="meta">Primeira etapa do guia: estas são as gemas iniciais.</p>'}<div class="gdgl">${grp}</div>`};
 
 /* ---------- D4: itens do perfil viram o boneco ---------- */
 const D4S={'Helm':'hm','Chest Armor':'ch','Gloves':'gl','Pants':'pa','Boots':'bo','Amulet':'am'};
@@ -92,10 +106,11 @@ const icoN=(x)=>x&&x.ico?`<img class="gbni" src="${esc(x.ico)}" alt="" width="40
 /* ---------- PoE2: equipamento completo do guia (todas as fases e sets) ---------- */
 const poeEq=id=>`<div class="gdeq" data-poeeq="${esc(id)}"><p class="meta">Carregando o equipamento…</p></div>`;
 const drawEq=async el=>{let d;try{d=await fetch('builds/eq/'+encodeURIComponent(el.dataset.poeeq)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){el.innerHTML='';return}
- const A=d.atlas,sp=o=>{if(o&&typeof o==='object'){if(A&&o.si!=null&&o.n)o.sp={f:A.f,c:A.c,r:A.r,i:o.si};Object.values(o).forEach(sp)}};sp(d.fases);
- const sets=d.fases.map(f=>({t:f.t,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
+ const A=d.atlas,sp=o=>{if(o&&typeof o==='object'){if(A&&o.si!=null&&o.r)o.sp={f:A.f,c:A.c,r:A.r,i:o.si};Object.values(o).forEach(sp)}};sp(d.fases);
+ const GA=d.gatlas;d.fases.forEach(f=>(f.gems||[]).forEach(st=>st.g.forEach(g=>[g.s,...g.sup].forEach(o=>{if(GA&&o.si!=null)o.sp={f:GA.f,c:GA.c,r:GA.r,i:o.si}}))));
+ const sets=d.fases.map(f=>({t:f.t,gems:f.gems,vars:f.sets.map(v=>({...v,extraT:'Frascos e Patuás (Flasks e Charms)'}))}));
  const nV=sets.reduce((t,s)=>t+s.vars.length,0);
- el.innerHTML=`<p class="meta">${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento'})}`};
+ el.innerHTML=`<p class="meta">${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. Abaixo do boneco ficam as gemas de cada etapa, com o que entra (+) e o que sai (−) em relação à etapa anterior. Nomes oficiais em português, com o original em inglês entre parênteses.</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento'})}`};
 
 window.__gear={doll,d4doll,d4tree,poeEq,tip,icoN,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]').forEach(drawEq)}};
 })();
