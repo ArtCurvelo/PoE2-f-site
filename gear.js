@@ -30,6 +30,9 @@ const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:$
 const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${SOK(it)}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
 
 const SRCK={boss:'Origem fixa',random:'Drop aleatório',mythic:'Mythic',unknown:'A confirmar'};
+const PFX=it=>{const R=[[],[],[]];it.mods.forEach((m,i)=>{const k=(it.mg||[])[i]||0,p=(it.mp||[])[i]||'';R[k].push(`<li>${esc(p||m)}${p&&p!==m?` <small class="gden2">(${esc(m)})</small>`:''}</li>`)});
+ const sec=(t,h,c)=>h.length?`<p class="gdsub">${t}</p><ul class="gdfx gdaf ${c}">${h.join('')}</ul>`:'';
+ return `${sec('Prefixos <small class="gdin">(Prefix)</small>',R[1],'pre')}${sec('Sufixos <small class="gdin">(Suffix)</small>',R[2],'suf')}${sec(R[1].length||R[2].length?'Outros (runas, implícitos e efeitos)':'Atributos para procurar',R[0],'oth')}<p class="gdnote">Atributos do item montado no guia. ${it.r==='magic'?'Um item mágico tem no máximo 1 prefixo e 1 sufixo.':'Um item raro tem no máximo 3 prefixos e 3 sufixos.'}</p>`};
 const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';const U=it.r==='unique',poe=it.fx||it.req||it.props;
  const src=it.src||(poe&&!U?{k:'random',t:'Item raro: qualquer item desta base com atributos parecidos serve. Procure nos drops, nos vendedores ou no Trade.'}:null);
  return `<div class="gdt r-${esc(it.r||'rare')}"><div class="gdth">${pic(it,64)}<div><b class="gdtn">${esc(it.n)}</b>${it.en?` <small class="gden2">(${esc(it.en)})</small>`:''}${it.corr?' <small class="gdcor">Corrompido</small>':''}<small>${esc([r,it.tipo].filter(Boolean).join(' · '))}${it.base&&it.base!==it.n?` · base ${esc(it.base)}`:''}</small></div></div>
@@ -39,7 +42,7 @@ const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';const U=it.r==='unique',poe
   ${it.socks&&it.socks.length?`<p class="gdrq"><b>Encaixes:</b> ${it.socks.map(esc).join(', ')}</p>`:''}
   ${it.imp&&it.imp.length?`<ul class="gdfx imp">${it.imp.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
   ${U&&it.fx&&it.fx.length?`<ul class="gdfx">${it.fx.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
-  ${it.mods&&it.mods.length?(U&&it.fx&&it.fx.length?`<details><summary>Valores do item montado no guia (inglês)</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:`<p class="gdsub">${U?'Efeitos do item (inglês)':'Atributos para procurar (do guia, em inglês)'}</p><ul class="gdfx en">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`):''}
+  ${!U&&it.mods&&it.mods.length&&(it.mg||it.mp)?PFX(it):it.mods&&it.mods.length?(U&&it.fx&&it.fx.length?`<details><summary>Valores do item montado no guia (inglês)</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:`<p class="gdsub">${U?'Efeitos do item (inglês)':'Atributos para procurar (do guia, em inglês)'}</p><ul class="gdfx en">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`):''}
   ${d4x(it)}
   ${it.flav?`<p class="gdfl">${esc(it.flav)}</p>`:''}
   ${it.p?`<p>${esc(it.p)}</p>`:''}

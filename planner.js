@@ -71,8 +71,8 @@ let CLS2={};const clsLoad=getJ('passives-data.json').then(d=>{(d.cls||[]).forEac
 const clsOf=g=>g==='poe2'?CLS2:G[g].cls;
 const IDX={};
 const cat=g=>getJ('items/'+g+'.json').then(D=>{if(!IDX[g]){const m=new Map();D.it.forEach(r=>{const k=r[0].toLowerCase();if(!m.has(k))m.set(k,r)});IDX[g]=m}return D});
-let MD=null;const MIDX=new Map();const mods2=()=>getJ('items/poe2-mods.json').then(D=>{if(!MIDX.size)D.m.forEach((r,i)=>MIDX.set(r[2],i));MD=D;return D});
-const modOf=x=>{const i=MD&&MIDX.get(x.e);if(i==null)return null;const r=MD.m[i],t=r[3].findIndex(q=>q[0]===x.l);return {r,i,t:t<0?r[3].length-1:t}};
+const MDG={},MIXG={},mgk=()=>cur.game==='poe1'?'poe1':'poe2';const mods2=()=>{const g=mgk();return getJ(`items/${g}-mods.json`).then(D=>{if(!MIXG[g]){MIXG[g]=new Map();D.m.forEach((r,i)=>MIXG[g].set(r[2],i))}MDG[g]=D;return D})};
+const modOf=x=>{const g=mgk(),MD=MDG[g],i=MD&&MIXG[g].get(x.e);if(i==null)return null;const r=MD.m[i],t=r[3].findIndex(q=>q[0]===x.l);return {r,i,t:t<0?r[3].length-1:t}};
 let AD=null;const AIDX=new Map();
 const asps=()=>getJ('items/d4-aspects.json').then(D=>{if(!AIDX.size)D.it.forEach(r=>{const k=r[0].toLowerCase();if(!AIDX.has(k))AIDX.set(k,r)});AD=D;return D});
 const aspOk=(r,cats)=>{const c=String(r[3]||'').split('|')[0].split(',');return (!cats||cats.some(x=>c.includes(x)))&&(!r[2]||!cur.cls||r[2].split(',').includes(cur.cls))};
@@ -100,7 +100,7 @@ const FA=b=>{const g=b.game,v=G[g].vars&&b.data&&Array.isArray(b.data.vars)?b.da
 const blank=g=>({v:2,notas:'',fases:Object.fromEntries(G[g].fases.map(([k,,lv])=>[k,blankF(lv)]))});
 const OLDSLOT={helm:'hm',body:'bd',gloves:'gl',boots:'bo',amulet:'am',ring1:'r1',ring2:'r2',belt:'bt',flask:'f1',charm:'c1',jewel:'j1'};
 const normF=(f,lv)=>{const t=blankF(lv);if(!f||typeof f!=='object')return t;if(f.lv!=null)t.lv=String(f.lv);
- if(f.gear&&typeof f.gear==='object')for(const [k,v] of Object.entries(f.gear)){if(!v)continue;const kk=OLDSLOT[k]||k;t.gear[kk]=typeof v==='string'?{n:v,r:'txt'}:{n:String(v.n||''),r:String(v.r||''),nt:String(v.nt||''),asp:v.asp?String(v.asp):'',soc:Array.isArray(v.soc)?v.soc.map(String).slice(0,3):[],...(Array.isArray(v.mods)&&v.mods.length?{mods:v.mods.filter(m=>m&&m.e).slice(0,8).map(m=>({e:String(m.e).slice(0,200),l:+m.l||0}))}:{})}}
+ if(f.gear&&typeof f.gear==='object')for(const [k,v] of Object.entries(f.gear)){if(!v)continue;const kk=OLDSLOT[k]||k;t.gear[kk]=typeof v==='string'?{n:v,r:'txt'}:{n:String(v.n||''),r:String(v.r||''),nt:String(v.nt||''),asp:v.asp?String(v.asp):'',soc:Array.isArray(v.soc)?v.soc.map(String).slice(0,3):[],...(Array.isArray(v.af)&&v.af.length?{af:v.af.filter(x=>x&&x.k).slice(0,5).map(x=>({k:String(x.k).slice(0,120),...(x.ga?{ga:1}:{})}))}:{}),...(Array.isArray(v.tp)&&v.tp.length?{tp:v.tp.filter(x=>x&&x.k).slice(0,2).map(x=>({k:String(x.k).slice(0,120),m:String(x.m||'').slice(0,80)}))}:{}),...(Array.isArray(v.mods)&&v.mods.length?{mods:v.mods.filter(m=>m&&m.e).slice(0,8).map(m=>({e:String(m.e).slice(0,200),l:+m.l||0}))}:{})}}
  t.gems=Array.isArray(f.gems)?f.gems.slice(0,MAXG).map(g=>({...(g.ws===1||g.ws===2?{ws:g.ws}:{}),s:String(g.s||''),sup:Array.isArray(g.sup)?g.sup.map(String).slice(0,6):String(g.sup||'').split(',').map(x=>x.trim()).filter(Boolean).slice(0,6)})):[];
  t.sk=Array.isArray(f.sk)?f.sk.slice(0,40).map(s=>({s:String(s.s||''),ru:String(s.ru||''),p:+s.p||0})):[];
  t.pas=Array.isArray(f.pas)?f.pas.map(String).slice(0,5):[];t.nodes=Array.isArray(f.nodes)?f.nodes.map(Number).filter(Number.isFinite).slice(0,400):[];t.w1=Array.isArray(f.w1)?f.w1.map(Number).filter(Number.isFinite).slice(0,60):[];t.w2=Array.isArray(f.w2)?f.w2.map(Number).filter(Number.isFinite).slice(0,60):[];t.w3=Array.isArray(f.w3)?f.w3.map(Number).filter(Number.isFinite).slice(0,60):[];t.a=Array.isArray(f.a)?f.a.map(Number).filter(Number.isFinite).slice(0,40):[];
@@ -193,11 +193,17 @@ const openSlot=(k,quiet)=>{slotOn=k;const box=$('plslot');if(!box)return;documen
  box.innerHTML=`<div class="plsl" style="--rc:${it?rcol(it.r)||'#cfc8bd':'rgba(255,255,255,.2)'}">${it?`<div id="pltip">${tipHtml(k)}</div>`:`<div class="plslh">${pic(null,-1,64,d[1])}<div><small>${esc(d[1])}</small><b>Vazio</b></div></div>`}
   <div class="plslb"><button type="button" class="btn sm" data-act="pick">${it?'Trocar item':'Escolher item'}</button>${it?`<button type="button" class="btn sm ghost" data-act="clr">Tirar</button>`:''}${k!=='w1'&&!it&&prevHas(k)?`<button type="button" class="btn sm ghost" data-act="prev">Usar o da fase anterior</button>`:''}</div>
   ${it&&isBase?`<label class="plf"><span>Raridade</span><select data-act="rar">${['rare','magic','normal'].map(x=>`<option value="${x}"${it.r===x?' selected':''}>${RAR[x]}</option>`).join('')}</select></label>`:''}
-  ${it&&g==='poe2'&&isBase&&(it.r==='rare'||it.r==='magic')?`<div class="plf"><span>Modificadores (afixos)</span><div id="plmods" class="plmods"><p class="meta">Carregando…</p></div></div>`:''}
+  ${it&&(g==='poe2'||g==='poe1')&&isBase&&(it.r==='rare'||it.r==='magic')?`<div class="plf"><span>Modificadores (afixos)</span><div id="plmods" class="plmods"><p class="meta">Carregando…</p></div></div>`:''}
   ${it&&g==='d4'&&(isBase||it.r==='txt'||it.r==='legendary')?`<div class="plf"><span>Aspect (lendário)</span><div class="plchips">${it.asp?`<span class="plchip asp">✦ ${esc(aspPt(it.asp))}<button type="button" data-act="aspx" aria-label="Tirar o aspect">×</button></span>`:''}<button type="button" class="btn sm ghost" data-act="asp">${it.asp?'Trocar aspect':'+ Aspect'}</button></div></div>`:''}
+  ${it&&g==='d4'?(AFD?`<div class="plf"><span>Atributos do item (afixos) <small class="plh">Toque na ★ para marcar como GA (Greater Affix)</small></span><div class="plchips">${(it.af||[]).map((x,i)=>`<span class="plchip d4af${x.ga?' ga':''}"><button type="button" class="plga" data-afga="${i}" aria-pressed="${x.ga?'true':'false'}" title="${x.ga?'É GA (Greater Affix)':'Marcar como GA'}">★</button><span>${esc(afT(x.k))}</span><button type="button" data-afx="${i}" aria-label="Tirar">×</button></span>`).join('')}${(it.af||[]).length<4?`<button type="button" class="btn sm ghost" data-act="af">+ Atributo</button>`:''}</div></div>
+  <div class="plf"><span>Têmpera (Tempering) <small class="plh">até 2 por item</small></span><div class="plchips">${(it.tp||[]).map((x,i)=>`<span class="plchip d4tp"><span>${esc(afT(x.k))}${x.m?` <small>· Manual: ${esc(x.m)}</small>`:''}</span><button type="button" data-tpx="${i}" aria-label="Tirar">×</button></span>`).join('')}${(it.tp||[]).length<2?`<button type="button" class="btn sm ghost" data-act="tp">+ Têmpera</button>`:''}</div></div>`:`<p class="meta" data-afload>Carregando atributos…</p>`):''}
   ${it&&g==='d4'?`<div class="plf"><span>Soquetes (gemas e runas)</span><div class="plchips">${(it.soc||[]).map((s,i)=>{const q=IDX.d4&&IDX.d4.get(s.toLowerCase());return `<span class="plchip">${q?pic(CD,q[6],22,s):''}${esc(q?(q[1]||q[0]):s)}<button type="button" data-soc="${i}" aria-label="Tirar">×</button></span>`}).join('')}${(it.soc||[]).length<3?`<button type="button" class="btn sm ghost" data-act="soc">+ Gema/runa</button>`:''}</div></div>`:''}
   ${it?`<label class="plf"><span>O que procurar neste item (opcional)</span><textarea data-act="nt" rows="2" maxlength="600" placeholder="ex.: vida, resistências, +1 nas skills">${esc(it.nt||'')}</textarea></label>`:''}</div>`;
- box.onclick=e=>{const b=e.target.closest('[data-act],[data-soc]');if(!b)return;const a=b.dataset.act,f=F();
+ box.onclick=e=>{const b=e.target.closest('[data-act],[data-soc],[data-afga],[data-afx],[data-tpx]');if(!b)return;const a=b.dataset.act,f=F();
+  if(b.dataset.afga!=null){const x=f.gear[k].af[+b.dataset.afga];if(x.ga)delete x.ga;else x.ga=1;mark();drawDoll();openSlot(k,true);return}
+  if(b.dataset.afx!=null){f.gear[k].af.splice(+b.dataset.afx,1);if(!f.gear[k].af.length)delete f.gear[k].af;mark();drawDoll();openSlot(k,true);return}
+  if(b.dataset.tpx!=null){f.gear[k].tp.splice(+b.dataset.tpx,1);if(!f.gear[k].tp.length)delete f.gear[k].tp;mark();drawDoll();openSlot(k,true);return}
+  if(a==='af'){pickAf(k,0);return}if(a==='tp'){pickAf(k,1);return}
   if(a==='pick')pickItem(k,d[1],d[2]);
   else if(a==='clr'){delete f.gear[k];mark();drawDoll();openSlot(k)}
   else if(a==='prev'){const p=prevF();if(p&&p.gear[k]){f.gear[k]=JSON.parse(JSON.stringify(p.gear[k]));mark();drawDoll();openSlot(k)}}
@@ -205,8 +211,29 @@ const openSlot=(k,quiet)=>{slotOn=k;const box=$('plslot');if(!box)return;documen
   else if(a==='soc')pickSock(k);else if(b.dataset.soc!=null){f.gear[k].soc.splice(+b.dataset.soc,1);mark();openSlot(k)}};
  box.onchange=e=>{if(e.target.dataset.act==='rar'){F().gear[k].r=e.target.value;mark();drawDoll();openSlot(k,true)}};
  modsUI(k);
+ if(cur.game==='d4'&&!AFD)afx().then(()=>{if(slotOn===k&&$('plslot')&&document.querySelector('[data-afload]'))openSlot(k,true)});
  box.oninput=e=>{if(e.target.dataset.act==='nt'){F().gear[k].nt=e.target.value;mark();tipUp(k)}};
  if(!quiet&&matchMedia('(max-width:700px)').matches)box.scrollIntoView({behavior:'smooth',block:'nearest'})};
+/* atributos (afixos), GA e têmpera do D4 */
+let AFD=null;const afx=()=>AFD?Promise.resolve(AFD):getJ('items/d4-affix.json').then(D=>{D.ix=new Map(D.a.map((r,i)=>[r[0],i]));AFD=D;return D});
+const afT=k=>{const i=AFD&&AFD.ix.get(k);return i==null?String(k):AFD.a[i][1]};
+const afEn=k=>{const i=AFD&&AFD.ix.get(k);return i==null?'':AFD.a[i][2]};
+const C4O=['Sorcerer','Druid','Barbarian','Rogue','Necromancer','Spiritborn','Paladin','Warlock'];
+const D4SL={hm:'Helm',ch:'ChestArmor',gl:'Gloves',pa:'Legs',bo:'Boots',am:'Amulet',r1:'Ring',r2:'Ring',s1:'HoradricSeal'};
+const afLabs=(k,it)=>{const r=IDX.d4&&IDX.d4.get(String(it.n||'').toLowerCase());let t=r&&AFD.ty[r[4]]?r[4]:D4SL[k]||(/^c\d/.test(k)?'Charm':null);
+ if(t&&AFD.ty[t])return AFD.ty[t];return /^w/.test(k)?[0]:[]};
+const afCls=m=>{const i=C4O.indexOf(cur.cls);return !m||i<0||((m>>i)&1)};
+const pickAf=(k,tp)=>afx().then(D=>{const it=F().gear[k],L=afLabs(k,it),ok=r=>r[4].some(l=>L.includes(l))&&afCls(r[3]);
+ if(!tp){const have=new Set((it.af||[]).map(x=>x.k));
+  pick({title:'Escolher o atributo',load:()=>Promise.resolve(D),rows:()=>D.a.slice(0,D.na).filter(r=>ok(r)&&!have.has(r[0])),name:r=>r[1],sub:r=>r[2]&&r[2]!==r[1]?r[2]:'',rar:()=>'rare',
+   picon:(D,r,px)=>`<span class="pli none" aria-hidden="true" style="width:${px}px;height:${px}px">A</span>`,chips:[['all','Todos']],chip:()=>true,
+   onPick:r=>{(it.af||(it.af=[])).push({k:r[0]});mark();drawDoll();openSlot(k)}})}
+ else{const rows=[];D.t.forEach(t=>{if(!afCls(t[3])||!(D.tg[t[2]]||[]).some(l=>L.includes(l)))return;t[4].forEach(i=>{const r=D.a[i];if(afCls(r[3]))rows.push([r[0],r[1],r[2],t[0],t[1],t[2]])})});
+  const G4={Weapons:'Armas',Offensive:'Ofensivo',Defensive:'Defensivo',Utility:'Utilitário',Mobility:'Mobilidade',Resource:'Recurso'};
+  pick({title:'Escolher a têmpera',load:()=>Promise.resolve(D),rows:()=>rows,name:r=>r[1],sub:r=>`Manual: ${r[3]}${r[4]&&r[4]!==r[3]?` (${r[4]})`:''}`,rar:()=>'legendary',
+   picon:(D,r,px)=>`<span class="pli none" aria-hidden="true" style="width:${px}px;height:${px}px">T</span>`,
+   chips:[['all','Todos'],...[...new Set(rows.map(r=>r[5]))].map(x=>[x,G4[x]||x])],chip:(r,c)=>r[5]===c,
+   onPick:r=>{(it.tp||(it.tp=[])).push({k:r[0],m:r[3]});mark();drawDoll();openSlot(k)}})}});
 const aspPt=n=>{const r=AIDX.get(String(n).toLowerCase())||(IDX.d4&&IDX.d4.get(String(n).toLowerCase()));return r?(r[1]||r[0]):n};
 const prevF=()=>{const a=FA(cur),i=a.findIndex(x=>x[0]===fase);return i>0?cur.data.fases[a[i-1][0]]:null};
 const prevHas=k=>{const p=prevF();return !!(p&&p.gear[k])};
@@ -455,6 +482,7 @@ const tipHtml=k=>{const it=F().gear[k];if(!it)return '';const g=cur.game,d=slotD
  L.push(`<p class="tk">${esc(d[1])} · ${esc(rl)}</p>`);
  const mods=(it.mods||[]).map(modOf).filter(Boolean);
  if(mods.length){L.push('<hr>');mods.forEach(m=>L.push(`<p class="tm g${m.r[0]}${m.r[4]?' des':''}">${esc(m.r[3][m.t][1]).replace(/\n/g,'<br>')}</p>`))}
+ if(g==='d4'&&((it.af&&it.af.length)||(it.tp&&it.tp.length))){L.push('<hr>');(it.af||[]).forEach(x=>L.push(`<p class="tm${x.ga?' ga':''}">${x.ga?'★ ':''}${esc(afT(x.k))}</p>`));(it.tp||[]).forEach(x=>L.push(`<p class="tm tp">⚒ ${esc(afT(x.k))}</p>`))}
  if(it.asp&&!leg)L.push(`<hr><p class="tm asp">✦ ${esc(aspPt(it.asp))}</p>`);else if(leg)L.push(`<hr><p class="tm asp">✦ Aspect lendário</p>`);
  if(it.soc&&it.soc.length)L.push(`<hr><p class="ts">${it.soc.map(s=>{const q=IDX[g]&&IDX[g].get(s.toLowerCase());return `<span>${q?pic(CD,q[6],22,s):'◆'} ${esc(q?(q[1]||q[0]):s)}</span>`}).join('')}</p>`);
  if(it.nt)L.push(`<hr><p class="tn">${esc(it.nt)}</p>`);
@@ -477,9 +505,9 @@ const modsUI=k=>{const box=$('plmods');if(!box)return;mods2().then(D=>{const it=
   if(b.dataset.mx!=null){it.mods.splice(+b.dataset.mx,1);if(!it.mods.length)delete it.mods;mark();modsUI(k);return}
   if(b.dataset.ma){const gen=+b.dataset.ma,have=new Set(L.map(o=>o.m&&o.m.i));
    const tx=r=>(r[2]+' '+r[1]).toLowerCase();
-   pick({title:gen===1?'Escolher o prefixo':'Escolher o sufixo',load:()=>Promise.resolve(D),rows:()=>D.pg[pg].map(i=>D.m[i]).filter(r=>r[0]===gen&&!have.has(MIDX.get(r[2]))),name:r=>r[1].split('\n').join(' · '),sub:r=>(r[4]?'Desecrated · ':'')+r[3].length+' tiers · '+r[2].split('\n').join(' · '),rar:r=>r[4]?'unique':gen===1?'magic':'rare',
+   pick({title:gen===1?'Escolher o prefixo':'Escolher o sufixo',load:()=>Promise.resolve(D),rows:()=>D.pg[pg].map(i=>D.m[i]).filter(r=>r[0]===gen&&!have.has(MIXG[mgk()].get(r[2]))),name:r=>r[1].split('\n').join(' · '),sub:r=>(r[4]?'Desecrated · ':'')+r[3].length+' tiers · '+r[2].split('\n').join(' · '),rar:r=>r[4]?'unique':gen===1?'magic':'rare',
     picon:(D,r,px)=>`<span class="pli none" aria-hidden="true" style="width:${px}px;height:${px}px">${gen===1?'P':'S'}</span>`,
-    chips:[['all','Todos'],['phys','Dano físico'],['ele','Elemental (fogo, frio, raio)'],['atk','Ataque e crítico'],['def','Vida, defesa e resistências'],['attr','Atributos'],['des','Desecrated']],
+    chips:[['all','Todos'],['phys','Dano físico'],['ele','Elemental (fogo, frio, raio)'],['atk','Ataque e crítico'],['def','Vida, defesa e resistências'],['attr','Atributos'],...(cur.game==='poe2'?[['des','Desecrated']]:[])],
     chip:(r,c)=>{const t=tx(r);return c==='phys'?/physical/.test(t):c==='ele'?/fire|cold|lightning|elemental/.test(t):c==='atk'?/attack|critical|accuracy|speed/.test(t):c==='def'?/life|mana|armour|evasion|energy shield|resist|block/.test(t):c==='attr'?/strength|dexterity|intelligence|attribute/.test(t):c==='des'?!!r[4]:true},
     onPick:r=>{(it.mods||(it.mods=[])).push({e:r[2],l:r[3][r[3].length-1][0]});mark();openSlot(k);drawDoll()}})}}}).catch(()=>{box.innerHTML='<p class="meta">Não foi possível carregar os afixos.</p>'})};
 window.__plDemo=g=>{cur=norm({title:'Teste',game:g||'poe2'});fase=G[cur.game].fases[0][0];dirty=false;slotOn=null;drawEd()};
