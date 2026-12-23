@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://artcurvelo.github.io/PoE2-f-site/sitemap.xml
