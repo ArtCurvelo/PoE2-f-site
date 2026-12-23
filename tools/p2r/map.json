@@ -1,0 +1,898 @@
+{
+"Metadata/Items/SoulCores/AmanamusGaze": {
+"en": "Amanamu's Gaze",
+"pt": "Olhar de Amanamu",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/AbyssalEyeSocketables/AmanamusGaze.webp",
+"t": "AbyssalEye",
+"href": "Amanamus_Gaze"
+},
+"Metadata/Items/SoulCores/AugmentAnoint": {
+"en": "Raven-Touched Shard",
+"pt": "Fragmento Tocado pelo Corvo",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Delirium/DeliriumEndgameSocketable.webp",
+"t": "CongealedMist",
+"href": "Raven-Touched_Shard"
+},
+"Metadata/Items/SoulCores/CarvedMajesty": {
+"en": "Carved Majesty",
+"pt": "Majestade Entalhada",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Ritual/RitualMajesticBeasts.webp",
+"t": "Idol",
+"href": "Carved_Majesty"
+},
+"Metadata/Items/SoulCores/CarvedTenacity": {
+"en": "Carved Tenacity",
+"pt": "Tenacidade Entalhada",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Ritual/RitualTenaciousBeasts.webp",
+"t": "Idol",
+"href": "Carved_Tenacity"
+},
+"Metadata/Items/SoulCores/EmergentInstinct": {
+"en": "Emergent Instinct",
+"pt": "Instinto Emergente",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionWarAncientAugment.webp",
+"t": "Rune",
+"href": "Emergent_Instinct"
+},
+"Metadata/Items/SoulCores/EmergentPossibility": {
+"en": "Emergent Possibility",
+"pt": "Possibilidade Emergente",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionScienceAncientAugment.webp",
+"t": "Rune",
+"href": "Emergent_Possibility"
+},
+"Metadata/Items/SoulCores/IdolCorrupted1": {
+"en": "Idol of the Sycophant",
+"pt": "Ídolo do Adulador",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/RitualCorruptedIdol1.webp",
+"t": "Idol",
+"href": "Idol_of_the_Sycophant"
+},
+"Metadata/Items/SoulCores/IdolHawk": {
+"en": "Hawk Idol",
+"pt": "Ídolo do Falcão",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableHawk.webp",
+"t": "Idol",
+"href": "Hawk_Idol"
+},
+"Metadata/Items/SoulCores/IdolSpecial1": {
+"en": "Idol of Greust",
+"pt": "Ídolo de Greust",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/IdolofGreust.webp",
+"t": "Idol",
+"href": "Idol_of_Greust"
+},
+"Metadata/Items/SoulCores/IdolSpecial3": {
+"en": "Idol of Eramir",
+"pt": "Ídolo de Eramir",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/IdolofEramir.webp",
+"t": "Idol",
+"href": "Idol_of_Eramir"
+},
+"Metadata/Items/SoulCores/IdolSpecial5": {
+"en": "Idol of Alira",
+"pt": "Ídolo de Alira",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/IdoloAlira.webp",
+"t": "Idol",
+"href": "Idol_of_Alira"
+},
+"Metadata/Items/SoulCores/KurgalsGaze": {
+"en": "Kurgal's Gaze",
+"pt": "Olhar de Kurgal",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/AbyssalEyeSocketables/KurgalsGaze.webp",
+"t": "AbyssalEye",
+"href": "Kurgals_Gaze"
+},
+"Metadata/Items/SoulCores/RuneAccuracyGreater": {
+"en": "Greater Vision Rune",
+"pt": "Runa da Visão Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/AccuracyRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Vision_Rune"
+},
+"Metadata/Items/SoulCores/RuneCold": {
+"en": "Glacial Rune",
+"pt": "Runa Glacial",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/ColdRune.webp",
+"t": "Rune",
+"href": "Glacial_Rune"
+},
+"Metadata/Items/SoulCores/RuneColdGreater": {
+"en": "Greater Glacial Rune",
+"pt": "Runa Glacial Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/ColdRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Glacial_Rune"
+},
+"Metadata/Items/SoulCores/RuneColdLesser": {
+"en": "Lesser Glacial Rune",
+"pt": "Runa Glacial Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/ColdRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Glacial_Rune"
+},
+"Metadata/Items/SoulCores/RuneColdPerfect": {
+"en": "Perfect Glacial Rune",
+"pt": "Runa Glacial Perfeita",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneCold.webp",
+"t": "Rune",
+"href": "Perfect_Glacial_Rune"
+},
+"Metadata/Items/SoulCores/RuneConvertFire": {
+"en": "Passion of Aldur",
+"pt": "Paixão de Aldur",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ElementalConversionRuneFire.webp",
+"t": "Rune",
+"href": "Passion_of_Aldur"
+},
+"Metadata/Items/SoulCores/RuneConvertLightning": {
+"en": "Ire of Aldur",
+"pt": "Ira de Aldur",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ElementalConversionRuneLightning.webp",
+"t": "Rune",
+"href": "Ire_of_Aldur"
+},
+"Metadata/Items/SoulCores/RuneDexterity": {
+"en": "Adept Rune",
+"pt": "Runa do Perito",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/DexRune.webp",
+"t": "Rune",
+"href": "Adept_Rune"
+},
+"Metadata/Items/SoulCores/RuneDexterityGreater": {
+"en": "Greater Adept Rune",
+"pt": "Runa do Perito Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/DexRuneTier3.webp",
+"t": "Rune",
+"href": "Greater_Adept_Rune"
+},
+"Metadata/Items/SoulCores/RuneDexterityPerfect": {
+"en": "Perfect Adept Rune",
+"pt": "Runa do Perito Perfeita",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneDexterity.webp",
+"t": "Rune",
+"href": "Perfect_Adept_Rune"
+},
+"Metadata/Items/SoulCores/RuneEnhance": {
+"en": "Iron Rune",
+"pt": "Runa de Ferro",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/EnhanceRune.webp",
+"t": "Rune",
+"href": "Iron_Rune"
+},
+"Metadata/Items/SoulCores/RuneEnhanceGreater": {
+"en": "Greater Iron Rune",
+"pt": "Runa de Ferro Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/EnhanceRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Iron_Rune"
+},
+"Metadata/Items/SoulCores/RuneEnhanceLesser": {
+"en": "Lesser Iron Rune",
+"pt": "Runa de Ferro Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/EnhanceRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Iron_Rune"
+},
+"Metadata/Items/SoulCores/RuneEnhancePerfect": {
+"en": "Perfect Iron Rune",
+"pt": "Runa de Ferro Perfeita",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneEnhance.webp",
+"t": "Rune",
+"href": "Perfect_Iron_Rune"
+},
+"Metadata/Items/SoulCores/RuneFire": {
+"en": "Desert Rune",
+"pt": "Runa do Deserto",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/FireRune.webp",
+"t": "Rune",
+"href": "Desert_Rune"
+},
+"Metadata/Items/SoulCores/RuneFireGreater": {
+"en": "Greater Desert Rune",
+"pt": "Runa do Deserto Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/FireRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Desert_Rune"
+},
+"Metadata/Items/SoulCores/RuneFireLesser": {
+"en": "Lesser Desert Rune",
+"pt": "Runa do Deserto Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/FireRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Desert_Rune"
+},
+"Metadata/Items/SoulCores/RuneIntelligence": {
+"en": "Resolve Rune",
+"pt": "Runa da Vontade",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/IntRune.webp",
+"t": "Rune",
+"href": "Resolve_Rune"
+},
+"Metadata/Items/SoulCores/RuneIntelligenceGreater": {
+"en": "Greater Resolve Rune",
+"pt": "Runa da Vontade Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/IntRuneTier3.webp",
+"t": "Rune",
+"href": "Greater_Resolve_Rune"
+},
+"Metadata/Items/SoulCores/RuneIntelligenceLesser": {
+"en": "Lesser Resolve Rune",
+"pt": "Runa da Vontade Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/IntRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Resolve_Rune"
+},
+"Metadata/Items/SoulCores/RuneLife": {
+"en": "Body Rune",
+"pt": "Runa Corporal",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LifeRune.webp",
+"t": "Rune",
+"href": "Body_Rune"
+},
+"Metadata/Items/SoulCores/RuneLifeGreater": {
+"en": "Greater Body Rune",
+"pt": "Runa Corporal Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LifeRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Body_Rune"
+},
+"Metadata/Items/SoulCores/RuneLifeLesser": {
+"en": "Lesser Body Rune",
+"pt": "Runa Corporal Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LifeRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Body_Rune"
+},
+"Metadata/Items/SoulCores/RuneLifePerfect": {
+"en": "Perfect Body Rune",
+"pt": "Runa Corporal Perfeita",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneLife.webp",
+"t": "Rune",
+"href": "Perfect_Body_Rune"
+},
+"Metadata/Items/SoulCores/RuneLifeRecoveryGreater": {
+"en": "Greater Rebirth Rune",
+"pt": "Runa do Renascimento Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LifeRecoveryRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Rebirth_Rune"
+},
+"Metadata/Items/SoulCores/RuneLightning": {
+"en": "Storm Rune",
+"pt": "Runa da Tempestade",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LightningRune.webp",
+"t": "Rune",
+"href": "Storm_Rune"
+},
+"Metadata/Items/SoulCores/RuneLightningGreater": {
+"en": "Greater Storm Rune",
+"pt": "Runa da Tempestade Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LightningRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Storm_Rune"
+},
+"Metadata/Items/SoulCores/RuneLightningLesser": {
+"en": "Lesser Storm Rune",
+"pt": "Runa da Tempestade Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LightningRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Storm_Rune"
+},
+"Metadata/Items/SoulCores/RuneLightningPerfect": {
+"en": "Perfect Storm Rune",
+"pt": "Runa da Tempestade Perfeita",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/PerfectRuneLightning.webp",
+"t": "Rune",
+"href": "Perfect_Storm_Rune"
+},
+"Metadata/Items/SoulCores/RuneMana": {
+"en": "Mind Rune",
+"pt": "Runa Mental",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/ManaRune.webp",
+"t": "Rune",
+"href": "Mind_Rune"
+},
+"Metadata/Items/SoulCores/RuneManaGreater": {
+"en": "Greater Mind Rune",
+"pt": "Runa Mental Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/ManaRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Mind_Rune"
+},
+"Metadata/Items/SoulCores/RuneManaRecoveryGreater": {
+"en": "Greater Inspiration Rune",
+"pt": "Runa da Inspiração Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/ManaRecoveryRuneTier2.webp",
+"t": "Rune",
+"href": "Greater_Inspiration_Rune"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients13": {
+"en": "Ancient Rune of Retaliation",
+"pt": "Runa da Retaliação Antiga",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EndgameRune13.webp",
+"t": "Rune",
+"href": "Ancient_Rune_of_Retaliation"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients15": {
+"en": "Rune of the Hunt",
+"pt": "Runa da Caçada",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EarlyMythicRune2.webp",
+"t": "Rune",
+"href": "Rune_of_the_Hunt"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients16": {
+"en": "Rune of Acrobatics",
+"pt": null,
+"img": null,
+"t": "Rune",
+"href": "Rune_of_Acrobatics"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients18": {
+"en": "Rune of Renown",
+"pt": "Runa do Renome",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EarlyMythicRune5.webp",
+"t": "Rune",
+"href": "Rune_of_Renown"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients19": {
+"en": "Rune of Accumulation",
+"pt": "Runa da Acumulação",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EarlyMythicRune6.webp",
+"t": "Rune",
+"href": "Rune_of_Accumulation"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients20": {
+"en": "Rune of Foundations",
+"pt": "Runa das Fundações",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EarlyMythicRune7.webp",
+"t": "Rune",
+"href": "Rune_of_Foundations"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients24": {
+"en": "Rune of Reach",
+"pt": "Runa do Alcance",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EarlyMythicRune11.webp",
+"t": "Rune",
+"href": "Rune_of_Reach"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients27": {
+"en": "[DNT-Unused] Rune of Wild Ferocity",
+"pt": null,
+"img": null,
+"t": "Rune",
+"href": "[DNT-Unused]_Rune_of_Wild_Ferocity"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients4": {
+"en": "Ancient Rune of Shattering",
+"pt": "Runa do Estilhaçamento Antiga",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EndgameRune4.webp",
+"t": "Rune",
+"href": "Ancient_Rune_of_Shattering"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients5": {
+"en": "Ancient Rune of Prowess",
+"pt": "Runa da Proeza Antiga",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EndgameRune5.webp",
+"t": "Rune",
+"href": "Ancient_Rune_of_Prowess"
+},
+"Metadata/Items/SoulCores/RuneOfTheAncients6": {
+"en": "Ancient Rune of Control",
+"pt": "Runa do Controle Antiga",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/EndgameRune6.webp",
+"t": "Rune",
+"href": "Ancient_Rune_of_Control"
+},
+"Metadata/Items/SoulCores/RuneOlrothsLegacyBriskwrap": {
+"en": "Legacy of Briskwrap",
+"pt": "Legado de Envoltágil",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneUniqueFragment.webp",
+"t": "Rune",
+"href": "Legacy_of_Briskwrap"
+},
+"Metadata/Items/SoulCores/RuneOlrothsLegacyGreymake": {
+"en": "Legacy of Greymake",
+"pt": "Legado de Criação Gris",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneUniqueFragment.webp",
+"t": "Rune",
+"href": "Legacy_of_Greymake"
+},
+"Metadata/Items/SoulCores/RuneOlrothsLegacyKeeperoftheArc": {
+"en": "Legacy of Keeper of the Arc",
+"pt": "Legado de Protetor da Arca",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneUniqueFragment.webp",
+"t": "Rune",
+"href": "Legacy_of_Keeper_of_the_Arc"
+},
+"Metadata/Items/SoulCores/RuneOlrothsLegacyLifesprig": {
+"en": "Legacy of Lifesprig",
+"pt": "Legado de Vergôntea",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneUniqueFragment.webp",
+"t": "Rune",
+"href": "Legacy_of_Lifesprig"
+},
+"Metadata/Items/SoulCores/RuneOlrothsLegacyWanderlust": {
+"en": "Legacy of Wanderlust",
+"pt": "Legado de Sede de Viajar",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneUniqueFragment.webp",
+"t": "Rune",
+"href": "Legacy_of_Wanderlust"
+},
+"Metadata/Items/SoulCores/RuneSpecial1": {
+"en": "Greater Rune of Leadership",
+"pt": "Runa da Liderança Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LightningRuneSpecial1.webp",
+"t": "Rune",
+"href": "Greater_Rune_of_Leadership"
+},
+"Metadata/Items/SoulCores/RuneSpecial10": {
+"en": "Craiceann's Rune of Warding",
+"pt": "Runa da Salvaguarda de Craiceann",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune6.webp",
+"t": "Rune",
+"href": "Craiceanns_Rune_of_Warding"
+},
+"Metadata/Items/SoulCores/RuneSpecial11": {
+"en": "Saqawal's Rune of Memory",
+"pt": "Runa da Memória de Saqawal",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune7.webp",
+"t": "Rune",
+"href": "Saqawals_Rune_of_Memory"
+},
+"Metadata/Items/SoulCores/RuneSpecial12": {
+"en": "Saqawal's Rune of Erosion",
+"pt": "Runa da Erosão de Saqawal",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune8.webp",
+"t": "Rune",
+"href": "Saqawals_Rune_of_Erosion"
+},
+"Metadata/Items/SoulCores/RuneSpecial13": {
+"en": "Farrul's Rune of the Hunt",
+"pt": "Runa da Caçada de Farrul",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune9.webp",
+"t": "Rune",
+"href": "Farruls_Rune_of_the_Hunt"
+},
+"Metadata/Items/SoulCores/RuneSpecial14": {
+"en": "Craiceann's Rune of Recovery",
+"pt": "Runa da Recuperação de Craiceann",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune10.webp",
+"t": "Rune",
+"href": "Craiceanns_Rune_of_Recovery"
+},
+"Metadata/Items/SoulCores/RuneSpecial15": {
+"en": "Courtesan Mannan's Rune of Cruelty",
+"pt": "Runa da Crueldade da Cortesã Mannan",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune11.webp",
+"t": "Rune",
+"href": "Courtesan_Mannans_Rune_of_Cruelty"
+},
+"Metadata/Items/SoulCores/RuneSpecial16": {
+"en": "Thane Grannell's Rune of Mastery",
+"pt": "Runa da Maestria do Nobre Grannell",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune12.webp",
+"t": "Rune",
+"href": "Thane_Grannells_Rune_of_Mastery"
+},
+"Metadata/Items/SoulCores/RuneSpecial17": {
+"en": "Fenumus' Rune of Spinning",
+"pt": "Runa da Fiação de Fenumus",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune13.webp",
+"t": "Rune",
+"href": "Fenumus_Rune_of_Spinning"
+},
+"Metadata/Items/SoulCores/RuneSpecial18": {
+"en": "Countess Seske's Rune of Archery",
+"pt": "Runa da Arqueria da Condessa Seske",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune14.webp",
+"t": "Rune",
+"href": "Countess_Seskes_Rune_of_Archery"
+},
+"Metadata/Items/SoulCores/RuneSpecial19": {
+"en": "Thane Girt's Rune of Wildness",
+"pt": "Runa do Ermo do Nobre Girt",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune15.webp",
+"t": "Rune",
+"href": "Thane_Girts_Rune_of_Wildness"
+},
+"Metadata/Items/SoulCores/RuneSpecial20": {
+"en": "Fenumus' Rune of Draining",
+"pt": "Runa da Drenagem de Fenumus",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune16.webp",
+"t": "Rune",
+"href": "Fenumus_Rune_of_Draining"
+},
+"Metadata/Items/SoulCores/RuneSpecial21": {
+"en": "Thane Myrk's Rune of Summer",
+"pt": "Runa do Verão do Nobre Myrk",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune17.webp",
+"t": "Rune",
+"href": "Thane_Myrks_Rune_of_Summer"
+},
+"Metadata/Items/SoulCores/RuneSpecial23": {
+"en": "Thane Leld's Rune of Spring",
+"pt": "Runa da Primavera do Nobre Leld",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune19.webp",
+"t": "Rune",
+"href": "Thane_Lelds_Rune_of_Spring"
+},
+"Metadata/Items/SoulCores/RuneSpecial24": {
+"en": "The Greatwolf's Rune of Claws",
+"pt": "Runa das Garras do Grande Lobo",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune20.webp",
+"t": "Rune",
+"href": "The_Greatwolfs_Rune_of_Claws"
+},
+"Metadata/Items/SoulCores/RuneSpecial25": {
+"en": "The Greatwolf's Rune of Willpower",
+"pt": "Runa da Determinação do Grande Lobo",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune21.webp",
+"t": "Rune",
+"href": "The_Greatwolfs_Rune_of_Willpower"
+},
+"Metadata/Items/SoulCores/RuneSpecial3": {
+"en": "Greater Rune of Alacrity",
+"pt": "Runa da Diligência Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/LightningRuneSpecial3.webp",
+"t": "Rune",
+"href": "Greater_Rune_of_Alacrity"
+},
+"Metadata/Items/SoulCores/RuneSpecial5": {
+"en": "Hedgewitch Assandra's Rune of Wisdom",
+"pt": "Runa da Sabedoria da Bruxa da Natureza Assandra",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune1.webp",
+"t": "Rune",
+"href": "Hedgewitch_Assandras_Rune_of_Wisdom"
+},
+"Metadata/Items/SoulCores/RuneSpecial6": {
+"en": "Saqawal's Rune of the Sky",
+"pt": "Runa do Céu de Saqawal",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune2.webp",
+"t": "Rune",
+"href": "Saqawals_Rune_of_the_Sky"
+},
+"Metadata/Items/SoulCores/RuneSpecial7": {
+"en": "Fenumus' Rune of Agony",
+"pt": "Runa da Agonia de Fenumus",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune3.webp",
+"t": "Rune",
+"href": "Fenumus_Rune_of_Agony"
+},
+"Metadata/Items/SoulCores/RuneSpecial8": {
+"en": "Farrul's Rune of Grace",
+"pt": "Runa da Graça de Farrul",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune4.webp",
+"t": "Rune",
+"href": "Farruls_Rune_of_Grace"
+},
+"Metadata/Items/SoulCores/RuneSpecial9": {
+"en": "Farrul's Rune of the Chase",
+"pt": "Runa da Perseguição de Farrul",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/NewRune5.webp",
+"t": "Rune",
+"href": "Farruls_Rune_of_the_Chase"
+},
+"Metadata/Items/SoulCores/RuneStrengthGreater": {
+"en": "Greater Robust Rune",
+"pt": "Runa Robusta Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/StrengthRuneTier3.webp",
+"t": "Rune",
+"href": "Greater_Robust_Rune"
+},
+"Metadata/Items/SoulCores/RuneStrengthLesser": {
+"en": "Lesser Robust Rune",
+"pt": "Runa Robusta Menor",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Runes/StrengthRuneTier1.webp",
+"t": "Rune",
+"href": "Lesser_Robust_Rune"
+},
+"Metadata/Items/SoulCores/RuneWard1Greater": {
+"en": "Greater Ward Rune",
+"pt": "Runa de Salvaguarda Maior",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/AddedWardGreater.webp",
+"t": "Rune",
+"href": "Greater_Ward_Rune"
+},
+"Metadata/Items/SoulCores/RuneWard1Normal": {
+"en": "Ward Rune",
+"pt": "Runa de Salvaguarda",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/AddedWardNormal.webp",
+"t": "Rune",
+"href": "Ward_Rune"
+},
+"Metadata/Items/SoulCores/RuneWardSpecial1": {
+"en": "Warding Rune of Reinforcement",
+"pt": "Runa de Salvaguarda do Reforço",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/RunicWard1.webp",
+"t": "Rune",
+"href": "Warding_Rune_of_Reinforcement"
+},
+"Metadata/Items/SoulCores/RuneWardSpecial14": {
+"en": "Warding Rune of Heart",
+"pt": "Runa de Salvaguarda do Coração",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/RunicWard14.webp",
+"t": "Rune",
+"href": "Warding_Rune_of_Heart"
+},
+"Metadata/Items/SoulCores/RuneWardSpecial3": {
+"en": "Warding Rune of Disintegration",
+"pt": "Runa de Salvaguarda da Desintegração",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/RunicWard3.webp",
+"t": "Rune",
+"href": "Warding_Rune_of_Disintegration"
+},
+"Metadata/Items/SoulCores/RuneWardSpecial8": {
+"en": "Warding Rune of Symbiosis",
+"pt": "Runa de Salvaguarda da Simbiose",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/RunicWard8.webp",
+"t": "Rune",
+"href": "Warding_Rune_of_Symbiosis"
+},
+"Metadata/Items/SoulCores/RuneWarpingAdditionalCraftedMod": {
+"en": "Astrid's Creativity",
+"pt": "Criatividade de Astrid",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune1.webp",
+"t": "Rune",
+"href": "Astrids_Creativity"
+},
+"Metadata/Items/SoulCores/RuneWarpingAdditionalSuffix": {
+"en": "Serle's Triumph",
+"pt": "Triunfo de Serle",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune2.webp",
+"t": "Rune",
+"href": "Serles_Triumph"
+},
+"Metadata/Items/SoulCores/RuneWarpingCreateJewelSocket": {
+"en": "Cadigan's Epiphany",
+"pt": "Epifania de Cadigan",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRune3.webp",
+"t": "Rune",
+"href": "Cadigans_Epiphany"
+},
+"Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence": {
+"en": "Kolr's Hunt",
+"pt": "Caçada de Kolr",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneDex.webp",
+"t": "Rune",
+"href": "Kolrs_Hunt"
+},
+"Metadata/Items/SoulCores/RuneWarpingOlrothsLegacy": {
+"en": "Aldur's Legacy",
+"pt": "Legado de Aldur",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneUnique.webp",
+"t": "Rune",
+"href": "Aldurs_Legacy"
+},
+"Metadata/Items/SoulCores/RuneWarpingTimeInfluence": {
+"en": "Uhtred's Sidereus",
+"pt": "Sidereu de Uhtred",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/GameWarpRuneTime.webp",
+"t": "Rune",
+"href": "Uhtreds_Sidereus"
+},
+"Metadata/Items/SoulCores/SoulCoreChaos": {
+"en": "Soul Core of Tacati",
+"pt": "Núcleo d'Alma de Tacati",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreChaos.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Tacati"
+},
+"Metadata/Items/SoulCores/SoulCoreCrit": {
+"en": "Soul Core of Ticaba",
+"pt": "Núcleo d'Alma de Ticaba",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreCrit.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Ticaba"
+},
+"Metadata/Items/SoulCores/SoulCoreElemental": {
+"en": "Soul Core of Topotante",
+"pt": "Núcleo d'Alma de Topotante",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreTriElement.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Topotante"
+},
+"Metadata/Items/SoulCores/SoulCoreEnlighten": {
+"en": "Soul Core of Citaqualotl",
+"pt": "Núcleo d'Alma de Citaqualotl",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreElementalResist.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Citaqualotl"
+},
+"Metadata/Items/SoulCores/SoulCoreLight": {
+"en": "Soul Core of Azcapa",
+"pt": "Núcleo d'Alma de Azcapa",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreWealthRarity.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Azcapa"
+},
+"Metadata/Items/SoulCores/SoulCoreMaxLife": {
+"en": "Soul Core of Jiquani",
+"pt": "Núcleo d'Alma de Jiquani",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreLife.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Jiquani"
+},
+"Metadata/Items/SoulCores/SoulCoreMaxMana": {
+"en": "Soul Core of Zalatl",
+"pt": "Núcleo d'Alma de Zalatl",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreMana.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Zalatl"
+},
+"Metadata/Items/SoulCores/SoulCoreSpecial11": {
+"en": "Estazunti's Soul Core of Convalescence",
+"pt": "Núcleo d'Alma da Convalescença de Estazunti",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/NewSoulCoreTimeSlow.webp",
+"t": "SoulCore",
+"href": "Estazuntis_Soul_Core_of_Convalescence"
+},
+"Metadata/Items/SoulCores/SoulCoreSpecial21": {
+"en": "Jiquani's Soul Core of Severing",
+"pt": "Núcleo d'Alma do Rompimento de Jiquani",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/RareSoulCoreStrikes.webp",
+"t": "SoulCore",
+"href": "Jiquanis_Soul_Core_of_Severing"
+},
+"Metadata/Items/SoulCores/SoulCoreSpecial4": {
+"en": "Atmohua's Soul Core of Retreat",
+"pt": "Núcleo d'Alma da Retirada de Atmohua",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/NewSoulCoreEnergyShield.webp",
+"t": "SoulCore",
+"href": "Atmohuas_Soul_Core_of_Retreat"
+},
+"Metadata/Items/SoulCores/SoulCoreSpecial6": {
+"en": "Tzamoto's Soul Core of Ferocity",
+"pt": "Núcleo d'Alma da Ferocidade de Tzamoto",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/NewSoulCoreRage.webp",
+"t": "SoulCore",
+"href": "Tzamotos_Soul_Core_of_Ferocity"
+},
+"Metadata/Items/SoulCores/SoulCoreSpecial8": {
+"en": "Opiloti's Soul Core of Assault",
+"pt": "Núcleo d'Alma do Ataque de Opiloti",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/NewSoulCoreFrenzyCharge.webp",
+"t": "SoulCore",
+"href": "Opilotis_Soul_Core_of_Assault"
+},
+"Metadata/Items/SoulCores/SoulCoreSpecial9": {
+"en": "Guatelitzi's Soul Core of Endurance",
+"pt": "Núcleo d'Alma da Tolerância de Guatelitzi",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/NewSoulCoreEnduranceCharge.webp",
+"t": "SoulCore",
+"href": "Guatelitzis_Soul_Core_of_Endurance"
+},
+"Metadata/Items/SoulCores/SoulCoreSpeed": {
+"en": "Soul Core of Quipolatl",
+"pt": "Núcleo d'Alma de Quipolatl",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreSpeed.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Quipolatl"
+},
+"Metadata/Items/SoulCores/SoulCoreVision": {
+"en": "Soul Core of Vizoma",
+"pt": "Núcleo d'Alma de Vizoma",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/SoulCores/GreaterSoulCoreVision.webp",
+"t": "SoulCore",
+"href": "Soul_Core_of_Vizoma"
+},
+"Metadata/Items/SoulCores/TalismanBear": {
+"en": "Bear Idol",
+"pt": "Ídolo do Urso",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableBear.webp",
+"t": "Idol",
+"href": "Bear_Idol"
+},
+"Metadata/Items/SoulCores/TalismanCat": {
+"en": "Cat Idol",
+"pt": "Ídolo do Gato",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableCat.webp",
+"t": "Idol",
+"href": "Cat_Idol"
+},
+"Metadata/Items/SoulCores/TalismanFox": {
+"en": "Fox Idol",
+"pt": "Ídolo da Raposa",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableFox.webp",
+"t": "Idol",
+"href": "Fox_Idol"
+},
+"Metadata/Items/SoulCores/TalismanMonkey": {
+"en": "Primate Idol",
+"pt": "Ídolo do Primata",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableMonkey.webp",
+"t": "Idol",
+"href": "Primate_Idol"
+},
+"Metadata/Items/SoulCores/TalismanOwl": {
+"en": "Owl Idol",
+"pt": "Ídolo da Coruja",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableOwl.webp",
+"t": "Idol",
+"href": "Owl_Idol"
+},
+"Metadata/Items/SoulCores/TalismanOx": {
+"en": "Ox Idol",
+"pt": "Ídolo do Boi",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableOx.webp",
+"t": "Idol",
+"href": "Ox_Idol"
+},
+"Metadata/Items/SoulCores/TalismanRabbit": {
+"en": "Rabbit Idol",
+"pt": "Ídolo do Coelho",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableRabbit.webp",
+"t": "Idol",
+"href": "Rabbit_Idol"
+},
+"Metadata/Items/SoulCores/TalismanSpecial1": {
+"en": "Idol of Sirrius",
+"pt": "Ídolo de Sirrius",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableWolfSpecial.webp",
+"t": "Idol",
+"href": "Idol_of_Sirrius"
+},
+"Metadata/Items/SoulCores/TalismanSpecial2": {
+"en": "Idol of Thruldana",
+"pt": "Ídolo de Thruldana",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableSnakeSpecial.webp",
+"t": "Idol",
+"href": "Idol_of_Thruldana"
+},
+"Metadata/Items/SoulCores/TalismanSpecial4": {
+"en": "Idol of Eeshta",
+"pt": "Ídolo de Eeshta",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableOwlSpecial.webp",
+"t": "Idol",
+"href": "Idol_of_Eeshta"
+},
+"Metadata/Items/SoulCores/TalismanSpecial5": {
+"en": "Idol of Egrin",
+"pt": "Ídolo de Egrin",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableCatSpecial.webp",
+"t": "Idol",
+"href": "Idol_of_Egrin"
+},
+"Metadata/Items/SoulCores/TalismanSpecial6": {
+"en": "Idol of Maxarius",
+"pt": "Ídolo de Maxarius",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableStagSpecial.webp",
+"t": "Idol",
+"href": "Idol_of_Maxarius"
+},
+"Metadata/Items/SoulCores/TalismanSpecial7": {
+"en": "Idol of Ralakesh",
+"pt": "Ídolo de Ralakesh",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableMonkeySpecial.webp",
+"t": "Idol",
+"href": "Idol_of_Ralakesh"
+},
+"Metadata/Items/SoulCores/TalismanWolf": {
+"en": "Wolf Idol",
+"pt": "Ídolo do Lobo",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/AzmeriSocketableWolf.webp",
+"t": "Idol",
+"href": "Wolf_Idol"
+},
+"Metadata/Items/SoulCores/TecrodsGaze": {
+"en": "Tecrod's Gaze",
+"pt": "Olhar de Tecrod",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/AbyssalEyeSocketables/TecrodsGaze.webp",
+"t": "AbyssalEye",
+"href": "Tecrods_Gaze"
+},
+"Metadata/Items/SoulCores/ThesisOfSouls": {
+"en": "Jiquani's Thesis",
+"pt": "Tese de Jiquani",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PerfectSoulCores/SoulCoreSoul.webp",
+"t": "SoulCore",
+"href": "Jiquanis_Thesis"
+},
+"Metadata/Items/SoulCores/UlamansGaze": {
+"en": "Ulaman's Gaze",
+"pt": "Olhar de Ulaman",
+"img": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/AbyssalEyeSocketables/UlamansGaze.webp",
+"t": "AbyssalEye",
+"href": "Ulamans_Gaze"
+}
+}

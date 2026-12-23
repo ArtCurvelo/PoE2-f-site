@@ -16,12 +16,13 @@ const LBL={w1:'Arma',w2:'Mão secundária',w3:'Arma',w4:'Arma',hm:'Elmo',bd:'Arm
 let UID=0;const STORE={};
 /* ícone: imagem própria (ico) ou pedaço do sprite (sp = {f,c,r,i}) */
 const pic=(it,px)=>it.sp?`<span class="gdsp" aria-hidden="true" style="${px?`width:${px}px;height:${px}px;`:''}background-image:url(${esc(it.sp.f)});background-size:${it.sp.c*100}% ${it.sp.r*100}%;background-position:${(it.sp.i%it.sp.c)/(it.sp.c-1)*100}% ${Math.floor(it.sp.i/it.sp.c)/Math.max(1,it.sp.r-1)*100}%"></span>`:it.ico?`<img src="${esc(it.ico)}" alt=""${px?` width="${px}" height="${px}"`:''} loading="lazy">`:'';
-const SOK=it=>it&&it.sk&&it.sk.length&&Array.isArray(it.sk[0])?`<span class="gdso" aria-hidden="true">${it.sk.map(x=>x[1]?`<img src="${esc(x[1])}" alt="" title="${esc(x[0])}" loading="lazy">`:`<em title="${esc(x[0])}"></em>`).join('')}</span>`:'';
+const AIM=(s,w,t,at)=>(window.__atl&&window.__atl(s,w,t))||`<img ${/icons\/(p2r|d4i)\//.test(s)?'data-atl':'src'}="${esc(s)}" alt="" ${at||`width="${w}" height="${w}"`}${t?` title="${esc(t)}"`:''} loading="lazy">`;
+const SOK=it=>it&&it.sk&&it.sk.length&&Array.isArray(it.sk[0])?`<span class="gdso" aria-hidden="true">${it.sk.map(x=>x[1]?AIM(x[1],14,x[0]):`<em title="${esc(x[0])}"></em>`).join('')}</span>`:'';
 const GAN=it=>it?[...(it.af||[]),...(it.tp||[])].filter(x=>x[1]).length:0;
 const d4x=it=>{let h='';
  if(it.af&&it.af.length)h+=`<p class="gdsub">Atributos do item <small>(★ = GA, Greater Affix)</small></p><ul class="gdfx d4af">${it.af.map(x=>`<li class="${x[1]?'ga':''}">${x[1]?'<b class="gaS">★ GA</b> ':''}${esc(x[0])}${x[2]&&x[2]!==x[0]?` <small class="gden2">(${esc(x[2])})</small>`:''}</li>`).join('')}</ul>`;
  if(it.tp&&it.tp.length)h+=`<p class="gdsub">Têmpera (Tempering)</p><ul class="gdfx d4af">${it.tp.map(x=>`<li class="${x[1]?'ga':''}">${x[1]?'<b class="gaS">★ GA</b> ':''}${esc(x[0])}${x[3]&&x[3]!==x[0]?` <small class="gden2">(${esc(x[3])})</small>`:''}${x[2]?`<br><small>Manual: <b>${esc(x[2])}</b>${x[4]&&x[4]!==x[2]?` (${esc(x[4])})`:''}</small>`:''}</li>`).join('')}</ul>`;
- if(it.sk&&it.sk.length&&Array.isArray(it.sk[0]))h+=`<p class="gdsub">Engastes (Sockets)</p><ul class="gdso2">${it.sk.map(x=>`<li>${x[1]?`<img src="${esc(x[1])}" alt="" width="28" height="28" loading="lazy">`:''}${esc(x[0])}</li>`).join('')}</ul>`;
+ if(it.sk&&it.sk.length&&Array.isArray(it.sk[0]))h+=`<p class="gdsub">Engastes (Sockets)</p><ul class="gdso2">${it.sk.map(x=>`<li>${x[1]?AIM(x[1],28,'','width="28" height="28"'):''}${esc(x[0])}</li>`).join('')}</ul>`;
  return h};
 const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:${p[1]} / span ${p[3]}`;
  if(!it)return `<div class="gdc empty" style="${st}" aria-hidden="true"><small>${LBL[k]||''}</small></div>`;
