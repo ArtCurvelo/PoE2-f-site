@@ -16,10 +16,17 @@ const LBL={w1:'Arma',w2:'Mão secundária',w3:'Arma',w4:'Arma',hm:'Elmo',bd:'Arm
 let UID=0;const STORE={};
 /* ícone: imagem própria (ico) ou pedaço do sprite (sp = {f,c,r,i}) */
 const pic=(it,px)=>it.sp?`<span class="gdsp" aria-hidden="true" style="${px?`width:${px}px;height:${px}px;`:''}background-image:url(${esc(it.sp.f)});background-size:${it.sp.c*100}% ${it.sp.r*100}%;background-position:${(it.sp.i%it.sp.c)/(it.sp.c-1)*100}% ${Math.floor(it.sp.i/it.sp.c)/Math.max(1,it.sp.r-1)*100}%"></span>`:it.ico?`<img src="${esc(it.ico)}" alt=""${px?` width="${px}" height="${px}"`:''} loading="lazy">`:'';
+const SOK=it=>it&&it.sk&&it.sk.length&&Array.isArray(it.sk[0])?`<span class="gdso" aria-hidden="true">${it.sk.map(x=>x[1]?`<img src="${esc(x[1])}" alt="" title="${esc(x[0])}" loading="lazy">`:`<em title="${esc(x[0])}"></em>`).join('')}</span>`:'';
+const GAN=it=>it?[...(it.af||[]),...(it.tp||[])].filter(x=>x[1]).length:0;
+const d4x=it=>{let h='';
+ if(it.af&&it.af.length)h+=`<p class="gdsub">Atributos do item <small>(★ = GA, Greater Affix)</small></p><ul class="gdfx d4af">${it.af.map(x=>`<li class="${x[1]?'ga':''}">${x[1]?'<b class="gaS">★ GA</b> ':''}${esc(x[0])}${x[2]&&x[2]!==x[0]?` <small class="gden2">(${esc(x[2])})</small>`:''}</li>`).join('')}</ul>`;
+ if(it.tp&&it.tp.length)h+=`<p class="gdsub">Têmpera (Tempering)</p><ul class="gdfx d4af">${it.tp.map(x=>`<li class="${x[1]?'ga':''}">${x[1]?'<b class="gaS">★ GA</b> ':''}${esc(x[0])}${x[3]&&x[3]!==x[0]?` <small class="gden2">(${esc(x[3])})</small>`:''}${x[2]?`<br><small>Manual: <b>${esc(x[2])}</b>${x[4]&&x[4]!==x[2]?` (${esc(x[4])})`:''}</small>`:''}</li>`).join('')}</ul>`;
+ if(it.sk&&it.sk.length&&Array.isArray(it.sk[0]))h+=`<p class="gdsub">Engastes (Sockets)</p><ul class="gdso2">${it.sk.map(x=>`<li>${x[1]?`<img src="${esc(x[1])}" alt="" width="28" height="28" loading="lazy">`:''}${esc(x[0])}</li>`).join('')}</ul>`;
+ return h};
 const cell=(id,k,it,p)=>{const st=`grid-column:${p[0]} / span ${p[2]};grid-row:${p[1]} / span ${p[3]}`;
  if(!it)return `<div class="gdc empty" style="${st}" aria-hidden="true"><small>${LBL[k]||''}</small></div>`;
- return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}${it.src&&it.src.k==='boss'&&it.src.b?`<b class="gdcb" title="${esc(it.src.t)}">${esc(/Expedition|Breach|Delirium|Ritual|Abyss/.test(it.src.b)?it.src.b:'Chefe')}</b>`:''}</button>`};
-const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
+ return `<button type="button" class="gdc r-${esc(it.r||'rare')}" style="${st}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((LBL[k]||it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${it.badge?`<i>${esc(it.badge)}</i>`:''}${SOK(it)}${GAN(it)?`<b class="gdga" title="Greater Affixes neste item">${GAN(it)} GA</b>`:''}${it.src&&it.src.k==='boss'&&it.src.b?`<b class="gdcb" title="${esc(it.src.t)}">${esc(/Expedition|Breach|Delirium|Ritual|Abyss/.test(it.src.b)?it.src.b:'Chefe')}</b>`:''}</button>`};
+const chip=(id,k,it)=>`<button type="button" class="gdc sm r-${esc(it.r||'rare')}" data-gd="${id}" data-gk="${esc(k)}" aria-label="${esc((it.tipo||'')+': '+it.n)}">${pic(it)||`<span class="gdn">${esc(it.n)}</span>`}${SOK(it)}${it.setI?`<em class="gdset" style="--sc:${esc(it.setC||'#7fd1a8')}"></em>`:''}</button>`;
 
 const SRCK={boss:'Origem fixa',random:'Drop aleatório',mythic:'Mythic',unknown:'A confirmar'};
 const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';const U=it.r==='unique',poe=it.fx||it.req||it.props;
@@ -32,6 +39,7 @@ const tip=it=>{if(!it)return'';const r=RAR[it.r]||'';const U=it.r==='unique',poe
   ${it.imp&&it.imp.length?`<ul class="gdfx imp">${it.imp.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
   ${U&&it.fx&&it.fx.length?`<ul class="gdfx">${it.fx.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}
   ${it.mods&&it.mods.length?(U&&it.fx&&it.fx.length?`<details><summary>Valores do item montado no guia (inglês)</summary><ul class="gdm">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`:`<p class="gdsub">${U?'Efeitos do item (inglês)':'Atributos para procurar (do guia, em inglês)'}</p><ul class="gdfx en">${it.mods.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`):''}
+  ${d4x(it)}
   ${it.flav?`<p class="gdfl">${esc(it.flav)}</p>`:''}
   ${it.p?`<p>${esc(it.p)}</p>`:''}
   ${it.asp?`<p><b>Aspect:</b> ${esc(it.asp)}</p>${it.aspd?`<details><summary>Texto do aspect no jogo (inglês)</summary><p class="gden">${esc(it.aspd)}</p></details>`:''}`:''}
@@ -125,5 +133,5 @@ const drawEq=async el=>{let d=(window.__EQ||{})[el.dataset.poeeq];if(!d)try{d=aw
  const nV=sets.reduce((t,s)=>t+s.vars.length,0);
  el.innerHTML=`<p class="meta">${el.dataset.pos!=null?'<b>Todos os sets do guia.</b> Já abre na fase mais próxima desta; troque nos botões. ':''}${d.fases.length} fases e ${nV} sets montados pelo autor (${d.src==='mobalytics'?'Mobalytics':'Maxroll'}). Escolha a fase; se a fase tiver mais de um set, escolha o set; e use "Weapon set" para ver as armas de cada conjunto. Toque num item para ver os atributos. ${P1?'Itens tirados do Path of Building (PoB) do guia, com os nomes em inglês como aparecem no jogo; os valores dos atributos são a média de cada faixa.':'Abaixo do boneco ficam as gemas de cada etapa, com o que entra (+) e o que sai (−) em relação à etapa anterior. Nomes oficiais em português, com o original em inglês entre parênteses.'}</p>${doll('poe',sets,{tabsLabel:'Fase do equipamento',start:el.dataset.pos!=null?Math.round(+el.dataset.pos*(sets.length-1)):0})}`};
 
-window.__gear={doll,d4doll,d4tree,poeEq,tip,icoN,pic,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]:not([data-done])').forEach(el=>{el.dataset.done=1;drawEq(el)})}};
+window.__gear={d4x,SOK,GAN,doll,d4doll,d4tree,poeEq,tip,icoN,pic,bind:(root,b)=>{root.querySelectorAll('[data-d4tree]').forEach(el=>drawTree(el,b));root.querySelectorAll('[data-poeeq]:not([data-done])').forEach(el=>{el.dataset.done=1;drawEq(el)})}};
 })();

@@ -3,6 +3,7 @@ itens (ícone, tipo, poder do único, aspect, set, onde dropa), ícones da barra
 Gera também builds/d4/tree/<Classe>.json com o desenho da árvore de cada classe.
 Ícones: assets-ng.maxroll.gg/d4-tools/images/webp/<id>.webp, salvos em icons/d4i/."""
 import json,re,os,sys,glob,subprocess,math
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));from affx import item_extra
 S='/tmp/claude-0/s/760956131925/scratchpad/'
 OUT='/home/user/cyclone-duelist-estudo/'
 G=json.load(open(S+'d4img/data.min.json'));E=json.load(open(S+'d4img/data.enus.json'))
@@ -39,7 +40,12 @@ FAM={'Varshan':'Echo of Varshan','Grigoire':'Grigoire, The Galvanic Saint','Beas
 TRO={v:k for k,v in {}.items()}
 BOSS_TRO={'Echo of Varshan':'Malignant Heart','Grigoire, The Galvanic Saint':'Living Steel','The Beast in the Ice':'Distilled Fear','Lord Zir':'Exquisite Blood','Urivar':"Judicator's Mask",'Duriel, King of Maggots':'Shard of Agony','Andariel':'Pincushioned Doll','Harbinger of Hatred':'Abhorrent Heart','The Butcher':'Fresh Meat','Astaroth':'Ash of the Charred Duke','Bartuc':'Chaotic Essence'}
 GREATER={'Duriel, King of Maggots','Andariel','Harbinger of Hatred','The Butcher','Belial, Lord of Lies'}
+MYN=' Também pode virar Mythic (Único Mítico): no Horadric Cube, use a versão Ancestral com 900 de Item Power e 5 Resplendent Sparks (só 1 Mythic feito no cubo fica equipado por vez).'
 def source(name):
+    r=_source(name)
+    if r['k']!='mythic': r['t']+=MYN
+    return r
+def _source(name):
     m=BL['myth'].get(name)
     u=BL['u'].get(name)
     if m:
@@ -58,9 +64,6 @@ def source(name):
     return {'k':'random','t':'Drop aleatório (qualquer monstro pode dropar). Também dá para fazer no Horadric Cube.'}
 
 # ---------- itens ----------
-def best_img(g):
-    """Imagem própria da classe quando existe (a padrão às vezes é de outro item)."""
-    return next((i['male'] for i in g.get('images',[]) if i.get('male')),0) or g.get('image')
 TYPE_PT={'Helm':'Helm','ChestArmor':'Chest','Gloves':'Gloves','Legs':'Pants','Boots':'Boots','Amulet':'Amulet','Ring':'Ring','Charm':'Charm','Seal':'Seal'}
 def slot_label(it):
     t=it.get('type','');n=(E['itemTypes'].get(t) or {}).get('name',t)
@@ -68,9 +71,7 @@ def slot_label(it):
 def item_info(x):
     k=x['id'];g=G['items'].get(k,{});e=E['items'].get(k,{})
     mt=g.get('magicType',0);name=e.get('name') or x.get('name') or k
-    # charm do Talisman feito de um único usa imagem genérica: mostra a do único original
-    gi_=G['items'].get(k[len('Talisman_Charm_Unique_'):]) if k.startswith('Talisman_Charm_Unique_') else None
-    o={'n':name,'tipo':slot_label(g),'ico':ico(best_img(gi_ or g))}
+    o={'n':name,'tipo':slot_label(g),'ico':ico(g.get('image'))}
     if 'Unique' in k or mt==2:
         o['r']='unique';aff=(g.get('explicits') or [None])[0]
         vals=None
@@ -160,7 +161,13 @@ for f in sorted(glob.glob(OUT+'builds/d4/d4-*.json')):
     for sl in sorted(pr['items'],key=lambda s:SLOT_ORDER.index(s) if s in SLOT_ORDER else 99):
         x=items.get(str(pr['items'][sl]))
         if not x:continue
-        gear.append(item_info(x))
+        o=item_info(x);o.update(item_extra(x,x.get('id')))
+        for _l,_i in o.get('sk',[]):
+            if _i:need.add(int(_i.split('/')[-1].split('.')[0]))
+        if o.get('myt') and o.get('r')=='unique':
+            o['r']='mythic';o['src']=dict(o.get('src') or {'k':'mythic','t':''})
+            o['src']['t']=('No perfil do guia, o autor usa este único já transformado em Mythic (Horadric Cube: versão Ancestral com 900 de Item Power + 5 Resplendent Sparks). '+o['src'].get('t','').split(' Também pode virar Mythic')[0]).strip()
+        gear.append(o)
     # skill tree: lista de nós na ordem em que os pontos entram
     steps=(pr.get('skillTree') or {}).get('steps') or []
     seq=steps[-1]['data'] if steps else []
@@ -188,12 +195,12 @@ for f in sorted(glob.glob(OUT+'builds/d4/d4-*.json')):
     gi={g['n']:g for g in gear}
     for u in b.get('uni',[]):
         g=gi.get(u['n'])
-        if g:u.update({k:g[k] for k in('ico','pw','src','tipo','r') if k in g})
+        if g:u.update({k:g[k] for k in('ico','pw','src','tipo','r','af','tp','sk','myt') if k in g})
         else:
             # único citado no guia mas fora deste perfil
             key=next((k for k,v in E['items'].items() if v.get('name')==u['n'] and 'Unique' in k),None)
             if key:
-                gg=G['items'][key];u['ico']=ico(best_img(gg));u['tipo']=slot_label(gg);u['src']=source(u['n'])
+                gg=G['items'][key];u['ico']=ico(gg.get('image'));u['tipo']=slot_label(gg);u['src']=source(u['n'])
                 aff=(gg.get('explicits') or [None])[0]
                 if aff in E['affixes']:u['pw']=fmt(E['affixes'][aff].get('desc',''))
                 u['r']='mythic' if u['n'] in BL['myth'] else 'unique'
